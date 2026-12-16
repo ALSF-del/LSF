@@ -39,7 +39,7 @@
     }
     button,input,select{font:inherit}
     button{cursor:pointer}
-    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     .app-shell{max-width:1440px;margin:auto;min-height:100vh}
     .topbar{
       position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
@@ -163,6 +163,22 @@
     .modal h2{margin:10px 0}
     .modal-actions{display:flex;justify-content:flex-end;margin-top:18px}
     .mobile-nav{display:none}
+
+    .top-actions{flex-wrap:wrap;justify-content:flex-end}
+    .textarea-field{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#091119;color:var(--text);resize:vertical}
+    .status-pill{display:inline-flex;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:850;letter-spacing:.5px;border:1px solid var(--line)}
+    .status-pending{color:var(--gold);border-color:#e8c36c55;background:#e8c36c12}
+    .status-accepted{color:var(--green);border-color:#43f0a555;background:#43f0a512}
+    .status-refused{color:var(--red);border-color:#ff777e55;background:#ff777e12}
+    .application-card{padding:15px;margin-top:10px;border:1px solid var(--line-soft);border-radius:12px;background:#0a141c}
+    .application-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    .application-photo{width:82px;height:82px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+    .application-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .code-output{padding:14px;border:1px dashed #43f0a577;border-radius:10px;background:#43f0a50b;color:var(--green);font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;user-select:all;margin-top:10px}
+    .muted-small{font-size:11px;color:var(--muted);line-height:1.6}
+    .field textarea{font:inherit}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+
     @media(max-width:850px){
       .layout{grid-template-columns:1fr;gap:16px;padding-top:18px}
       .sidebar{position:static;padding:8px}
@@ -178,6 +194,8 @@
       .brand-name{font-size:13px}
       .brand-sub{font-size:8px}
       .system-state{display:none}
+      .top-actions{gap:6px}
+      .top-actions button{font-size:10px;padding:8px}
       .layout{padding:13px 13px 30px}
       .dashboard-grid{grid-template-columns:1fr}
       .stats{gap:7px}
@@ -212,6 +230,7 @@
     </div>
     <div class="top-actions">
       <div class="system-state" id="connectionState"><span class="pulse"></span>CONNEXION…</div>
+      <button id="accessButton" class="secondary-btn" type="button" onclick="openAccessModal()">Accès développeur / administrateur</button>
       <button id="installButton" class="install-btn hidden" type="button">Installer ALSF</button>
     </div>
   </header>
@@ -224,6 +243,7 @@
         <button class="nav-btn" data-page="map" onclick="showPage('map')"><span class="nav-icon">⌖</span>Carte</button>
         <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><span class="nav-icon">▤</span>Communications</button>
         <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-icon">♙</span>Effectifs</button>
+        <button class="nav-btn" data-page="application" onclick="showPage('application')"><span class="nav-icon">✉</span>Candidature</button>
         <button class="nav-btn" data-page="admin" onclick="showPage('admin')"><span class="nav-icon">⚙</span>Administration</button>
       </nav>
       <div class="side-foot">ALSF // ACCÈS INTERNE<br>INTERFACE DE COMMANDEMENT</div>
@@ -303,10 +323,8 @@
             <div class="field">
               <label for="memberCategory">CATÉGORIE</label>
               <select id="memberCategory">
-                <option value="ALPHA">ALPHA</option>
-                <option value="BETA">BÊTA</option>
-                <option value="GAMMA">GAMMA</option>
                 <option value="DELTA">DELTA</option>
+                <option value="ALPHA">ALPHA</option>
               </select>
             </div>
             <div class="field">
@@ -329,23 +347,52 @@
         </div>
       </section>
 
+
+      <section id="application" class="page hidden">
+        <div class="page-head">
+          <div class="eyebrow">ALSF <span class="slash">/</span> RECRUTEMENT</div>
+          <h1>Rejoindre l'Alliance</h1>
+          <p>Envoie ta candidature. Elle sera examinée par un administrateur ou un développeur.</p>
+        </div>
+        <div class="panel" id="applicationFormPanel">
+          <div class="panel-head"><h2>Nouvelle candidature</h2><span class="panel-note">INSCRIPTION</span></div>
+          <div class="field"><label for="applicationName">PSEUDO</label><input id="applicationName" type="text" maxlength="30" minlength="2" placeholder="Ton pseudo" autocomplete="nickname"></div>
+          <div class="field"><label for="applicationPhoto">PHOTO DE PROFIL (FACULTATIF)</label><input id="applicationPhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="muted-small">JPG, PNG ou WEBP — 5 Mo maximum.</span></div>
+          <div class="field"><label for="applicationMotivation">MOTIVATION</label><textarea id="applicationMotivation" class="textarea-field" minlength="10" maxlength="2000" placeholder="Explique pourquoi tu souhaites rejoindre l'Alliance…"></textarea></div>
+          <button id="submitApplicationButton" class="primary-btn" type="button" onclick="submitApplication()">Envoyer ma candidature</button>
+          <p id="applicationMessage" role="status" aria-live="polite" style="margin-top:12px"></p>
+        </div>
+        <div class="panel hidden" id="myApplicationPanel">
+          <div class="panel-head"><h2>Ma candidature</h2><span class="panel-note">SUIVI</span></div>
+          <div id="myApplicationContent"></div>
+        </div>
+        <div class="notice">Une candidature ne peut être envoyée qu'une seule fois depuis ce compte. Si tu effaces les données de ton navigateur ou changes d'appareil, ton compte anonyme peut ne plus être accessible.</div>
+      </section>
+
       <section id="admin" class="page hidden">
         <div class="page-head">
           <div class="eyebrow">ALSF <span class="slash">/</span> CONTRÔLE</div>
           <h1>Administration</h1>
-          <p>Informations techniques et paramètres de l'interface.</p>
+          <p>Gestion des candidatures, des accès et des paramètres de l'interface.</p>
         </div>
-        <div class="panel">
-          <h2>État de l'application</h2>
-          <div class="notice" id="adminStatusNotice">Connexion à Supabase en cours…</div>
+        <div class="panel"><h2>État de l'application</h2><div class="notice" id="adminStatusNotice">Connexion à Supabase en cours…</div></div>
+        <div class="panel hidden" id="applicationsAdminPanel">
+          <div class="panel-head"><h2>Candidatures reçues</h2><span class="panel-note" id="applicationsCount">0 candidature</span></div>
+          <div id="applicationsList"><div class="empty">Chargement…</div></div>
+        </div>
+        <div class="panel hidden" id="developerCodesPanel">
+          <div class="panel-head"><h2>Accès administrateur</h2><span class="panel-note">DÉVELOPPEUR</span></div>
+          <p>Génère un code à usage unique. Il expire automatiquement après 15 minutes et permet d'activer un compte administrateur.</p>
+          <button class="primary-btn" id="generateCodeButton" type="button" onclick="generateAdminCode()">Générer un code administrateur</button>
+          <div id="generatedCodeArea" aria-live="polite"></div>
         </div>
         <div class="panel">
           <h2>Hiérarchie actuelle</h2>
-          <p>ALPHA est la catégorie la plus élevée, suivie de BÊTA, GAMMA et DELTA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre.</p>
+          <p>DELTA est la catégorie la plus élevée, suivie d'ALPHA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre.</p>
         </div>
         <div class="panel">
           <h2>Stockage des données</h2>
-          <p>Les effectifs sont enregistrés dans Supabase et synchronisés en ligne. Les accès de modification sont contrôlés par les règles de sécurité de la base de données.</p>
+          <p>Les effectifs, candidatures et accès sont enregistrés dans Supabase. Les photos de candidature sont conservées dans un espace privé et accessibles aux administrateurs autorisés.</p>
         </div>
       </section>
     </main>
@@ -361,6 +408,19 @@
   </div>
 </div>
 
+
+<div id="accessModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accessModalTitle">
+  <div class="modal">
+    <div class="eyebrow">ACCÈS SÉCURISÉ</div>
+    <h2 id="accessModalTitle">Activer un accès</h2>
+    <p>Entre le code administrateur fourni par un développeur et le pseudo associé à ton compte.</p>
+    <div class="field"><label for="accessCodeInput">CODE D'ACCÈS</label><input id="accessCodeInput" type="text" maxlength="32" autocomplete="off" placeholder="Code à 32 caractères"></div>
+    <div class="field"><label for="accessNameInput">TON PSEUDO</label><input id="accessNameInput" type="text" maxlength="40" placeholder="Ton pseudo"></div>
+    <p id="accessMessage" role="status" aria-live="polite"></p>
+    <div class="modal-actions" style="gap:8px"><button class="secondary-btn" type="button" onclick="closeAccessModal()">Annuler</button><button class="primary-btn" id="redeemCodeButton" type="button" onclick="redeemAdminCode()">Activer l'accès</button></div>
+  </div>
+</div>
+
 <script>
 "use strict";
 
@@ -368,18 +428,18 @@
 const SUPABASE_URL = "https://vmvmvqnhglnthifxkajo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_K1a5f8DU7-HijfRB4UiDSQ_uD_eB230";
 
-const CATEGORY_ORDER = ["ALPHA", "BETA", "GAMMA", "DELTA"];
-const CATEGORY_LABELS = {
-  ALPHA:"ALPHA",
-  BETA:"BÊTA",
-  GAMMA:"GAMMA",
-  DELTA:"DELTA"
-};
+const CATEGORY_ORDER = ["DELTA", "ALPHA"];
+const CATEGORY_LABELS = { DELTA:"DELTA", ALPHA:"ALPHA" };
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let members = [];
 let isAdmin = false;
+let isDeveloper = false;
+let currentRole = null;
+let currentUserId = null;
+let myApplication = null;
+let applications = [];
 let isReady = false;
 let deferredInstallPrompt = null;
 
@@ -392,44 +452,41 @@ function setConnectionState(message, good = true) {
 
 async function initializeApp() {
   try {
-    let { data: sessionData, error: sessionError } = await db.auth.getSession();
+    const { data: sessionData, error: sessionError } = await db.auth.getSession();
     if (sessionError) throw sessionError;
-
     if (!sessionData.session) {
       const authResult = await db.auth.signInAnonymously();
       if (authResult.error) throw authResult.error;
     }
-
-    const { data: adminResult, error: adminError } = await db.rpc("is_lsf_admin");
-    if (adminError) throw adminError;
-
-    isAdmin = adminResult === true;
-
+    const { data: userData, error: userError } = await db.auth.getUser();
+    if (userError) throw userError;
+    currentUserId = userData.user.id;
+    await refreshRole();
     await loadMembers();
-
+    await loadMyApplication();
+    if (isAdmin) await loadApplications();
     isReady = true;
     setConnectionState("SUPABASE CONNECTÉ");
     updateAccessUI();
     renderMembers();
     renderStats();
-
+    renderMyApplication();
   } catch (error) {
     console.error("Initialisation Supabase impossible :", error);
     setConnectionState("ERREUR DE CONNEXION", false);
-
-    showMessage(
-      "Connexion impossible : " + (error.message || "erreur inconnue"),
-      "error"
-    );
-
-    document.getElementById("memberList").innerHTML =
-      '<div class="empty">Impossible de charger les effectifs. Vérifie la connexion et les paramètres Supabase.</div>';
-
+    showMessage("Connexion impossible : " + (error.message || "erreur inconnue"), "error");
+    document.getElementById("memberList").innerHTML = '<div class="empty">Impossible de charger les effectifs. Vérifie la connexion et les paramètres Supabase.</div>';
     document.getElementById("rankList").innerHTML = "";
-
-    document.getElementById("adminStatusNotice").textContent =
-      "La connexion à Supabase a échoué : " + (error.message || "erreur inconnue");
+    document.getElementById("adminStatusNotice").textContent = "La connexion à Supabase a échoué : " + (error.message || "erreur inconnue");
   }
+}
+
+async function refreshRole() {
+  const { data, error } = await db.rpc("get_lsf_role");
+  if (error) throw error;
+  currentRole = data || null;
+  isAdmin = currentRole === "admin" || currentRole === "developer";
+  isDeveloper = currentRole === "developer";
 }
 
 /* CHARGEMENT DES MEMBRES */
@@ -459,13 +516,17 @@ function isValidMember(member) {
 
 /* DROITS */
 function updateAccessUI() {
-  const addPanel = document.getElementById("addMemberPanel");
-
-  addPanel.classList.toggle("hidden", !isAdmin);
-
-  document.getElementById("adminStatusNotice").textContent = isAdmin
-    ? "Connexion Supabase active. Ton compte dispose des droits d'administration des effectifs."
-    : "Connexion Supabase active. Mode consultation : seuls les administrateurs autorisés peuvent ajouter, modifier ou supprimer des membres.";
+  document.getElementById("addMemberPanel").classList.toggle("hidden", !isAdmin);
+  document.getElementById("applicationsAdminPanel").classList.toggle("hidden", !isAdmin);
+  document.getElementById("developerCodesPanel").classList.toggle("hidden", !isDeveloper);
+  const accessButton = document.getElementById("accessButton");
+  accessButton.classList.toggle("hidden", isAdmin);
+  accessButton.textContent = "Accès développeur / administrateur";
+  document.getElementById("adminStatusNotice").textContent = isDeveloper
+    ? "Compte développeur actif. Tu peux gérer les candidatures, les effectifs et générer des codes administrateur."
+    : isAdmin
+      ? "Compte administrateur actif. Tu peux gérer les candidatures et les effectifs. La génération de codes est réservée aux développeurs."
+      : "Mode consultation. Tu peux consulter les effectifs et envoyer une candidature. Les fonctions d'administration nécessitent un accès autorisé.";
 }
 
 /* NAVIGATION */
@@ -490,6 +551,8 @@ function showPage(page) {
 
   if (page === "members") renderMembers();
   if (page === "home") renderStats();
+  if (page === "application") { loadMyApplication().then(renderMyApplication).catch(console.error); }
+  if (page === "admin" && isAdmin) { loadApplications().then(renderApplications).catch(error => console.error(error)); }
 }
 
 /* HIÉRARCHIE */
@@ -658,21 +721,21 @@ async function editMember(id) {
   }
 
   const newRank = prompt(
-    "Nouveau grade (ex : ALPHA 1, BÊTA 2, GAMMA 3, DELTA 4) :",
+    "Nouveau grade (ex : DELTA 1 ou ALPHA 2) :",
     formatRank(member)
   );
 
   if (newRank === null) return;
 
   const match = newRank.trim().toUpperCase().match(
-    /^(ALPHA|BETA|BÊTA|GAMMA|DELTA)\s+([1-9]\d*)$/
+    /^(ALPHA|DELTA)\s+([1-9]\d*)$/
   );
 
   if (!match) {
     return alert("Format invalide. Exemple : DELTA 2.");
   }
 
-  const category = match[1] === "BÊTA" ? "BETA" : match[1];
+  const category = match[1];
   const number = Number(match[2]);
 
   if (!Number.isSafeInteger(number)) {
@@ -737,6 +800,226 @@ async function deleteMember(id) {
     alert("Suppression enregistrée, mais actualisation impossible : " + error.message);
   }
 }
+
+
+/* CANDIDATURES : COMPTE UTILISATEUR */
+async function loadMyApplication() {
+  if (!currentUserId) return;
+  const { data, error } = await db.from("lsf_applications").select("id, applicant_name, motivation, status, admin_note, created_at, reviewed_at, photo_path, assigned_grade_category, assigned_grade_number").eq("applicant_id", currentUserId).maybeSingle();
+  if (error) throw error;
+  myApplication = data || null;
+}
+
+function applicationStatusLabel(status) {
+  if (status === "accepted") return "Acceptée";
+  if (status === "refused") return "Refusée";
+  return "En attente";
+}
+
+function applicationStatusClass(status) {
+  if (status === "accepted") return "status-accepted";
+  if (status === "refused") return "status-refused";
+  return "status-pending";
+}
+
+function renderMyApplication() {
+  const formPanel = document.getElementById("applicationFormPanel");
+  const statusPanel = document.getElementById("myApplicationPanel");
+  if (!myApplication) {
+    formPanel.classList.remove("hidden");
+    statusPanel.classList.add("hidden");
+    return;
+  }
+  formPanel.classList.add("hidden");
+  statusPanel.classList.remove("hidden");
+  const grade = myApplication.assigned_grade_category ? `<p style="margin-top:8px">Grade attribué : <strong>${escapeHTML(myApplication.assigned_grade_category)} ${Number(myApplication.assigned_grade_number)}</strong></p>` : "";
+  const note = myApplication.admin_note ? `<p style="margin-top:8px">Message : ${escapeHTML(myApplication.admin_note)}</p>` : "";
+  document.getElementById("myApplicationContent").innerHTML = `
+    <div class="application-top"><strong>${escapeHTML(myApplication.applicant_name)}</strong><span class="status-pill ${applicationStatusClass(myApplication.status)}">${applicationStatusLabel(myApplication.status)}</span></div>
+    <p>${escapeHTML(myApplication.motivation)}</p>${grade}${note}
+    <p class="muted-small" style="margin-top:10px">Envoyée le ${new Date(myApplication.created_at).toLocaleString("fr-FR")}</p>`;
+}
+
+async function submitApplication() {
+  if (!isReady || !currentUserId) return setApplicationMessage("La connexion n'est pas encore prête.", "error");
+  if (myApplication) return setApplicationMessage("Une candidature existe déjà sur ce compte.", "error");
+  const name = document.getElementById("applicationName").value.trim();
+  const motivation = document.getElementById("applicationMotivation").value.trim();
+  const file = document.getElementById("applicationPhoto").files[0] || null;
+  if (name.length < 2 || name.length > 30) return setApplicationMessage("Le pseudo doit contenir entre 2 et 30 caractères.", "error");
+  if (motivation.length < 10 || motivation.length > 2000) return setApplicationMessage("La motivation doit contenir entre 10 et 2 000 caractères.", "error");
+  if (file && (! ["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) return setApplicationMessage("La photo doit être au format JPG, PNG ou WEBP et ne pas dépasser 5 Mo.", "error");
+  const button = document.getElementById("submitApplicationButton");
+  button.disabled = true;
+  button.textContent = "Envoi en cours…";
+  try {
+    let photoPath = null;
+    if (file) {
+      const extension = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
+      photoPath = `${currentUserId}/${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await db.storage.from("lsf-application-photos").upload(photoPath, file, { contentType:file.type, upsert:false });
+      if (uploadError) throw uploadError;
+    }
+    const { error } = await db.from("lsf_applications").insert({ applicant_id:currentUserId, applicant_name:name, motivation, status:"pending", photo_path:photoPath });
+    if (error) throw error;
+    await loadMyApplication();
+    renderMyApplication();
+    setApplicationMessage("Candidature envoyée. Tu peux suivre son état dans cette page.", "success");
+    if (isAdmin) await loadApplications();
+  } catch (error) {
+    console.error("Envoi candidature :", error);
+    setApplicationMessage("Impossible d'envoyer la candidature : " + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Envoyer ma candidature";
+  }
+}
+
+function setApplicationMessage(message, type) {
+  const target = document.getElementById("applicationMessage");
+  target.textContent = message;
+  target.style.color = type === "success" ? "var(--green)" : "var(--red)";
+}
+
+/* CANDIDATURES : ADMINISTRATION */
+async function loadApplications() {
+  if (!isAdmin) return;
+  const { data, error } = await db.from("lsf_applications").select("id, applicant_id, applicant_name, motivation, status, admin_note, created_at, reviewed_at, reviewed_by, photo_path, assigned_grade_category, assigned_grade_number").order("created_at", { ascending:false });
+  if (error) throw error;
+  applications = data || [];
+  for (const application of applications) {
+    application.photoUrl = null;
+    if (application.photo_path) {
+      const { data: signed, error: signedError } = await db.storage.from("lsf-application-photos").createSignedUrl(application.photo_path, 300);
+      if (!signedError && signed) application.photoUrl = signed.signedUrl;
+    }
+  }
+  renderApplications();
+}
+
+function renderApplications() {
+  const list = document.getElementById("applicationsList");
+  const count = document.getElementById("applicationsCount");
+  if (!isAdmin) return;
+  count.textContent = `${applications.length} candidature${applications.length > 1 ? "s" : ""}`;
+  if (!applications.length) {
+    list.innerHTML = '<div class="empty">Aucune candidature pour le moment.</div>';
+    return;
+  }
+  list.innerHTML = applications.map(app => `
+    <article class="application-card">
+      <div class="application-top"><strong>${escapeHTML(app.applicant_name)}</strong><span class="status-pill ${applicationStatusClass(app.status)}">${applicationStatusLabel(app.status)}</span></div>
+      ${app.photoUrl ? `<img class="application-photo" src="${escapeAttribute(app.photoUrl)}" alt="Photo de ${escapeAttribute(app.applicant_name)}">` : '<p class="muted-small">Aucune photo fournie.</p>'}
+      <p style="white-space:pre-wrap">${escapeHTML(app.motivation)}</p>
+      <p class="muted-small" style="margin-top:8px">Reçue le ${new Date(app.created_at).toLocaleString("fr-FR")}</p>
+      ${app.status === "pending" ? `
+        <div class="form-grid" style="margin-top:12px">
+          <div class="field"><label for="gradeCategory-${app.id}">GRADE À ATTRIBUER</label><select id="gradeCategory-${app.id}"><option value="DELTA">DELTA</option><option value="ALPHA">ALPHA</option></select></div>
+          <div class="field"><label for="gradeNumber-${app.id}">NUMÉRO</label><input id="gradeNumber-${app.id}" type="number" min="1" step="1" value="1"></div>
+        </div>
+        <div class="field"><label for="reviewNote-${app.id}">MESSAGE (FACULTATIF)</label><input id="reviewNote-${app.id}" type="text" maxlength="500" placeholder="Message pour le candidat"></div>
+        <div class="application-actions"><button class="primary-btn" type="button" onclick="reviewApplication('${escapeAttribute(app.id)}','accepted')">Accepter</button><button class="danger-btn" type="button" onclick="reviewApplication('${escapeAttribute(app.id)}','refused')">Refuser</button></div>
+      ` : `
+        ${app.assigned_grade_category ? `<p style="margin-top:8px">Grade attribué : <strong>${escapeHTML(app.assigned_grade_category)} ${Number(app.assigned_grade_number)}</strong></p>` : ""}
+        ${app.admin_note ? `<p style="margin-top:8px">Message : ${escapeHTML(app.admin_note)}</p>` : ""}
+      `}
+    </article>`).join("");
+}
+
+async function reviewApplication(id, decision) {
+  if (!isAdmin) return alert("Accès refusé.");
+  const app = applications.find(item => item.id === id);
+  if (!app || app.status !== "pending") return alert("Cette candidature a déjà été traitée.");
+  let category = null;
+  let number = null;
+  let note = document.getElementById(`reviewNote-${id}`).value.trim() || null;
+  if (decision === "accepted") {
+    category = document.getElementById(`gradeCategory-${id}`).value;
+    number = Number(document.getElementById(`gradeNumber-${id}`).value);
+    if (!["ALPHA", "DELTA"].includes(category) || !Number.isSafeInteger(number) || number < 1) return alert("Choisis un grade valide et un numéro supérieur ou égal à 1.");
+    if (members.some(member => member.category === category && Number(member.number) === number)) return alert("Ce rang est déjà occupé. Choisis un autre numéro ou une autre catégorie.");
+    if (!confirm(`Accepter ${app.applicant_name} avec le grade ${category} ${number} ?`)) return;
+  } else if (!confirm(`Refuser la candidature de ${app.applicant_name} ?`)) return;
+  try {
+    const { data, error } = await db.rpc("review_lsf_application", { p_application_id:id, p_decision:decision, p_grade_category:category, p_grade_number:number, p_admin_note:note });
+    if (error) throw error;
+    await Promise.all([loadApplications(), loadMembers()]);
+    renderMembers();
+    if (myApplication && myApplication.id === id) { await loadMyApplication(); renderMyApplication(); }
+    alert(decision === "accepted" ? "Candidature acceptée et membre ajouté." : "Candidature refusée.");
+  } catch (error) {
+    console.error("Traitement candidature :", error);
+    alert("Impossible de traiter la candidature : " + error.message);
+  }
+}
+
+/* ACTIVATION ADMINISTRATEUR */
+function openAccessModal() {
+  document.getElementById("accessMessage").textContent = "";
+  document.getElementById("accessModal").classList.remove("hidden");
+}
+function closeAccessModal() { document.getElementById("accessModal").classList.add("hidden"); }
+
+async function redeemAdminCode() {
+  if (!isReady) return setAccessMessage("La connexion n'est pas prête.", "error");
+  const code = document.getElementById("accessCodeInput").value.trim().toUpperCase();
+  const name = document.getElementById("accessNameInput").value.trim();
+  if (!/^[A-F0-9]{32}$/.test(code)) return setAccessMessage("Le code doit contenir 32 caractères.", "error");
+  if (name.length < 2 || name.length > 40) return setAccessMessage("Le pseudo doit contenir entre 2 et 40 caractères.", "error");
+  const button = document.getElementById("redeemCodeButton");
+  button.disabled = true;
+  try {
+    const { data, error } = await db.rpc("redeem_lsf_admin_code", { p_code:code, p_member_name:name });
+    if (error) throw error;
+    await refreshRole();
+    updateAccessUI();
+    await loadMembers();
+    await loadApplications();
+    renderMembers();
+    closeAccessModal();
+    alert("Accès administrateur activé. Ton grade initial est ALPHA 1.");
+  } catch (error) {
+    console.error("Activation accès :", error);
+    setAccessMessage("Activation impossible : " + error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function setAccessMessage(message, type) {
+  const target = document.getElementById("accessMessage");
+  target.textContent = message;
+  target.style.color = type === "success" ? "var(--green)" : "var(--red)";
+}
+
+/* GÉNÉRATION DE CODES : DÉVELOPPEUR UNIQUEMENT */
+async function generateAdminCode() {
+  if (!isDeveloper) return alert("Seuls les développeurs peuvent générer des codes.");
+  const button = document.getElementById("generateCodeButton");
+  const area = document.getElementById("generatedCodeArea");
+  button.disabled = true;
+  button.textContent = "Génération…";
+  area.textContent = "";
+  try {
+    const { data, error } = await db.rpc("generate_lsf_admin_code");
+    if (error) throw error;
+    area.innerHTML = `<p style="margin-top:12px">Code généré. Il est utilisable une seule fois et expire dans 15 minutes. Copie-le maintenant : il ne sera plus affiché après avoir quitté cette page.</p><div class="code-output" id="generatedCodeValue">${escapeHTML(data)}</div><button class="secondary-btn" type="button" style="margin-top:10px" onclick="copyGeneratedCode()">Copier le code</button>`;
+  } catch (error) {
+    console.error("Génération code :", error);
+    area.textContent = "Impossible de générer le code : " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Générer un code administrateur";
+  }
+}
+
+async function copyGeneratedCode() {
+  const code = document.getElementById("generatedCodeValue")?.textContent;
+  if (!code) return;
+  try { await navigator.clipboard.writeText(code); alert("Code copié."); }
+  catch { alert("Copie automatique impossible. Sélectionne le code et copie-le manuellement."); }
+}
+
 
 /* MESSAGES */
 function showMessage(message, type) {
