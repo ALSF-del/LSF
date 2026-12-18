@@ -254,6 +254,11 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* RECHERCHE + COMMUNICATIONS LSF */
+.global-search{position:relative;width:min(390px,42vw)}.global-search input{width:100%;background:#0b141a;border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 38px;color:var(--text);outline:none}.global-search:before{content:"⌕";position:absolute;left:13px;top:7px;color:var(--green);font-size:22px;z-index:1}.search-results{position:absolute;z-index:80;top:calc(100% + 8px);left:0;right:0;background:#101c23;border:1px solid #43f0a54a;border-radius:12px;box-shadow:0 16px 40px #0009;max-height:330px;overflow:auto}.search-result{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #ffffff0d;color:var(--text);padding:11px 14px}.search-result:hover{background:#43f0a512}.search-result small{display:block;color:var(--muted);margin-top:3px}.comm-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;min-height:570px}.comm-sidebar,.comm-main{background:#0d171d;border:1px solid var(--line);border-radius:15px;overflow:hidden}.comm-sidebar{padding:14px}.comm-sidebar-head,.comm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.comm-group{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:11px;border-radius:11px;margin-top:5px}.comm-group.active,.comm-group:hover{background:#43f0a512;border-color:#43f0a533}.comm-avatar{width:36px;height:36px;border-radius:12px;background:#43f0a51a;border:1px solid #43f0a54a;color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}.comm-group small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.comm-main{display:flex;flex-direction:column;min-height:570px}.comm-head{padding:15px 18px}.comm-messages{padding:18px;flex:1;overflow:auto;max-height:420px;display:flex;flex-direction:column;gap:10px}.comm-bubble{max-width:min(78%,620px);padding:10px 13px;border-radius:13px;background:#17262e;border:1px solid #ffffff0c;align-self:flex-start;overflow-wrap:anywhere}.comm-bubble.mine{align-self:flex-end;background:#12352b;border-color:#43f0a533}.comm-bubble strong{display:block;font-size:11px;color:var(--green);margin-bottom:4px}.comm-bubble time{display:block;text-align:right;font-size:9px;color:var(--muted);margin-top:5px}.comm-compose{padding:13px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}.comm-compose input{flex:1;min-width:0;background:#071015;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text)}.comm-compose button,.comm-small-btn{border:1px solid #43f0a54a;background:#43f0a512;color:var(--green);border-radius:10px;padding:10px 13px}.emoji-row{display:flex;gap:6px;flex-wrap:wrap;padding:0 13px 12px}.neon-emoji{font-size:19px;border:1px solid #43f0a54a;background:#43f0a510;border-radius:9px;padding:5px 8px;filter:drop-shadow(0 0 5px #43f0a555)}.forum-card{background:#0d171d;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:10px}.forum-card h3{margin:0 0 7px}.forum-card p{color:var(--muted);white-space:pre-wrap}.comm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.comm-tabs button{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);padding:9px 13px}.comm-tabs button.active{border-color:#43f0a555;color:var(--green);background:#43f0a512}.comm-muted{color:var(--muted);font-size:12px}.comm-create{display:flex;gap:8px;align-items:center}
+@media(max-width:760px){.global-search{width:min(230px,48vw)}.comm-layout{grid-template-columns:1fr}.comm-sidebar{max-height:230px;overflow:auto}.comm-main{min-height:480px}.comm-messages{max-height:340px}.top-actions{gap:7px}}
+
 </style>
 </head>
 
@@ -354,6 +359,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       </div>
     </div>
     <div class="top-actions">
+      <div class="global-search"><input id="globalSearchInput" type="search" placeholder="Rechercher dans LSF…" autocomplete="off" oninput="runGlobalSearch(this.value)" onkeydown="if(event.key==='Escape')closeGlobalSearch()"><div id="globalSearchResults" class="search-results hidden"></div></div>
       <div class="system-state" id="connectionState"><span class="pulse"></span>CONNEXION…</div>
       <button id="installButton" class="install-btn hidden" type="button">Installer ALSF</button>
     </div>
@@ -398,7 +404,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         <div class="section-label">MODULES DISPONIBLES</div>
         <div class="dashboard-grid">
           <button class="module-card" onclick="showPage('map')"><div class="module-icon">⌖</div><div class="module-title">Carte stratégique</div><div class="module-desc">Globe 3D, vue satellite et repères géographiques.</div></button>
-          <button class="module-card" onclick="showPage('chat')"><div class="module-icon">▤</div><div class="module-title">Communications</div><div class="module-desc">Espace réservé aux futures communications internes.</div></button>
+          <button class="module-card" onclick="showPage('chat')"><div class="module-icon">▤</div><div class="module-title">Communications</div><div class="module-desc">Messagerie des membres, groupes, forums et annonces internes.</div></button>
           <button class="module-card" onclick="showPage('members')"><div class="module-icon">♙</div><div class="module-title">Gestion des effectifs</div><div class="module-desc">Consulter et gérer les grades des membres.</div></button>
           <button class="module-card" onclick="showPage('admin')"><div class="module-icon">⚙</div><div class="module-title">Administration</div><div class="module-desc">Informations et paramètres de l'interface.</div></button>
         </div>
@@ -505,7 +511,12 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
       <section id="chat" class="page hidden">
         <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> RÉSEAU</div><h1>Communications</h1><p>Centre de communication interne.</p></div>
-        <div class="panel"><div class="panel-head"><h2>Réseau de communication</h2><span class="panel-note">EN PRÉPARATION</span></div><div class="notice">Le système de messagerie n'est pas encore connecté. Une base de données et un service serveur seront nécessaires pour permettre aux membres de communiquer entre différents appareils.</div></div>
+        <div class="comm-tabs"><button id="chatTabButton" class="active" onclick="switchCommTab('chat')">MESSAGERIE</button><button id="forumTabButton" onclick="switchCommTab('forum')">FORUMS & PUBLICATIONS</button></div>
+        <div id="chatWorkspace" class="comm-layout">
+          <aside class="comm-sidebar"><div class="comm-sidebar-head"><strong>Discussions</strong><div class="comm-create"><button class="comm-small-btn" onclick="createPrivateChat()" title="Nouveau message privé">＋ Message</button><button class="comm-small-btn" onclick="createChatGroup()">＋ Groupe</button></div></div><div id="chatGroupList"><div class="comm-muted">Chargement des groupes…</div></div></aside>
+          <div class="comm-main"><div class="comm-head"><div><strong id="activeChatName">Groupe général</strong><div id="activeChatInfo" class="comm-muted">Tous les membres de LSF</div></div><span class="panel-note">RÉSEAU LSF</span></div><div id="chatMessages" class="comm-messages"><div class="comm-muted">Chargement des messages…</div></div><div class="emoji-row" id="chatEmojiPicker"><button class="neon-emoji" onclick="insertChatEmoji('⚡')">⚡</button><button class="neon-emoji" onclick="insertChatEmoji('🟢')">🟢</button><button class="neon-emoji" onclick="insertChatEmoji('💚')">💚</button><button class="neon-emoji" onclick="insertChatEmoji('👾')">👾</button><button class="neon-emoji" onclick="insertChatEmoji('🛰️')">🛰️</button><button class="neon-emoji" onclick="insertChatEmoji('🔰')">🔰</button><button class="neon-emoji" onclick="insertChatEmoji('☢️')">☢️</button><button class="neon-emoji" onclick="insertChatEmoji('🧪')">🧪</button></div><form class="comm-compose" onsubmit="sendChatMessage(event)"><input id="chatMessageInput" maxlength="2000" placeholder="Écrire un message…" autocomplete="off"><button type="submit">Envoyer ↗</button></form></div>
+        </div>
+        <div id="forumWorkspace" class="hidden"><div class="panel"><div class="panel-head"><h2>Forums de l'Alliance</h2><span class="panel-note">LECTURE MEMBRES · PUBLICATION ADMIN/DEV</span></div><div id="forumComposer" class="hidden"><input id="forumTitleInput" maxlength="140" placeholder="Titre de la publication" style="width:100%;margin:8px 0;padding:12px;background:#071015;border:1px solid var(--line);border-radius:10px;color:var(--text)"><textarea id="forumBodyInput" maxlength="12000" rows="4" placeholder="Rédige une annonce ou ouvre un sujet…" style="width:100%;padding:12px;background:#071015;border:1px solid var(--line);border-radius:10px;color:var(--text)"></textarea><button class="primary-btn" style="margin-top:10px" onclick="publishForumPost()">Publier</button></div><div id="forumPosts"><div class="comm-muted">Chargement des publications…</div></div></div></div>
       </section>
 
       <section id="members" class="page hidden">
@@ -761,6 +772,7 @@ async function initializeApp(){
     try{
       await loadMembers();
       renderMembers();
+      await initializeCommunications();
     }catch(error){
       console.error("Chargement des membres impossible :",error);
       document.getElementById("memberList").innerHTML=
@@ -2135,6 +2147,109 @@ function showInstallHelp(){
   document.getElementById("installHelp").classList.remove("hidden");
 }
 function closeInstallHelp(){document.getElementById("installHelp").classList.add("hidden")}
+
+
+/* RECHERCHE GLOBALE */
+let commGroups=[],activeChatGroup=null,chatChannel=null,chatRealtimeChannel=null,forumPosts=[],commAuthorName="Membre LSF";
+function closeGlobalSearch(){const box=document.getElementById("globalSearchResults");if(box)box.classList.add("hidden")}
+function runGlobalSearch(value){
+  const box=document.getElementById("globalSearchResults");if(!box)return;
+  const q=String(value||"").trim().toLocaleLowerCase("fr");
+  if(q.length<2){box.classList.add("hidden");box.innerHTML="";return;}
+  const results=[];
+  (members||[]).forEach(m=>{const name=m.member_name||"";if(name.toLocaleLowerCase("fr").includes(q))results.push({label:name,detail:(m.grade_category||"")+" "+(m.grade_number||""),page:"members"})});
+  (commGroups||[]).forEach(g=>{if((g.name||"").toLocaleLowerCase("fr").includes(q))results.push({label:g.name,detail:"Groupe de discussion",page:"chat",group:g.id})});
+  (forumPosts||[]).forEach(post=>{if(((post.title||"")+" "+(post.body||"")).toLocaleLowerCase("fr").includes(q))results.push({label:post.title,detail:"Publication du forum",page:"chat",forum:true})});
+  box.innerHTML=results.length?results.slice(0,12).map((r,i)=>`<button class="search-result" onclick="openSearchResult(${i})"><strong>${escapeHTML(r.label)}</strong><small>${escapeHTML(r.detail)}</small></button>`).join(""):'<div class="search-result comm-muted">Aucun résultat.</div>';
+  window._lsfSearchResults=results;box.classList.remove("hidden");
+}
+function openSearchResult(index){const r=(window._lsfSearchResults||[])[index];if(!r)return;showPage(r.page);if(r.page==="chat"){if(r.forum)switchCommTab("forum");else if(r.group)selectChatGroup(r.group);}closeGlobalSearch();document.getElementById("globalSearchInput").value=""}
+document.addEventListener("click",e=>{if(!e.target.closest(".global-search"))closeGlobalSearch()});
+
+/* MESSAGERIE LSF */
+async function initializeCommunications(){
+  try{
+    const {data:ownProfile}=await db.from("alsf_members").select("member_name").eq("user_id",currentUser.id).maybeSingle();
+    commAuthorName=ownProfile?.member_name||"Membre LSF";
+    const {data:groups,error}=await db.from("lsf_chat_groups").select("id,name,description,is_general,created_by,created_at").order("is_general",{ascending:false}).order("created_at",{ascending:true});
+    if(error)throw error;
+    commGroups=groups||[];
+    renderChatGroups();
+    const general=commGroups.find(g=>g.is_general)||commGroups[0];
+    if(general)await selectChatGroup(general.id);
+    const {data:posts,error:postError}=await db.from("lsf_forum_posts").select("id,title,body,author_name,author_role,created_at").order("created_at",{ascending:false}).limit(100);
+    if(postError)throw postError;
+    forumPosts=posts||[];renderForumPosts();
+    document.getElementById("forumComposer").classList.toggle("hidden",!isAdmin);
+    if(chatRealtimeChannel)db.removeChannel(chatRealtimeChannel);
+    chatRealtimeChannel=db.channel("lsf-chat-groups-live").on("postgres_changes",{event:"*",schema:"public",table:"lsf_chat_messages"},payload=>{if(activeChatGroup&&(payload.new?.group_id===activeChatGroup||payload.old?.group_id===activeChatGroup))loadChatMessages()}).subscribe();
+    db.channel("lsf-forum-live").on("postgres_changes",{event:"*",schema:"public",table:"lsf_forum_posts"},()=>loadForumPosts()).subscribe();
+  }catch(error){console.error("Communications LSF :",error);const el=document.getElementById("chatMessages");if(el)el.innerHTML='<div class="comm-muted">Le module de communication n’est pas encore configuré dans Supabase : '+escapeHTML(error.message)+'.</div>';}
+}
+function renderChatGroups(){const el=document.getElementById("chatGroupList");if(!el)return;el.innerHTML=commGroups.length?commGroups.map(g=>`<button class="comm-group ${activeChatGroup===g.id?'active':''}" onclick="selectChatGroup('${g.id}')"><span class="comm-avatar">${g.is_general?'◎':'#'}</span><span><strong>${escapeHTML(g.name)}</strong><small>${g.is_general?'Tous les membres':(String(g.description||'').startsWith('DM:')?'Message privé':'Groupe privé')}</small></span></button>`).join(""):'<div class="comm-muted">Aucun groupe disponible.</div>'}
+async function selectChatGroup(groupId){
+  const group=commGroups.find(g=>g.id===groupId);if(!group)return;
+  activeChatGroup=groupId;renderChatGroups();
+  document.getElementById("activeChatName").textContent=group.name;
+  document.getElementById("activeChatInfo").textContent=group.is_general?"Groupe général · tous les membres LSF":(String(group.description||'').startsWith('DM:')?"Conversation privée":"Groupe de discussion");
+  await loadChatMessages();
+}
+async function loadChatMessages(){if(!activeChatGroup)return;const el=document.getElementById("chatMessages");el.innerHTML='<div class="comm-muted">Chargement…</div>';
+  const {data,error}=await db.from("lsf_chat_messages").select("id,group_id,user_id,author_name,body,created_at").eq("group_id",activeChatGroup).order("created_at",{ascending:true}).limit(200);
+  if(error){el.innerHTML='<div class="comm-muted">'+escapeHTML(error.message)+'</div>';return;}
+  el.innerHTML=(data||[]).length?(data||[]).map(m=>`<div class="comm-bubble ${m.user_id===currentUser.id?'mine':''}"><strong>${escapeHTML(m.author_name||'Membre LSF')}</strong><span>${escapeHTML(m.body).replace(/\n/g,'<br>')}</span><time>${new Date(m.created_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</time></div>`).join(""):'<div class="comm-muted">Aucun message. Lance la conversation !</div>';
+  el.scrollTop=el.scrollHeight;
+}
+async function sendChatMessage(event){event.preventDefault();const input=document.getElementById("chatMessageInput"),body=input.value.trim();if(!body||!activeChatGroup)return;
+  input.disabled=true;
+  try{const {error}=await db.from("lsf_chat_messages").insert({group_id:activeChatGroup,user_id:currentUser.id,author_name:commAuthorName,body});if(error)throw error;input.value="";await loadChatMessages();}
+  catch(error){alert("Message non envoyé : "+error.message)}finally{input.disabled=false;input.focus()}
+}
+function insertChatEmoji(emoji){const input=document.getElementById("chatMessageInput");input.value+=emoji;input.focus()}
+async function createChatGroup(){const name=prompt("Nom du nouveau groupe :");if(!name||!name.trim())return;
+  try{
+    const {data,error}=await db.from("lsf_chat_groups").insert({name:name.trim().slice(0,60),description:"",created_by:currentUser.id,is_general:false}).select("id,name,description,is_general,created_by,created_at").single();if(error)throw error;
+    const {data:activeMembers,error:listError}=await db.rpc("lsf_list_active_members");if(listError)throw listError;
+    const choices=(activeMembers||[]).filter(m=>m.user_id!==currentUser.id).map(m=>m.member_name+" ("+m.grade_category+" "+m.grade_number+")");
+    const selected=choices.length?prompt(`Membres à ajouter (noms séparés par des virgules).\n${choices.join(" · ")}\nLaisse vide pour créer un groupe avec toi seul.`):"";
+    const ids=[currentUser.id];
+    if(selected&&selected.trim()){
+      selected.split(",").map(x=>x.trim().toLocaleLowerCase("fr")).forEach(namePart=>{
+        const found=(activeMembers||[]).find(m=>m.user_id!==currentUser.id&&(m.member_name+" ("+m.grade_category+" "+m.grade_number+")").toLocaleLowerCase("fr")===namePart);
+        if(found&&!ids.includes(found.user_id))ids.push(found.user_id);
+      });
+    }
+    const {error:memberError}=await db.from("lsf_chat_group_members").insert(ids.map(user_id=>({group_id:data.id,user_id})));if(memberError)throw memberError;
+    commGroups.push(data);await selectChatGroup(data.id);renderChatGroups();
+  }catch(error){alert("Impossible de créer le groupe : "+error.message)}
+}
+async function createPrivateChat(){
+  try{
+    const {data:activeMembers,error}=await db.rpc("lsf_list_active_members");
+    if(error)throw error;
+    const others=(activeMembers||[]).filter(m=>m.user_id&&m.user_id!==currentUser.id);
+    if(!others.length)return alert("Aucun autre membre actif n’est disponible.");
+    const list=others.map((m,i)=>`${i+1}. ${m.member_name} — ${m.grade_category||""} ${m.grade_number||""}`).join("\n");
+    const answer=prompt("Avec quel membre veux-tu discuter ?\n\n"+list+"\n\nEntre le numéro correspondant :");
+    if(answer===null)return;
+    const index=Number.parseInt(answer,10)-1;
+    if(!Number.isInteger(index)||index<0||index>=others.length)return alert("Numéro invalide.");
+    const target=others[index];
+    const {data:group,error:createError}=await db.from("lsf_chat_groups").insert({name:target.member_name,description:"DM:"+target.user_id,created_by:currentUser.id,is_general:false}).select("id,name,description,is_general,created_by,created_at").single();
+    if(createError)throw createError;
+    const {error:memberError}=await db.from("lsf_chat_group_members").insert([{group_id:group.id,user_id:currentUser.id},{group_id:group.id,user_id:target.user_id}]);
+    if(memberError)throw memberError;
+    commGroups.push(group);
+    await selectChatGroup(group.id);
+    renderChatGroups();
+  }catch(error){alert("Impossible d’ouvrir la conversation : "+error.message)}
+}
+function switchCommTab(tab){const chat=tab==="chat";document.getElementById("chatWorkspace").classList.toggle("hidden",!chat);document.getElementById("forumWorkspace").classList.toggle("hidden",chat);document.getElementById("chatTabButton").classList.toggle("active",chat);document.getElementById("forumTabButton").classList.toggle("active",!chat);if(!chat)loadForumPosts()}
+async function loadForumPosts(){const {data,error}=await db.from("lsf_forum_posts").select("id,title,body,author_name,author_role,created_at").order("created_at",{ascending:false}).limit(100);if(error){document.getElementById("forumPosts").innerHTML='<div class="comm-muted">'+escapeHTML(error.message)+'</div>';return;}forumPosts=data||[];renderForumPosts()}
+function renderForumPosts(){const el=document.getElementById("forumPosts");if(!el)return;el.innerHTML=forumPosts.length?forumPosts.map(p=>`<article class="forum-card"><div class="comm-muted">${escapeHTML(p.author_role||'Équipe LSF')} · ${new Date(p.created_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.body)}</p></article>`).join(""):'<div class="comm-muted" style="padding:16px 0">Aucune publication pour le moment.</div>'}
+async function publishForumPost(){if(!isAdmin)return alert("Publication réservée aux administrateurs et développeurs.");const title=document.getElementById("forumTitleInput").value.trim(),body=document.getElementById("forumBodyInput").value.trim();if(title.length<3||body.length<5)return alert("Ajoute un titre et un contenu plus complet.");
+  try{const {error}=await db.from("lsf_forum_posts").insert({title,body,author_id:currentUser.id,author_name:commAuthorName,author_role:isDeveloper?"DÉVELOPPEUR":"ADMINISTRATEUR"});if(error)throw error;document.getElementById("forumTitleInput").value="";document.getElementById("forumBodyInput").value="";await loadForumPosts();alert("Publication mise en ligne.");}catch(error){alert("Publication impossible : "+error.message)}
+}
 
 /* SERVICE WORKER */
 if("serviceWorker" in navigator){
