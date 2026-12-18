@@ -2205,26 +2205,9 @@ async function initializeCommunications(){
     if(error)throw error;
     commGroups=groups||[];
 
-    // Le groupe réservé à l'équipe est unique. Il est créé automatiquement
-    // par un admin/dev si nécessaire, puis les comptes admin/dev y sont ajoutés.
-    if(isAdmin){
-      let staffGroup=commGroups.find(g=>g.description==="LSF:ADMIN_DEV");
-      if(!staffGroup){
-        const {data:created,error:createError}=await db.from("lsf_chat_groups").insert({name:"Admins & développeurs",description:"LSF:ADMIN_DEV",created_by:currentUser.id,is_general:false}).select("id,name,description,is_general,created_by,created_at").single();
-        if(createError)throw createError;
-        staffGroup=created;commGroups.push(created);
-      }
-      const {data:staff,error:staffError}=await db.from("alsf_members").select("user_id").eq("is_active",true).in("system_role",["admin","developer"]);
-      if(staffError)throw staffError;
-      const staffIds=(staff||[]).map(m=>m.user_id).filter(Boolean);
-      if(!staffIds.includes(currentUser.id))staffIds.push(currentUser.id);
-      if(staffIds.length){
-        const {error:memberError}=await db.from("lsf_chat_group_members").upsert(staffIds.map(user_id=>({group_id:staffGroup.id,user_id})),{onConflict:"group_id,user_id",ignoreDuplicates:true});
-        if(memberError)throw memberError;
-      }
-    }
-    // Ne présenter que les deux espaces officiels. Les anciens groupes/DM
-    // restent en base mais ne sont plus proposés dans l'interface.
+    // Les deux espaces sont provisionnés côté Supabase (SQL Editor).
+    // Le navigateur ne crée aucun groupe et ne modifie aucune appartenance.
+    // Cela évite les erreurs RLS et empêche un membre de s'ajouter à l'espace privé.
     commGroups=commGroups.filter(g=>g.is_general|| (isAdmin&&g.description==="LSF:ADMIN_DEV"));
     renderChatGroups();
     const general=commGroups.find(g=>g.is_general);
