@@ -787,9 +787,14 @@ async function redeemAccessCode(){
     if(error)throw error;
     showMessage(data||"Accès administrateur activé.","success","codeMessage");
     await initializeApp();
-  }catch(error){
+   }catch(error){
     console.error("Activation du code impossible :",error);
-    showMessage("Code invalide, expiré ou déjà utilisé : "+(error.message||""),"error","codeMessage");
+    showMessage(
+      "ERREUR SUPABASE : "+(error.message||"Erreur inconnue.")+
+      (error.code?" | Code technique : "+error.code:""),
+      "error",
+      "codeMessage"
+    );
   }finally{
     button.disabled=false;
     button.textContent="Activer mon accès";
