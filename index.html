@@ -871,7 +871,13 @@ async function initializeApp() {
     if (applicationError) throw applicationError;
 
     const hasAccess = isAdmin || (application && application.status === "accepted");
-
+    console.log("DIAGNOSTIC ALSF :", {
+      userId: currentUser.id,
+      role: currentRole,
+      isAdmin: isAdmin,
+      applicationStatus: application ? application.status : "aucune candidature",
+      hasAccess: hasAccess
+      });
     if (!hasAccess) {
       isReady = false;
       showGate();
