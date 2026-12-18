@@ -205,6 +205,17 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .map-popup-title{font-weight:850;color:#43f0a5;font-size:13px;margin-bottom:4px}
 .map-popup-description{font-size:11px;color:#a8bac2}
 .maplibregl-marker{cursor:pointer}
+ .map-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.map-feature-item{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px;margin-top:8px;border:1px solid var(--lineSoft);border-radius:10px;background:#0a141c}
+.map-feature-item .member-info{min-width:0}
+.map-feature-item .member-name{font-size:12px}
+.map-feature-actions{display:flex;gap:5px;flex:none}
+.map-feature-actions button{padding:6px 8px;font-size:10px}
+.map-shared-dot{width:10px;height:10px;border-radius:50%;background:#e8c36c;border:2px solid #fff;box-shadow:0 0 0 5px #e8c36c33,0 0 14px #e8c36c}
+.map-stale{color:var(--gold)!important}
+.map-fresh{color:var(--green)!important}
+.map-drawing-point{width:10px;height:10px;border-radius:50%;background:#ff777e;border:2px solid white;box-shadow:0 0 0 4px #ff777e44}
+@media(max-width:560px){.map-feature-grid{grid-template-columns:1fr}}
 .map-user-marker{
   width:18px;height:18px;border-radius:50%;background:#45d9f5;
   border:3px solid white;box-shadow:0 0 0 7px #45d9f533,0 0 20px #45d9f5;
@@ -398,7 +409,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         <div class="page-head">
           <div class="eyebrow">ALSF <span class="slash">/</span> GÉOGRAPHIE</div>
           <h1>Carte stratégique</h1>
-          <p>Visualisation géographique du territoire et des repères de l'Alliance.</p>
+          <p>Visualisation géographique du territoire, des membres et des zones de l'Alliance.</p>
         </div>
 
         <div class="panel">
@@ -427,7 +438,50 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
           <div class="map-legend">
             <span><i class="map-dot"></i> Repères des communes</span>
-            <span><i class="map-dot" style="background:#45d9f5;box-shadow:0 0 8px #45d9f5"></i> Ta position (locale)</span>
+            <span><i class="map-dot" style="background:#45d9f5;box-shadow:0 0 8px #45d9f5"></i> Ta position locale</span>
+            <span><i class="map-dot" style="background:#e8c36c;box-shadow:0 0 8px #e8c36c"></i> Membres partageant leur position</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Partage de position des membres</h2>
+          <p>Le partage est désactivé par défaut. Active-le volontairement pour rendre ta position visible aux autres membres connectés. Tu peux l'arrêter à tout moment.</p>
+          <div class="field">
+            <label for="sharingMode">MODE DE LOCALISATION</label>
+            <select id="sharingMode">
+              <option value="gps">GPS — précision élevée</option>
+              <option value="wifi">Wi-Fi / réseau — consommation réduite</option>
+              <option value="manual">Manuel — choisir sur la carte</option>
+            </select>
+          </div>
+          <div class="map-toolbar">
+            <button id="startShareButton" class="primary-btn" type="button" onclick="startSharing()">Activer le partage</button>
+            <button id="stopShareButton" class="danger-btn hidden" type="button" onclick="stopSharing()">Arrêter le partage</button>
+          </div>
+          <div id="sharingStatus" class="map-status" role="status">Ton emplacement n'est pas partagé.</div>
+          <h3 style="margin-top:18px">Membres actuellement visibles</h3>
+          <div id="sharedMembersList"><div class="empty">Chargement des positions…</div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Zones et itinéraires</h2>
+          <p>Les membres autorisés peuvent dessiner une zone ou un itinéraire directement sur la carte. Clique sur les points souhaités, puis termine le tracé pour l'enregistrer.</p>
+          <div class="map-toolbar">
+            <button id="drawZoneButton" type="button" onclick="beginDrawing('zone')">Dessiner une zone</button>
+            <button id="drawRouteButton" type="button" onclick="beginDrawing('route')">Dessiner un itinéraire</button>
+            <button id="finishDrawingButton" class="primary-btn hidden" type="button" onclick="finishDrawing()">Terminer le tracé</button>
+            <button id="cancelDrawingButton" class="secondary-btn hidden" type="button" onclick="cancelDrawing()">Annuler</button>
+          </div>
+          <div id="drawingStatus" class="map-status" role="status">Aucun tracé en cours.</div>
+          <div class="map-feature-grid">
+            <div>
+              <h3>Zones enregistrées</h3>
+              <div id="mapZonesList"><div class="empty">Aucune zone enregistrée.</div></div>
+            </div>
+            <div>
+              <h3>Itinéraires enregistrés</h3>
+              <div id="mapRoutesList"><div class="empty">Aucun itinéraire enregistré.</div></div>
+            </div>
           </div>
         </div>
 
@@ -1232,7 +1286,7 @@ async function copyGeneratedCode(){
 }
 
 /* =========================================================
-   CARTE STRATÉGIQUE — MAPLIBRE
+   CARTE STRATÉGIQUE — MAPLIBRE + SUPABASE
    ========================================================= */
 
 let strategicMap=null;
@@ -1241,6 +1295,21 @@ let currentMapLayer="satellite";
 let currentMapProjection="globe";
 let userLocationMarker=null;
 let userLocationWatch=null;
+
+/* Partage de position et outils cartographiques */
+let sharingEnabled=false;
+let activeSharingMode=null;
+let sharingProfile=null;
+let lastSharedCoordinates=null;
+let lastSharedAt=0;
+let sharedLocationMarkers={};
+let mapRealtimeChannel=null;
+let mapCollaborationStarted=false;
+let mapZones=[];
+let mapRoutes=[];
+let drawingMode=null;
+let drawingPoints=[];
+let drawingPointMarkers=[];
 
 const MAP_TOWNS={
   lesigny:{
@@ -1265,12 +1334,22 @@ function setMapStatus(message){
   if(target)target.textContent=message;
 }
 
+function setSharingStatus(message){
+  const target=document.getElementById("sharingStatus");
+  if(target)target.textContent=message;
+}
+
 function updateMapToolbar(){
-  document.getElementById("satelliteButton").classList.toggle("active",currentMapLayer==="satellite");
-  document.getElementById("streetButton").classList.toggle("active",currentMapLayer==="streets");
-  document.getElementById("globeButton").classList.toggle("active",currentMapProjection==="globe");
-  document.getElementById("flatButton").classList.toggle("active",currentMapProjection==="mercator");
-  document.getElementById("mapModeLabel").textContent=
+  const satellite=document.getElementById("satelliteButton");
+  const streets=document.getElementById("streetButton");
+  const globe=document.getElementById("globeButton");
+  const flat=document.getElementById("flatButton");
+  if(satellite)satellite.classList.toggle("active",currentMapLayer==="satellite");
+  if(streets)streets.classList.toggle("active",currentMapLayer==="streets");
+  if(globe)globe.classList.toggle("active",currentMapProjection==="globe");
+  if(flat)flat.classList.toggle("active",currentMapProjection==="mercator");
+  const label=document.getElementById("mapModeLabel");
+  if(label)label.textContent=
     (currentMapProjection==="globe"?"GLOBE 3D":"CARTE 2D")+" · "+(currentMapLayer==="satellite"?"SATELLITE":"PLAN");
 }
 
@@ -1280,11 +1359,10 @@ function initializeStrategicMap(){
     return;
   }
 
-  if (typeof maplibregl === "undefined") {
-  document.getElementById("mapStatus").textContent =
-    "Impossible de charger MapLibre. Vérifie le chargement du moteur cartographique.";
-  return;
-}
+  if(typeof maplibregl==="undefined"){
+    setMapStatus("Impossible de charger MapLibre. Vérifie le chargement du moteur cartographique.");
+    return;
+  }
 
   try{
     strategicMap=new maplibregl.Map({
@@ -1294,36 +1372,22 @@ function initializeStrategicMap(){
         sources:{
           satellite:{
             type:"raster",
-            tiles:[
-              "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-            ],
+            tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
             tileSize:256,
             maxzoom:19,
             attribution:"Tiles © Esri — Sources: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
           },
           streets:{
             type:"raster",
-            tiles:[
-              "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            ],
+            tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
             tileSize:256,
             maxzoom:19,
             attribution:"© OpenStreetMap contributors"
           }
         },
         layers:[
-          {
-            id:"satellite-layer",
-            type:"raster",
-            source:"satellite",
-            layout:{visibility:"visible"}
-          },
-          {
-            id:"streets-layer",
-            type:"raster",
-            source:"streets",
-            layout:{visibility:"none"}
-          }
+          {id:"satellite-layer",type:"raster",source:"satellite",layout:{visibility:"visible"}},
+          {id:"streets-layer",type:"raster",source:"streets",layout:{visibility:"none"}}
         ]
       },
       center:[2.3,46.6],
@@ -1336,32 +1400,29 @@ function initializeStrategicMap(){
       canvasContextAttributes:{antialias:true}
     });
 
-    strategicMap.addControl(
-      new maplibregl.NavigationControl({visualizePitch:true}),
-      "top-right"
-    );
+    strategicMap.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
     strategicMap.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-left");
     strategicMap.addControl(new maplibregl.FullscreenControl(),"top-right");
 
     strategicMap.on("load",()=>{
       mapInitialized=true;
-
       try{
         strategicMap.setProjection({type:"globe"});
       }catch(error){
         console.warn("Projection globe non disponible :",error);
       }
-
       addTownMarkers();
+      setupMapDrawingLayers();
+      strategicMap.on("click",handleStrategicMapClick);
       updateMapToolbar();
-      setMapStatus("Carte chargée. Utilise les boutons pour passer du globe 3D au plan, changer de couche ou te déplacer vers les communes.");
+      setMapStatus("Carte chargée. Les positions des membres ne sont visibles que lorsqu'ils activent volontairement le partage.");
       strategicMap.resize();
+      initializeMapCollaboration();
     });
 
     strategicMap.on("error",event=>{
       console.warn("Erreur cartographique :",event.error||event);
     });
-
   }catch(error){
     console.error("Initialisation de la carte impossible :",error);
     setMapStatus("Impossible d'initialiser la carte : "+error.message);
@@ -1370,17 +1431,12 @@ function initializeStrategicMap(){
 
 function addTownMarkers(){
   if(!strategicMap)return;
-
   Object.entries(MAP_TOWNS).forEach(([id,town])=>{
-    const popup=new maplibregl.Popup({
-      offset:18,
-      closeButton:true,
-      className:"map-popup"
-    }).setHTML(
-      '<div class="map-popup-title">'+escapeHTML(town.name)+'</div>'+
-      '<div class="map-popup-description">'+escapeHTML(town.description)+'</div>'
-    );
-
+    const popup=new maplibregl.Popup({offset:18,closeButton:true,className:"map-popup"})
+      .setHTML(
+        '<div class="map-popup-title">'+escapeHTML(town.name)+'</div>'+
+        '<div class="map-popup-description">'+escapeHTML(town.description)+'</div>'
+      );
     const markerElement=document.createElement("div");
     markerElement.style.width="13px";
     markerElement.style.height="13px";
@@ -1388,7 +1444,6 @@ function addTownMarkers(){
     markerElement.style.background="#43f0a5";
     markerElement.style.border="2px solid #ffffff";
     markerElement.style.boxShadow="0 0 0 5px #43f0a533,0 0 16px #43f0a5";
-
     new maplibregl.Marker({element:markerElement})
       .setLngLat(town.coordinates)
       .setPopup(popup)
@@ -1398,44 +1453,24 @@ function addTownMarkers(){
 
 function setMapLayer(layer){
   if(!strategicMap||!mapInitialized)return;
-
   if(layer!=="satellite"&&layer!=="streets")return;
-
   currentMapLayer=layer;
-  strategicMap.setLayoutProperty(
-    "satellite-layer",
-    "visibility",
-    layer==="satellite"?"visible":"none"
-  );
-  strategicMap.setLayoutProperty(
-    "streets-layer",
-    "visibility",
-    layer==="streets"?"visible":"none"
-  );
-
+  strategicMap.setLayoutProperty("satellite-layer","visibility",layer==="satellite"?"visible":"none");
+  strategicMap.setLayoutProperty("streets-layer","visibility",layer==="streets"?"visible":"none");
   updateMapToolbar();
-  setMapStatus(layer==="satellite"
-    ?"Vue satellite activée."
-    :"Plan OpenStreetMap activé."
-  );
+  setMapStatus(layer==="satellite"?"Vue satellite activée.":"Plan OpenStreetMap activé.");
 }
 
 function setMapProjection(projection){
   if(!strategicMap||!mapInitialized)return;
-
   if(projection!=="globe"&&projection!=="mercator")return;
-
-  currentMapProjection=projection;
-
   try{
     strategicMap.setProjection({type:projection});
+    currentMapProjection=projection;
     updateMapToolbar();
-
-    if(projection==="globe"){
-      setMapStatus("Projection globe 3D activée. Tu peux faire pivoter le globe en maintenant le clic et en déplaçant la souris.");
-    }else{
-      setMapStatus("Projection cartographique 2D activée.");
-    }
+    setMapStatus(projection==="globe"
+      ?"Projection globe 3D activée. Tu peux faire pivoter le globe en maintenant le clic."
+      :"Projection cartographique 2D activée.");
   }catch(error){
     console.error("Changement de projection impossible :",error);
     setMapStatus("Cette projection n'est pas disponible dans cette version du navigateur.");
@@ -1444,33 +1479,13 @@ function setMapProjection(projection){
 
 function focusFrance(){
   if(!strategicMap||!mapInitialized)return;
-
-  strategicMap.flyTo({
-    center:[2.3,46.6],
-    zoom:4.7,
-    pitch:0,
-    bearing:0,
-    duration:1800
-  });
-
+  strategicMap.flyTo({center:[2.3,46.6],zoom:4.7,pitch:0,bearing:0,duration:1800});
   setMapStatus("Centrage sur la France.");
 }
 
 function focusLocalArea(){
   if(!strategicMap||!mapInitialized)return;
-
-  strategicMap.fitBounds(
-    [
-      [2.55,48.69],
-      [2.66,48.77]
-    ],
-    {
-      padding:70,
-      duration:1800,
-      maxZoom:12
-    }
-  );
-
+  strategicMap.fitBounds([[2.55,48.69],[2.66,48.77]],{padding:70,duration:1800,maxZoom:12});
   setMapStatus("Zone locale : Lésigny, Servon et Férolles-Attilly.");
 }
 
@@ -1480,104 +1495,576 @@ function focusTown(id){
     setTimeout(()=>focusTown(id),700);
     return;
   }
-
   const town=MAP_TOWNS[id];
   if(!town)return;
-
-  strategicMap.flyTo({
-    center:town.coordinates,
-    zoom:14,
-    pitch:35,
-    duration:1600
-  });
-
+  strategicMap.flyTo({center:town.coordinates,zoom:14,pitch:35,duration:1600});
   setMapStatus("Localisation : "+town.name+".");
 }
 
+/* Position personnelle locale : elle n'est pas partagée */
 function toggleMyLocation(){
   if(!strategicMap||!mapInitialized){
     setMapStatus("La carte est encore en cours de chargement.");
     return;
   }
-
-  if(userLocationWatch!==null){
-    navigator.geolocation.clearWatch(userLocationWatch);
-    userLocationWatch=null;
-
-    if(userLocationMarker){
-      userLocationMarker.remove();
-      userLocationMarker=null;
-    }
-
-    document.getElementById("myLocationButton").classList.remove("active");
-    document.getElementById("myLocationButton").textContent="Ma position";
-    setMapStatus("Affichage de ta position désactivé. Aucune position n'a été envoyée à Supabase.");
+  if(userLocationMarker){
+    userLocationMarker.remove();
+    userLocationMarker=null;
+    const button=document.getElementById("myLocationButton");
+    button.classList.remove("active");
+    button.textContent="Ma position";
+    setMapStatus("Affichage local de ta position désactivé. Le partage avec les membres n'est pas modifié.");
     return;
   }
-
   if(!navigator.geolocation){
     setMapStatus("La géolocalisation n'est pas prise en charge par ce navigateur.");
     return;
   }
-
   const button=document.getElementById("myLocationButton");
   button.disabled=true;
   button.textContent="Localisation…";
-
-  navigator.geolocation.getCurrentPosition(
-    position=>{
-      const coordinates=[
-        position.coords.longitude,
-        position.coords.latitude
-      ];
-
-      const markerElement=document.createElement("div");
-      markerElement.className="map-user-marker";
-
-      userLocationMarker=new maplibregl.Marker({
-        element:markerElement
-      })
+  navigator.geolocation.getCurrentPosition(position=>{
+    const coordinates=[position.coords.longitude,position.coords.latitude];
+    const markerElement=document.createElement("div");
+    markerElement.className="map-user-marker";
+    userLocationMarker=new maplibregl.Marker({element:markerElement})
       .setLngLat(coordinates)
-      .setPopup(
-        new maplibregl.Popup({offset:15,className:"map-popup"})
-          .setHTML(
-            '<div class="map-popup-title">Ta position</div>'+
-            '<div class="map-popup-description">Visible uniquement sur cet appareil dans cette session.</div>'
-          )
-      )
+      .setPopup(new maplibregl.Popup({offset:15,className:"map-popup"}).setHTML(
+        '<div class="map-popup-title">Ta position</div>'+
+        '<div class="map-popup-description">Affichage local uniquement. Aucune position envoyée à Supabase.</div>'
+      ))
       .addTo(strategicMap);
-
-      strategicMap.flyTo({
-        center:coordinates,
-        zoom:15,
-        pitch:45,
-        duration:1700
-      });
-
-      button.disabled=false;
-      button.classList.add("active");
-      button.textContent="Masquer ma position";
-
-      setMapStatus("Position affichée localement. Elle n'est pas enregistrée ni partagée avec les autres membres.");
-    },
-    error=>{
-      button.disabled=false;
-      button.textContent="Ma position";
-
-      let message="Impossible d'obtenir ta position.";
-      if(error.code===1)message="Autorisation de géolocalisation refusée. Tu peux l'autoriser dans les paramètres du navigateur.";
-      if(error.code===2)message="Position indisponible. Réessaie dans quelques instants.";
-      if(error.code===3)message="La demande de localisation a expiré.";
-
-      setMapStatus(message);
-    },
-    {
-      enableHighAccuracy:true,
-      timeout:15000,
-      maximumAge:10000
-    }
-  );
+    strategicMap.flyTo({center:coordinates,zoom:15,pitch:45,duration:1700});
+    button.disabled=false;
+    button.classList.add("active");
+    button.textContent="Masquer ma position";
+    setMapStatus("Position affichée localement. Elle n'est pas enregistrée ni partagée avec les autres membres.");
+  },error=>{
+    button.disabled=false;
+    button.textContent="Ma position";
+    let message="Impossible d'obtenir ta position.";
+    if(error.code===1)message="Autorisation de géolocalisation refusée. Tu peux l'autoriser dans les paramètres du navigateur.";
+    if(error.code===2)message="Position indisponible. Réessaie dans quelques instants.";
+    if(error.code===3)message="La demande de localisation a expiré.";
+    setMapStatus(message);
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
 }
+
+/* PARTAGE DE POSITION ENTRE MEMBRES */
+function haversineMeters(a,b){
+  if(!a||!b)return Infinity;
+  const toRad=value=>value*Math.PI/180;
+  const lat1=toRad(a[1]),lat2=toRad(b[1]);
+  const dLat=toRad(b[1]-a[1]),dLon=toRad(b[0]-a[0]);
+  const value=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
+  return 6371000*2*Math.atan2(Math.sqrt(value),Math.sqrt(1-value));
+}
+
+function formatLocationAge(value){
+  if(!value)return "Date inconnue";
+  const minutes=Math.max(0,Math.floor((Date.now()-new Date(value).getTime())/60000));
+  if(minutes<1)return "À l'instant";
+  if(minutes<60)return "Il y a "+minutes+" min";
+  const hours=Math.floor(minutes/60);
+  if(hours<24)return "Il y a "+hours+" h";
+  return "Il y a "+Math.floor(hours/24)+" j";
+}
+
+async function getSharingProfile(){
+  if(!currentUser)throw new Error("Session utilisateur introuvable.");
+  const {data,error}=await db.from("alsf_members")
+    .select("user_id,member_name,grade_category,grade_number,is_active")
+    .eq("user_id",currentUser.id)
+    .eq("is_active",true)
+    .maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("Ton profil de membre actif est introuvable dans alsf_members. Le partage n'a pas été activé.");
+  sharingProfile=data;
+  return data;
+}
+
+async function startSharing(){
+  if(!isReady||!currentUser)return setSharingStatus("La session n'est pas prête. Recharge la page puis réessaie.");
+  if(sharingEnabled)return;
+  const button=document.getElementById("startShareButton");
+  const modeSelect=document.getElementById("sharingMode");
+  const mode=modeSelect?modeSelect.value:"gps";
+  button.disabled=true;
+  button.textContent="Activation…";
+  try{
+    const profile=await getSharingProfile();
+    const row={
+      user_id:currentUser.id,
+      member_name:profile.member_name,
+      grade_category:profile.grade_category,
+      grade_number:profile.grade_number,
+      sharing_enabled:true,
+      sharing_mode:mode,
+      updated_at:new Date().toISOString()
+    };
+    const {error}=await db.from("lsf_member_locations").upsert(row,{onConflict:"user_id"});
+    if(error)throw error;
+
+    sharingEnabled=true;
+    activeSharingMode=mode;
+    lastSharedCoordinates=null;
+    lastSharedAt=0;
+    button.classList.add("hidden");
+    document.getElementById("stopShareButton").classList.remove("hidden");
+
+    if(mode==="manual"){
+      setSharingStatus("Partage activé en mode manuel. Clique sur la carte pour choisir la position à partager.");
+      setMapStatus("Mode manuel actif : clique sur la carte pour définir ta position partagée.");
+    }else{
+      if(!navigator.geolocation)throw new Error("La géolocalisation n'est pas prise en charge par ce navigateur.");
+      const options=mode==="gps"
+        ?{enableHighAccuracy:true,maximumAge:5000,timeout:20000}
+        :{enableHighAccuracy:false,maximumAge:30000,timeout:20000};
+      userLocationWatch=navigator.geolocation.watchPosition(
+        position=>saveSharedPosition(position),
+        error=>handleSharingGeolocationError(error),
+        options
+      );
+      setSharingStatus(mode==="gps"
+        ?"Partage GPS activé. Recherche d'une position précise…"
+        :"Partage réseau activé. Le navigateur choisit les sources disponibles (Wi-Fi, réseau mobile ou GPS).");
+    }
+    await refreshSharedLocations();
+  }catch(error){
+    console.error("Activation du partage impossible :",error);
+    sharingEnabled=false;
+    activeSharingMode=null;
+    if(userLocationWatch!==null){
+      navigator.geolocation.clearWatch(userLocationWatch);
+      userLocationWatch=null;
+    }
+    if(currentUser){
+      try{
+        await db.from("lsf_member_locations")
+          .update({sharing_enabled:false,updated_at:new Date().toISOString()})
+          .eq("user_id",currentUser.id);
+      }catch(cleanupError){
+        console.warn("Nettoyage du partage après erreur impossible :",cleanupError);
+      }
+    }
+    button.classList.remove("hidden");
+    document.getElementById("stopShareButton").classList.add("hidden");
+    setSharingStatus("Impossible d'activer le partage : "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Activer le partage";
+  }
+}
+
+async function saveSharedPosition(position){
+  if(!sharingEnabled||!currentUser||!sharingProfile)return;
+  const coordinates=[position.coords.longitude,position.coords.latitude];
+  const now=Date.now();
+  const elapsed=now-lastSharedAt;
+  const moved=haversineMeters(lastSharedCoordinates,coordinates);
+  if(lastSharedCoordinates&&elapsed<10000&&moved<15)return;
+
+  const row={
+    user_id:currentUser.id,
+    member_name:sharingProfile.member_name,
+    grade_category:sharingProfile.grade_category,
+    grade_number:sharingProfile.grade_number,
+    sharing_enabled:true,
+    sharing_mode:activeSharingMode,
+    latitude:position.coords.latitude,
+    longitude:position.coords.longitude,
+    accuracy:Number.isFinite(position.coords.accuracy)?position.coords.accuracy:null,
+    updated_at:new Date().toISOString()
+  };
+  const {error}=await db.from("lsf_member_locations").upsert(row,{onConflict:"user_id"});
+  if(error){
+    console.error("Enregistrement de la position impossible :",error);
+    setSharingStatus("Erreur d'enregistrement de la position : "+error.message);
+    return;
+  }
+  lastSharedCoordinates=coordinates;
+  lastSharedAt=now;
+  setSharingStatus("Position partagée. Dernière mise à jour : "+formatLocationAge(row.updated_at)+
+    (row.accuracy!==null?" · précision estimée ±"+Math.round(row.accuracy)+" m":""));
+  await refreshSharedLocations();
+}
+
+function handleSharingGeolocationError(error){
+  let message="Impossible d'obtenir ta position.";
+  if(error.code===1)message="Autorisation de géolocalisation refusée. Autorise-la dans les paramètres du navigateur.";
+  if(error.code===2)message="Position indisponible. Vérifie les réglages de localisation de ton appareil.";
+  if(error.code===3)message="La demande de localisation a expiré. Réessaie.";
+  setSharingStatus(message);
+}
+
+async function stopSharing(){
+  if(!currentUser)return;
+  const button=document.getElementById("stopShareButton");
+  button.disabled=true;
+  if(userLocationWatch!==null){
+    navigator.geolocation.clearWatch(userLocationWatch);
+    userLocationWatch=null;
+  }
+  try{
+    const {error}=await db.from("lsf_member_locations")
+      .update({sharing_enabled:false,updated_at:new Date().toISOString()})
+      .eq("user_id",currentUser.id);
+    if(error)throw error;
+    sharingEnabled=false;
+    activeSharingMode=null;
+    lastSharedCoordinates=null;
+    lastSharedAt=0;
+    button.classList.add("hidden");
+    button.disabled=false;
+    document.getElementById("startShareButton").classList.remove("hidden");
+    removeSharedLocationMarker(currentUser.id);
+    setSharingStatus("Partage arrêté. Ta position n'est plus visible par les autres membres.");
+    await refreshSharedLocations();
+  }catch(error){
+    console.error("Arrêt du partage impossible :",error);
+    button.disabled=false;
+    setSharingStatus("Impossible d'arrêter le partage : "+error.message);
+  }
+}
+
+function removeSharedLocationMarker(userId){
+  const marker=sharedLocationMarkers[userId];
+  if(marker){
+    marker.remove();
+    delete sharedLocationMarkers[userId];
+  }
+}
+
+function updateSharedLocationMarker(row){
+  const userId=row.user_id;
+  if(!row.sharing_enabled||row.latitude===null||row.longitude===null){
+    removeSharedLocationMarker(userId);
+    return;
+  }
+  const coordinates=[Number(row.longitude),Number(row.latitude)];
+  if(!Number.isFinite(coordinates[0])||!Number.isFinite(coordinates[1]))return;
+  const title=(row.member_name||"Membre")+" · "+(row.grade_category||"")+" "+(row.grade_number||"");
+  const age=formatLocationAge(row.updated_at);
+  const markerElement=document.createElement("div");
+  markerElement.className="map-shared-dot";
+  const popup=new maplibregl.Popup({offset:15,className:"map-popup"}).setHTML(
+    '<div class="map-popup-title">'+escapeHTML(title)+'</div>'+
+    '<div class="map-popup-description">Mode : '+escapeHTML(row.sharing_mode||"inconnu")+
+    '<br>Dernière mise à jour : '+escapeHTML(age)+
+    (row.accuracy!==null&&row.accuracy!==undefined?'<br>Précision estimée : ±'+Math.round(Number(row.accuracy))+' m':"")+
+    '</div>'
+  );
+  if(sharedLocationMarkers[userId]){
+    sharedLocationMarkers[userId].setLngLat(coordinates);
+    sharedLocationMarkers[userId].setPopup(popup);
+    sharedLocationMarkers[userId].getElement().className="map-shared-dot";
+  }else{
+    sharedLocationMarkers[userId]=new maplibregl.Marker({element:markerElement})
+      .setLngLat(coordinates)
+      .setPopup(popup)
+      .addTo(strategicMap);
+  }
+}
+
+async function refreshSharedLocations(){
+  if(!strategicMap||!mapInitialized)return;
+  const {data,error}=await db.from("lsf_member_locations")
+    .select("user_id,member_name,grade_category,grade_number,sharing_enabled,sharing_mode,latitude,longitude,accuracy,updated_at")
+    .eq("sharing_enabled",true);
+  if(error){
+    console.error("Chargement des positions partagées impossible :",error);
+    setSharingStatus("Impossible de charger les positions partagées : "+error.message);
+    return;
+  }
+  const rows=data||[];
+  const activeIds=new Set(rows.map(row=>row.user_id));
+  Object.keys(sharedLocationMarkers).forEach(id=>{
+    if(!activeIds.has(id))removeSharedLocationMarker(id);
+  });
+  rows.forEach(updateSharedLocationMarker);
+  renderSharedMembers(rows);
+}
+
+function renderSharedMembers(rows){
+  const target=document.getElementById("sharedMembersList");
+  if(!target)return;
+  if(!rows.length){
+    target.innerHTML='<div class="empty">Aucun membre ne partage actuellement sa position.</div>';
+    return;
+  }
+  target.innerHTML=rows.map(row=>{
+    const id=escapeAttribute(row.user_id);
+    const rank=(row.grade_category||"")+" "+(row.grade_number||"");
+    const hasCoords=row.latitude!==null&&row.longitude!==null;
+    const age=formatLocationAge(row.updated_at);
+    const stale=Date.now()-new Date(row.updated_at).getTime()>5*60*1000;
+    return '<div class="member">'+
+      '<div class="member-info"><div class="member-name">'+escapeHTML(row.member_name||"Membre")+'</div>'+
+      '<div class="member-rank">'+escapeHTML(rank)+' · '+escapeHTML(row.sharing_mode||"")+
+      ' · <span class="'+(stale?"map-stale":"map-fresh")+'">'+escapeHTML(age)+'</span></div></div>'+
+      (hasCoords?'<button class="small-action" onclick="focusSharedMember(&quot;'+id+'&quot;)">Localiser</button>':'<span class="panel-note">Position en attente</span>')+
+      '</div>';
+  }).join("");
+}
+
+function focusSharedMember(userId){
+  const marker=sharedLocationMarkers[userId];
+  if(!marker||!strategicMap)return;
+  strategicMap.flyTo({center:marker.getLngLat(),zoom:15,pitch:35,duration:1300});
+  marker.togglePopup();
+}
+
+/* Zones et itinéraires : couches GeoJSON */
+function emptyFeatureCollection(){
+  return {type:"FeatureCollection",features:[]};
+}
+
+function setupMapDrawingLayers(){
+  if(!strategicMap)return;
+  if(!strategicMap.getSource("lsf-zones")){
+    strategicMap.addSource("lsf-zones",{type:"geojson",data:emptyFeatureCollection()});
+    strategicMap.addLayer({id:"lsf-zones-fill",type:"fill",source:"lsf-zones",paint:{"fill-color":["get","color"],"fill-opacity":0.2}});
+    strategicMap.addLayer({id:"lsf-zones-outline",type:"line",source:"lsf-zones",paint:{"line-color":["get","color"],"line-width":2}});
+  }
+  if(!strategicMap.getSource("lsf-routes")){
+    strategicMap.addSource("lsf-routes",{type:"geojson",data:emptyFeatureCollection()});
+    strategicMap.addLayer({id:"lsf-routes-line",type:"line",source:"lsf-routes",paint:{"line-color":"#45d9f5","line-width":3,"line-dasharray":[2,1]}});
+  }
+  if(!strategicMap.getSource("lsf-draft")){
+    strategicMap.addSource("lsf-draft",{type:"geojson",data:emptyFeatureCollection()});
+    strategicMap.addLayer({id:"lsf-draft-fill",type:"fill",source:"lsf-draft",paint:{"fill-color":"#ff777e","fill-opacity":0.18}});
+    strategicMap.addLayer({id:"lsf-draft-line",type:"line",source:"lsf-draft",paint:{"line-color":"#ff777e","line-width":3,"line-dasharray":[2,1]}});
+  }
+}
+
+async function initializeMapCollaboration(){
+  if(mapCollaborationStarted)return;
+  mapCollaborationStarted=true;
+  await loadMapFeatures();
+  await refreshSharedLocations();
+  if(!mapRealtimeChannel){
+    mapRealtimeChannel=db.channel("lsf-map-live")
+      .on("postgres_changes",{event:"*",schema:"public",table:"lsf_member_locations"},()=>refreshSharedLocations())
+      .on("postgres_changes",{event:"*",schema:"public",table:"lsf_map_zones"},()=>refreshMapFeatures())
+      .on("postgres_changes",{event:"*",schema:"public",table:"lsf_map_routes"},()=>refreshMapFeatures())
+      .subscribe(status=>{
+        if(status==="SUBSCRIBED")console.log("Synchronisation cartographique en temps réel active.");
+      });
+  }
+}
+
+async function loadMapFeatures(){
+  await refreshMapFeatures();
+}
+
+async function refreshMapFeatures(){
+  if(!strategicMap||!mapInitialized)return;
+  const [zonesResult,routesResult]=await Promise.all([
+    db.from("lsf_map_zones").select("id,created_by,name,description,color,geometry,created_at").order("created_at",{ascending:false}),
+    db.from("lsf_map_routes").select("id,created_by,name,description,coordinates,created_at").order("created_at",{ascending:false})
+  ]);
+  if(zonesResult.error)console.error("Chargement des zones impossible :",zonesResult.error);
+  if(routesResult.error)console.error("Chargement des itinéraires impossible :",routesResult.error);
+  mapZones=zonesResult.data||[];
+  mapRoutes=routesResult.data||[];
+
+  const zoneFeatures=mapZones.filter(row=>row.geometry&&row.geometry.type&&row.geometry.coordinates)
+    .map(row=>({type:"Feature",geometry:row.geometry,properties:{id:row.id,name:row.name,color:row.color||"#43f0a5"}}));
+  const routeFeatures=mapRoutes.filter(row=>Array.isArray(row.coordinates)&&row.coordinates.length>=2)
+    .map(row=>({type:"Feature",geometry:{type:"LineString",coordinates:row.coordinates},properties:{id:row.id,name:row.name}}));
+
+  if(strategicMap.getSource("lsf-zones"))strategicMap.getSource("lsf-zones").setData({type:"FeatureCollection",features:zoneFeatures});
+  if(strategicMap.getSource("lsf-routes"))strategicMap.getSource("lsf-routes").setData({type:"FeatureCollection",features:routeFeatures});
+  renderMapFeatureLists();
+}
+
+function renderMapFeatureLists(){
+  const zonesTarget=document.getElementById("mapZonesList");
+  const routesTarget=document.getElementById("mapRoutesList");
+  if(zonesTarget){
+    zonesTarget.innerHTML=mapZones.length?mapZones.map(row=>mapFeatureItemHTML(row,"zone")).join(""):'<div class="empty">Aucune zone enregistrée.</div>';
+  }
+  if(routesTarget){
+    routesTarget.innerHTML=mapRoutes.length?mapRoutes.map(row=>mapFeatureItemHTML(row,"route")).join(""):'<div class="empty">Aucun itinéraire enregistré.</div>';
+  }
+}
+
+function mapFeatureItemHTML(row,type){
+  const id=escapeAttribute(row.id);
+  const title=escapeHTML(row.name|| (type==="zone"?"Zone sans nom":"Itinéraire sans nom"));
+  const canDelete=!!currentUser&&row.created_by===currentUser.id;
+  return '<div class="map-feature-item"><div class="member-info"><div class="member-name">'+title+'</div>'+
+    '<div class="member-rank">'+(type==="zone"?"Zone":"Itinéraire")+'</div></div>'+
+    '<div class="map-feature-actions"><button class="small-action" onclick="focusMapFeature(&quot;'+id+'&quot;,&quot;'+type+'&quot;)">Voir</button>'+
+    (canDelete?'<button class="small-action" onclick="deleteMapFeature(&quot;'+id+'&quot;,&quot;'+type+'&quot;)">Supprimer</button>':"")+
+    '</div></div>';
+}
+
+function collectCoordinates(value,result=[]){
+  if(!Array.isArray(value))return result;
+  if(value.length>=2&&typeof value[0]==="number"&&typeof value[1]==="number"){
+    result.push(value);
+  }else{
+    value.forEach(item=>collectCoordinates(item,result));
+  }
+  return result;
+}
+
+function focusMapFeature(id,type){
+  const row=(type==="zone"?mapZones:mapRoutes).find(item=>item.id===id);
+  if(!row||!strategicMap)return;
+  const coordinates=type==="zone"?collectCoordinates(row.geometry&&row.geometry.coordinates):collectCoordinates(row.coordinates);
+  if(!coordinates.length)return;
+  const bounds=coordinates.reduce((result,coord)=>result.extend(coord),new maplibregl.LngLatBounds(coordinates[0],coordinates[0]));
+  strategicMap.fitBounds(bounds,{padding:80,maxZoom:15,duration:1300});
+}
+
+async function deleteMapFeature(id,type){
+  if(!currentUser)return alert("Session introuvable.");
+  if(!confirm("Supprimer définitivement cet élément de la carte ?"))return;
+  const table=type==="zone"?"lsf_map_zones":"lsf_map_routes";
+  const {error}=await db.from(table).delete().eq("id",id).eq("created_by",currentUser.id);
+  if(error){
+    console.error("Suppression impossible :",error);
+    setMapStatus("Impossible de supprimer cet élément : "+error.message);
+    return;
+  }
+  await refreshMapFeatures();
+  setMapStatus("Élément supprimé.");
+}
+
+/* Dessin interactif */
+function beginDrawing(mode){
+  if(!strategicMap||!mapInitialized)return setMapStatus("La carte n'est pas encore prête.");
+  if(mode!=="zone"&&mode!=="route")return;
+  cancelDrawing(false);
+  drawingMode=mode;
+  drawingPoints=[];
+  document.getElementById("drawZoneButton").classList.toggle("active",mode==="zone");
+  document.getElementById("drawRouteButton").classList.toggle("active",mode==="route");
+  document.getElementById("finishDrawingButton").classList.remove("hidden");
+  document.getElementById("cancelDrawingButton").classList.remove("hidden");
+  document.getElementById("drawingStatus").textContent=mode==="zone"
+    ?"Dessin d'une zone : clique sur au moins 3 points pour former un contour."
+    :"Dessin d'un itinéraire : clique sur au moins 2 points pour tracer le parcours.";
+}
+
+function updateDraftGeometry(){
+  if(!strategicMap||!strategicMap.getSource("lsf-draft"))return;
+  let geometry=null;
+  if(drawingPoints.length>=2){
+    if(drawingMode==="zone"&&drawingPoints.length>=3){
+      const ring=[...drawingPoints,drawingPoints[0]];
+      geometry={type:"Polygon",coordinates:[ring]};
+    }else{
+      geometry={type:"LineString",coordinates:drawingPoints};
+    }
+  }
+  strategicMap.getSource("lsf-draft").setData(geometry
+    ?{type:"FeatureCollection",features:[{type:"Feature",geometry,properties:{}}]}
+    :emptyFeatureCollection());
+}
+
+function handleStrategicMapClick(event){
+  const coordinates=[Number(event.lngLat.lng.toFixed(6)),Number(event.lngLat.lat.toFixed(6))];
+  if(drawingMode){
+    drawingPoints.push(coordinates);
+    const element=document.createElement("div");
+    element.className="map-drawing-point";
+    const marker=new maplibregl.Marker({element}).setLngLat(coordinates).addTo(strategicMap);
+    drawingPointMarkers.push(marker);
+    updateDraftGeometry();
+    document.getElementById("drawingStatus").textContent=
+      drawingPoints.length+" point(s) ajouté(s). Continue à cliquer, puis termine le tracé.";
+    return;
+  }
+  if(sharingEnabled&&activeSharingMode==="manual"){
+    saveManualSharedPosition(coordinates);
+  }
+}
+
+async function saveManualSharedPosition(coordinates){
+  if(!sharingEnabled||activeSharingMode!=="manual"||!sharingProfile)return;
+  const row={
+    user_id:currentUser.id,
+    member_name:sharingProfile.member_name,
+    grade_category:sharingProfile.grade_category,
+    grade_number:sharingProfile.grade_number,
+    sharing_enabled:true,
+    sharing_mode:"manual",
+    latitude:coordinates[1],
+    longitude:coordinates[0],
+    accuracy:null,
+    updated_at:new Date().toISOString()
+  };
+  const {error}=await db.from("lsf_member_locations").upsert(row,{onConflict:"user_id"});
+  if(error){
+    setSharingStatus("Impossible d'enregistrer cette position : "+error.message);
+    return;
+  }
+  setSharingStatus("Position manuelle partagée. Tu peux cliquer ailleurs pour la déplacer.");
+  await refreshSharedLocations();
+}
+
+async function finishDrawing(){
+  if(!drawingMode)return;
+  const mode=drawingMode;
+  const minimum=mode==="zone"?3:2;
+  if(drawingPoints.length<minimum){
+    document.getElementById("drawingStatus").textContent=
+      "Il faut au moins "+minimum+" points pour enregistrer "+(mode==="zone"?"une zone.":"un itinéraire.");
+    return;
+  }
+  const name=prompt(mode==="zone"?"Nom de la zone :":"Nom de l'itinéraire :");
+  if(!name||!name.trim())return;
+  const cleanName=name.trim().slice(0,80);
+  const table=mode==="zone"?"lsf_map_zones":"lsf_map_routes";
+  let payload;
+  if(mode==="zone"){
+    const ring=[...drawingPoints,drawingPoints[0]];
+    payload={
+      created_by:currentUser.id,
+      name:cleanName,
+      description:"",
+      color:"#43f0a5",
+      geometry:{type:"Polygon",coordinates:[ring]}
+    };
+  }else{
+    payload={created_by:currentUser.id,name:cleanName,description:"",coordinates:drawingPoints};
+  }
+  try{
+    const {error}=await db.from(table).insert(payload);
+    if(error)throw error;
+    cancelDrawing(false);
+    await refreshMapFeatures();
+    document.getElementById("drawingStatus").textContent=(mode==="zone"?"Zone":"Itinéraire")+" enregistré : "+cleanName+".";
+    setMapStatus((mode==="zone"?"Zone":"Itinéraire")+" enregistré avec succès.");
+  }catch(error){
+    console.error("Enregistrement du tracé impossible :",error);
+    document.getElementById("drawingStatus").textContent="Enregistrement impossible : "+error.message;
+  }
+}
+
+function cancelDrawing(resetMessage=true){
+  drawingMode=null;
+  drawingPoints=[];
+  drawingPointMarkers.forEach(marker=>marker.remove());
+  drawingPointMarkers=[];
+  if(strategicMap&&strategicMap.getSource("lsf-draft"))strategicMap.getSource("lsf-draft").setData(emptyFeatureCollection());
+  ["drawZoneButton","drawRouteButton","finishDrawingButton","cancelDrawingButton"].forEach(id=>{
+    const element=document.getElementById(id);
+    if(element)element.classList.remove("active");
+  });
+  const finish=document.getElementById("finishDrawingButton");
+  const cancel=document.getElementById("cancelDrawingButton");
+  if(finish)finish.classList.add("hidden");
+  if(cancel)cancel.classList.add("hidden");
+  if(resetMessage){
+    const status=document.getElementById("drawingStatus");
+    if(status)status.textContent="Tracé annulé. Aucun élément n'a été enregistré.";
+  }
+}
+
 
 /* GÉNÉRATION DES CODES ADMINISTRATEURS */
 async function generateAccessCode(){
