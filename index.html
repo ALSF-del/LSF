@@ -16,9 +16,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- MOTEUR CARTOGRAPHIQUE -->
-<link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.js"></script>
-
+<link
+  href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css"
+  rel="stylesheet"
+/>
 <style>
 :root{
   color-scheme:dark;
@@ -524,7 +525,9 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
     <div class="modal-actions"><button class="secondary-btn" onclick="closeInstallHelp()">Fermer</button></div>
   </div>
 </div>
-
+  
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  
 <script>
 "use strict";
 
@@ -1277,10 +1280,11 @@ function initializeStrategicMap(){
     return;
   }
 
-  if(typeof maplibregl==="undefined"){
-    setMapStatus("Le moteur cartographique n'a pas pu être chargé. Vérifie ta connexion internet et recharge la page.");
-    return;
-  }
+  if (typeof maplibregl === "undefined") {
+  document.getElementById("mapStatus").textContent =
+    "Impossible de charger MapLibre. Vérifie le chargement du moteur cartographique.";
+  return;
+}
 
   try{
     strategicMap=new maplibregl.Map({
