@@ -336,7 +336,6 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
 <body>
 
-<!-- ÉCRAN D'ACCÈS : L'INTERFACE RESTE CACHÉE TANT QUE L'ACCÈS N'EST PAS AUTORISÉ -->
 <div id="accessGate" class="access-gate">
   <div class="gate-card">
     <div class="gate-brand">
@@ -393,7 +392,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         Accès développeur / administrateur
       </button>
       <p id="codeButtonHint" style="text-align:center;margin-top:8px;font-size:10px">
-        Bouton temporaire après le chargement de la page.
+        Accès développeur / administrateur.
       </p>
     </div>
 
@@ -428,7 +427,6 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
   </div>
 </div>
 
-<!-- APPLICATION PRINCIPALE : CACHÉE PAR DÉFAUT -->
 <div id="appShell" class="app-shell hidden">
   <header class="topbar">
     <div class="brand">
@@ -796,25 +794,18 @@ function showApplication() {
 }
 
 /* =========================================================
-   BOUTON DE CODE TEMPORAIRE
-   Il disparaît 10 secondes après le chargement.
-   Un Ctrl + R le fait réapparaître.
+   BOUTON DE CODE
+   Le bouton reste visible en permanence.
 ========================================================= */
 
 window.addEventListener("load", () => {
   const codeButton = document.getElementById("codeAccessButton");
-  const codeHint = document.getElementById("codeButtonHint");
 
-  setTimeout(() => {
-    if (!codeButton) return;
-
-    codeButton.classList.add("fading");
-
-    setTimeout(() => {
-      codeButton.classList.add("hidden");
-      if (codeHint) codeHint.textContent = "Bouton masqué. Recharge la page pour le faire réapparaître.";
-    }, 700);
-  }, 10000);
+  if (codeButton) {
+    codeButton.classList.remove("hidden", "fading");
+    codeButton.style.display = "block";
+    codeButton.style.opacity = "1";
+  }
 });
 
 function openCodeForm() {
@@ -826,6 +817,11 @@ function openCodeForm() {
 function closeCodeForm() {
   document.getElementById("codeForm").classList.add("hidden");
   document.getElementById("codeAccessArea").classList.remove("hidden");
+
+  const codeButton = document.getElementById("codeAccessButton");
+  codeButton.classList.remove("hidden", "fading");
+  codeButton.style.display = "block";
+  codeButton.style.opacity = "1";
 }
 
 /* =========================================================
@@ -873,7 +869,6 @@ async function initializeApp() {
 
     if (applicationError) throw applicationError;
 
-    // SEULS LES ADMINISTRATEURS, DÉVELOPPEURS ET CANDIDATS ACCEPTÉS ONT ACCÈS.
     const hasAccess = isAdmin || (application && application.status === "accepted");
 
     if (!hasAccess) {
@@ -906,7 +901,6 @@ async function initializeApp() {
       return;
     }
 
-    // ACCÈS AUTORISÉ
     showApplication();
     isReady = true;
 
@@ -951,7 +945,6 @@ async function initializeApp() {
     );
   }
 }
-
 
 /* =========================================================
    CANDIDATURE
@@ -1724,7 +1717,6 @@ if ("serviceWorker" in navigator) {
 
 /* =========================================================
    VÉRIFICATION AUTOMATIQUE DES AUTORISATIONS
-   Vérifie toutes les 10 secondes si la candidature est acceptée.
 ========================================================= */
 
 setInterval(async () => {
