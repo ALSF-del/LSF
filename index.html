@@ -852,8 +852,11 @@ async function getOrCreateSession() {
 }
 
 async function initializeApp() {
+  
+async function initializeApp() {
   try {
     setGateStatus("Vérification de ton accès…", true);
+    showGate();
 
     await getOrCreateSession();
 
@@ -864,61 +867,61 @@ async function initializeApp() {
     isAdmin = currentRole === "admin" || currentRole === "developer";
     isDeveloper = currentRole === "developer";
 
-    let application = null;
-
-    const { data: applicationData, error: applicationError } = await db
+    const { data: application, error: applicationError } = await db
       .from("lsf_applications")
       .select("id, applicant_id, applicant_name, status, admin_note, created_at")
       .eq("applicant_id", currentUser.id)
       .maybeSingle();
 
     if (applicationError) throw applicationError;
-    application = applicationData;
 
-    /*
-      Accès autorisé si :
-      - la personne est administrateur ou développeur ;
-      - OU elle a une candidature en attente ;
-      - OU sa candidature a été acceptée.
-      Une candidature refusée ne donne pas accès à l'interface.
-    */
+    // SEULS LES ADMINISTRATEURS, DÉVELOPPEURS ET CANDIDATS ACCEPTÉS ONT ACCÈS.
+    const hasAccess = isAdmin || (application && application.status === "accepted");
 
-    const hasApplicationAccess =
-      application &&
-      (application.status === "pending" || application.status === "accepted");
-
-    if (!isAdmin && !hasApplicationAccess) {
+    if (!hasAccess) {
+      isReady = false;
       showGate();
 
-      if (application && application.status === "refused") {
+      document.getElementById("codeForm").classList.add("hidden");
+      document.getElementById("codeAccessArea").classList.remove("hidden");
+
+      if (application && application.status === "pending") {
         document.getElementById("applicationForm").classList.add("hidden");
         setGateStatus(
-          "Ta candidature a été refusée. L'accès à l'interface n'est pas autorisé.",
+          "CANDIDATURE EN ATTENTE : ton dossier a bien été transmis. Un administrateur doit encore l'examiner. Cet écran restera affiché jusqu'à la décision.",
+          true
+        );
+      } else if (application && application.status === "refused") {
+        document.getElementById("applicationForm").classList.add("hidden");
+        setGateStatus(
+          "CANDIDATURE REFUSÉE : l'accès au quartier général n'est pas autorisé.",
           true
         );
       } else {
         document.getElementById("applicationForm").classList.remove("hidden");
-        setGateStatus("", false);
+        setGateStatus(
+          "Accès réservé. Dépose une candidature ou utilise un code d'accès valide.",
+          true
+        );
       }
 
-      isReady = false;
       return;
     }
 
+    // ACCÈS AUTORISÉ
     showApplication();
     isReady = true;
 
     setConnectionState("SUPABASE CONNECTÉ", true);
     updateAccessUI();
 
-    if (application && application.status === "pending" && !isAdmin) {
-      const banner = document.getElementById("applicationStatusBanner");
-      banner.textContent = "Ta candidature est enregistrée et en attente de validation.";
-      banner.classList.remove("hidden");
-    } else if (application && application.status === "accepted" && !isAdmin) {
-      const banner = document.getElementById("applicationStatusBanner");
+    const banner = document.getElementById("applicationStatusBanner");
+
+    if (application && application.status === "accepted" && !isAdmin) {
       banner.textContent = "Ta candidature a été acceptée. Bienvenue dans l'Alliance.";
       banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
     }
 
     try {
@@ -939,7 +942,10 @@ async function initializeApp() {
 
   } catch (error) {
     console.error("Initialisation impossible :", error);
+
+    isReady = false;
     showGate();
+
     setGateStatus(
       "Connexion impossible : " + (error.message || "erreur inconnue") +
       ". Recharge la page ou vérifie la configuration Supabase.",
@@ -947,6 +953,7 @@ async function initializeApp() {
     );
   }
 }
+
 
 /* =========================================================
    CANDIDATURE
@@ -1716,6 +1723,38 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.error("Service Worker :", error));
   });
 }
+
+/* =========================================================
+   VÉRIFICATION AUTOMATIQUE DES AUTORISATIONS
+   Vérifie toutes les 10 secondes si la candidature est acceptée.
+========================================================= */
+
+setInterval(async () => {
+  if (isReady || !currentUser) return;
+
+  try {
+    const { data, error } = await db
+      .from("lsf_applications")
+      .select("status")
+      .eq("applicant_id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    const { data: role, error: roleError } = await db.rpc("get_lsf_role");
+    if (roleError) throw roleError;
+
+    if (
+      role === "admin" ||
+      role === "developer" ||
+      (data && data.status === "accepted")
+    ) {
+      await initializeApp();
+    }
+  } catch (error) {
+    console.error("Vérification automatique de l'accès :", error);
+  }
+}, 10000);
 
 /* =========================================================
    DÉMARRAGE
