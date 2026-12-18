@@ -5,15 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d12">
-
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-
 <title>ALSF | Centre de commandement</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -30,18 +27,13 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;min-height:100vh;color:var(--text);
-  background:
-    radial-gradient(ellipse at 12% -12%,#164d3a55,transparent 36%),
-    radial-gradient(ellipse at 95% 8%,#10465a38,transparent 31%),
-    linear-gradient(180deg,#080e14,var(--bg) 55%);
+  background:radial-gradient(ellipse at 12% -12%,#164d3a55,transparent 36%),radial-gradient(ellipse at 95% 8%,#10465a38,transparent 31%),linear-gradient(180deg,#080e14,var(--bg) 55%);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid var(--cyan);outline-offset:3px
-}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .hidden{display:none!important}
 .app-shell{max-width:1440px;margin:auto;min-height:100vh}
 .topbar{
@@ -62,18 +54,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand-name{font-weight:900;letter-spacing:3px;font-size:15px}
 .brand-sub{font-size:9px;letter-spacing:1.8px;color:var(--muted);margin-top:3px}
 .top-actions{display:flex;align-items:center;gap:12px}
-.system-state{
-  display:flex;align-items:center;gap:8px;color:#9aecc7;
-  font-size:10px;letter-spacing:1.5px;white-space:nowrap
-}
-.pulse{
-  width:7px;height:7px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 0 0 #43f0a577;animation:pulse 2s infinite
-}
-@keyframes pulse{
-  70%{box-shadow:0 0 0 8px #43f0a500}
-  100%{box-shadow:0 0 0 0 #43f0a500}
-}
+.system-state{display:flex;align-items:center;gap:8px;color:#9aecc7;font-size:10px;letter-spacing:1.5px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #43f0a577;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #43f0a500}100%{box-shadow:0 0 0 0 #43f0a500}}
 .install-btn,.primary-btn,.secondary-btn,.danger-btn,.access-btn{
   border:1px solid #43f0a566;border-radius:11px;padding:10px 14px;
   color:var(--green);background:linear-gradient(135deg,#43f0a51c,#45d9f50c);
@@ -82,95 +65,37 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .install-btn:hover,.primary-btn:hover,.secondary-btn:hover,.danger-btn:hover,.access-btn:hover{
   transform:translateY(-2px);border-color:var(--green);background:#43f0a526
 }
-.layout{
-  display:grid;grid-template-columns:228px minmax(0,1fr);
-  gap:28px;padding:26px clamp(16px,3vw,36px) 42px
-}
-.sidebar{
-  position:sticky;top:88px;height:max-content;padding:14px;
-  border:1px solid var(--lineSoft);border-radius:var(--radius);background:#0c151dd9
-}
-.side-label,.eyebrow{
-  font-size:10px;letter-spacing:2.2px;font-weight:850;
-  color:var(--green);text-transform:uppercase
-}
+.layout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:28px;padding:26px clamp(16px,3vw,36px) 42px}
+.sidebar{position:sticky;top:88px;height:max-content;padding:14px;border:1px solid var(--lineSoft);border-radius:var(--radius);background:#0c151dd9}
+.side-label,.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:850;color:var(--green);text-transform:uppercase}
 .side-label{padding:7px 10px 12px;color:#718792}
 .nav-list{display:grid;gap:6px}
-.nav-btn{
-  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
-  padding:12px;color:var(--muted);border:1px solid transparent;
-  border-radius:11px;background:transparent;font-size:13px;transition:.2s
-}
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;color:var(--muted);border:1px solid transparent;border-radius:11px;background:transparent;font-size:13px;transition:.2s}
 .nav-btn .nav-icon{width:22px;text-align:center;font-size:17px}
 .nav-btn:hover{color:var(--text);background:#ffffff08}
-.nav-btn.active{
-  color:var(--green);border-color:#43f0a52e;
-  background:linear-gradient(100deg,#43f0a51b,#45d9f508);
-  box-shadow:inset 3px 0 var(--green)
-}
-.side-foot{
-  margin-top:18px;padding:13px 10px 5px;border-top:1px solid var(--lineSoft);
-  font-size:10px;color:#718792;line-height:1.7
-}
+.nav-btn.active{color:var(--green);border-color:#43f0a52e;background:linear-gradient(100deg,#43f0a51b,#45d9f508);box-shadow:inset 3px 0 var(--green)}
+.side-foot{margin-top:18px;padding:13px 10px 5px;border-top:1px solid var(--lineSoft);font-size:10px;color:#718792;line-height:1.7}
 main{min-width:0;max-width:1050px;width:100%;margin:auto}
 .page{animation:pageIn .38s cubic-bezier(.2,.75,.25,1) both}
-@keyframes pageIn{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
-}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .page-head{margin:5px 0 22px}
 h1{font-size:clamp(28px,4vw,43px);line-height:1.08;letter-spacing:-1.5px;margin:9px 0 10px}
 h2{font-size:16px;margin:0 0 13px;letter-spacing:.1px}
 h3{font-size:13px;margin:0}
 p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-.hero{
-  position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,38px);
-  border:1px solid #43f0a54a;border-radius:22px;
-  background:linear-gradient(120deg,#102a22f2 0%,#101e27f5 54%,#102330f2 100%);
-  box-shadow:var(--shadow)
-}
-.hero:before{
-  content:"";position:absolute;z-index:-1;width:330px;height:330px;
-  right:-100px;top:-170px;border:1px solid #45d9f533;border-radius:50%;
-  box-shadow:0 0 0 28px #45d9f508,0 0 0 58px #45d9f506
-}
-.hero:after{
-  content:"ALSF";position:absolute;right:20px;bottom:-35px;z-index:-1;
-  font-size:clamp(80px,15vw,170px);font-weight:1000;
-  letter-spacing:-12px;color:#ffffff06;pointer-events:none
-}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,38px);border:1px solid #43f0a54a;border-radius:22px;background:linear-gradient(120deg,#102a22f2 0%,#101e27f5 54%,#102330f2 100%);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-100px;top:-170px;border:1px solid #45d9f533;border-radius:50%;box-shadow:0 0 0 28px #45d9f508,0 0 0 58px #45d9f506}
+.hero:after{content:"ALSF";position:absolute;right:20px;bottom:-35px;z-index:-1;font-size:clamp(80px,15vw,170px);font-weight:1000;letter-spacing:-12px;color:#ffffff06;pointer-events:none}
 .hero-copy{max-width:620px}
 .hero .intro{max-width:510px;margin-bottom:20px;font-size:14px}
-.eyebrow .slash{color:var(--cyan);padding:0 5px}
-.tag{
-  display:inline-flex;align-items:center;gap:7px;padding:7px 10px;
-  border:1px solid #43f0a540;border-radius:7px;background:#43f0a510;
-  color:#9af3c8;font-size:9px;font-weight:850;letter-spacing:1.4px
-}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #43f0a540;border-radius:7px;background:#43f0a510;color:#9af3c8;font-size:9px;font-weight:850;letter-spacing:1.4px}
 .tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
-.section-label{
-  margin:27px 0 12px;color:#82969f;font-size:10px;
-  letter-spacing:2px;font-weight:850;text-transform:uppercase
-}
+.section-label{margin:27px 0 12px;color:#82969f;font-size:10px;letter-spacing:2px;font-weight:850;text-transform:uppercase}
 .dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.module-card,.panel,.stat-card{
-  border:1px solid var(--line);border-radius:var(--radius);
-  background:linear-gradient(145deg,#13222c,#0d161e 78%);
-  box-shadow:0 10px 30px #0002
-}
-.module-card{
-  min-height:140px;padding:18px;text-align:left;color:var(--text);
-  transition:transform .22s,border-color .22s,box-shadow .22s;
-  position:relative;overflow:hidden
-}
-.module-card:after{
-  content:"";position:absolute;width:90px;height:90px;right:-45px;bottom:-45px;
-  border:1px solid #45d9f522;border-radius:50%;transition:transform .3s
-}
-.module-card:hover{
-  transform:translateY(-4px);border-color:#43f0a577;
-  box-shadow:0 16px 34px #0005,0 0 25px #43f0a50c
-}
+.module-card,.panel,.stat-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#13222c,#0d161e 78%);box-shadow:0 10px 30px #0002}
+.module-card{min-height:140px;padding:18px;text-align:left;color:var(--text);transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden}
+.module-card:after{content:"";position:absolute;width:90px;height:90px;right:-45px;bottom:-45px;border:1px solid #45d9f522;border-radius:50%;transition:transform .3s}
+.module-card:hover{transform:translateY(-4px);border-color:#43f0a577;box-shadow:0 16px 34px #0005,0 0 25px #43f0a50c}
 .module-card:hover:after{transform:scale(1.5)}
 .module-icon{font-size:24px;margin-bottom:15px}
 .module-title{font-size:14px;font-weight:850}
@@ -185,113 +110,50 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .panel-note{font-size:10px;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:7px;margin:11px 0}
 .field label{font-size:10px;color:#9aadb5;letter-spacing:1.1px;font-weight:800}
-.field input,.field select,.field textarea{
-  width:100%;min-height:43px;padding:11px 12px;border:1px solid var(--line);
-  border-radius:10px;background:#091119;color:var(--text);outline:none
-}
+.field input,.field select,.field textarea{width:100%;min-height:43px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#091119;color:var(--text);outline:none}
 .field textarea{min-height:115px;resize:vertical;line-height:1.6}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--green);box-shadow:0 0 0 3px #43f0a512
-}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #43f0a512}
 .field input[type="file"]{padding:9px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .primary-btn{margin-top:8px}
 .secondary-btn{border-color:var(--line);background:#172630;color:#c5d6dc}
 .danger-btn{border-color:#ff777e55;background:#ff777e12;color:#ff9ba0}
-.member{
-  display:flex;align-items:center;gap:12px;padding:13px;margin-top:9px;
-  border:1px solid var(--lineSoft);border-radius:12px;background:#0a141c;
-  animation:memberIn .25s ease both
-}
-@keyframes memberIn{
-  from{opacity:0;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
-}
+.member{display:flex;align-items:center;gap:12px;padding:13px;margin-top:9px;border:1px solid var(--lineSoft);border-radius:12px;background:#0a141c;animation:memberIn .25s ease both}
+@keyframes memberIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .member-info{flex:1;min-width:0}
 .member-name{font-weight:800;overflow-wrap:anywhere;font-size:13px}
 .member-rank{font-size:10px;color:var(--muted);margin-top:4px}
-.rank{
-  display:inline-flex;align-items:center;padding:7px 9px;
-  border:1px solid #43f0a544;border-radius:7px;background:#43f0a512;
-  color:var(--green);font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap
-}
+.rank{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #43f0a544;border-radius:7px;background:#43f0a512;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .rank.alpha{background:#e8c36c12;color:var(--gold);border-color:#e8c36c55}
 .rank.delta{background:#43f0a512;color:var(--green);border-color:#43f0a555}
 .member-actions{display:flex;gap:6px;flex-wrap:wrap}
-.small-action{
-  padding:7px 9px;border:1px solid var(--line);border-radius:8px;
-  background:#14232d;color:#b8cbd2;font-size:10px
-}
+.small-action{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#14232d;color:#b8cbd2;font-size:10px}
 .small-action:hover{border-color:var(--cyan);color:var(--cyan)}
-.empty{
-  padding:20px;text-align:center;color:#718792;font-size:12px;
-  border:1px dashed var(--line);border-radius:12px;margin-top:10px
-}
+.empty{padding:20px;text-align:center;color:#718792;font-size:12px;border:1px dashed var(--line);border-radius:12px;margin-top:10px}
 .rank-heading{margin:20px 0 8px;color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.5px}
-.notice{
-  padding:13px;border:1px solid #45d9f533;border-radius:11px;
-  background:#45d9f50b;color:#a8dce6;font-size:11px;line-height:1.6
-}
+.notice{padding:13px;border:1px solid #45d9f533;border-radius:11px;background:#45d9f50b;color:#a8dce6;font-size:11px;line-height:1.6}
 .message{margin-top:12px;font-size:12px;line-height:1.6}
 .message.error{color:var(--red)}
 .message.success{color:var(--green)}
-.application-card{
-  margin-top:12px;padding:16px;border:1px solid var(--line);
-  border-radius:13px;background:#0a141c
-}
+.application-card{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:13px;background:#0a141c}
 .application-card p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
-.application-photo{
-  width:90px;height:90px;object-fit:cover;border-radius:12px;
-  border:1px solid var(--line);margin:8px 0
-}
-.application-controls{
-  display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end;margin-top:12px
-}
+.application-photo{width:90px;height:90px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+.application-controls{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end;margin-top:12px}
 .application-controls .field{margin:0}
 .application-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.code-display{
-  padding:13px;border:1px dashed #43f0a577;border-radius:10px;
-  background:#43f0a510;color:var(--green);font-family:monospace;
-  font-size:17px;letter-spacing:2px;overflow-wrap:anywhere;margin-top:12px
-}
-.modal-backdrop{
-  position:fixed;inset:0;z-index:50;display:grid;place-items:center;
-  padding:20px;background:#000b;backdrop-filter:blur(8px)
-}
-.modal{
-  width:min(100%,430px);max-height:90vh;overflow:auto;padding:22px;
-  border:1px solid var(--line);border-radius:18px;background:#101c25;box-shadow:var(--shadow)
-}
+.code-display{padding:13px;border:1px dashed #43f0a577;border-radius:10px;background:#43f0a510;color:var(--green);font-family:monospace;font-size:17px;letter-spacing:2px;overflow-wrap:anywhere;margin-top:12px}
+.modal-backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#000b;backdrop-filter:blur(8px)}
+.modal{width:min(100%,430px);max-height:90vh;overflow:auto;padding:22px;border:1px solid var(--line);border-radius:18px;background:#101c25;box-shadow:var(--shadow)}
 .modal h2{margin:10px 0}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-
-/* ÉCRAN DE VERROUILLAGE */
-.access-gate{
-  min-height:100vh;display:grid;place-items:center;padding:24px 14px;
-  background:
-    radial-gradient(ellipse at 15% 0%,#164d3a55,transparent 38%),
-    radial-gradient(ellipse at 90% 100%,#10465a38,transparent 35%),
-    #070c11
-}
-.gate-card{
-  width:min(100%,570px);padding:clamp(20px,5vw,36px);
-  border:1px solid #43f0a544;border-radius:22px;
-  background:linear-gradient(145deg,#13222cf5,#0b141df7);
-  box-shadow:0 25px 80px #0009
-}
+.access-gate{min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(ellipse at 15% 0%,#164d3a55,transparent 38%),radial-gradient(ellipse at 90% 100%,#10465a38,transparent 35%),#070c11}
+.gate-card{width:min(100%,570px);padding:clamp(20px,5vw,36px);border:1px solid #43f0a544;border-radius:22px;background:linear-gradient(145deg,#13222cf5,#0b141df7);box-shadow:0 25px 80px #0009}
 .gate-brand{display:flex;align-items:center;gap:13px;margin-bottom:25px}
-.gate-logo{
-  width:48px;height:48px;display:grid;place-items:center;
-  border:1px solid #43f0a577;border-radius:14px;color:var(--green);
-  font-size:13px;font-weight:950;background:#43f0a510
-}
+.gate-logo{width:48px;height:48px;display:grid;place-items:center;border:1px solid #43f0a577;border-radius:14px;color:var(--green);font-size:13px;font-weight:950;background:#43f0a510}
 .gate-title{font-size:clamp(25px,5vw,34px);letter-spacing:-1px;margin:8px 0 12px}
 .gate-description{margin-bottom:20px}
 .gate-divider{height:1px;background:var(--line);margin:22px 0}
-.gate-status{
-  padding:13px;border:1px solid #45d9f533;border-radius:11px;
-  background:#45d9f50b;color:#a8dce6;font-size:12px;line-height:1.6;margin-top:12px
-}
+.gate-status{padding:13px;border:1px solid #45d9f533;border-radius:11px;background:#45d9f50b;color:#a8dce6;font-size:12px;line-height:1.6;margin-top:12px}
 .access-btn{width:100%;margin-top:12px}
 .access-btn.fading{animation:fadeOut .7s ease forwards}
 @keyframes fadeOut{to{opacity:0;transform:translateY(-5px);pointer-events:none}}
@@ -327,10 +189,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
   .application-controls{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;animation-duration:.01ms!important;
-    transition-duration:.01ms!important
-  }
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -349,10 +208,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
     <div class="eyebrow">ALSF / CONTRÔLE D'ACCÈS</div>
     <h1 class="gate-title">Accès réservé.</h1>
-    <p class="gate-description">
-      Pour accéder au quartier général, tu dois déposer une candidature
-      ou utiliser un code d'accès administrateur.
-    </p>
+    <p class="gate-description">Pour accéder au quartier général, tu dois déposer une candidature ou utiliser un code d'accès administrateur.</p>
 
     <div id="gateStatus" class="gate-status hidden" role="status"></div>
 
@@ -360,68 +216,63 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       <div class="gate-divider"></div>
       <h2>Déposer une candidature</h2>
       <p>Présente-toi et explique pourquoi tu souhaites rejoindre l'Alliance.</p>
-
       <div class="field">
         <label for="applicationName">PSEUDO</label>
-        <input id="applicationName" type="text" minlength="2" maxlength="30"
-               autocomplete="nickname" placeholder="Ton pseudo">
+        <input id="applicationName" type="text" minlength="2" maxlength="30" autocomplete="nickname" placeholder="Ton pseudo">
       </div>
-
       <div class="field">
         <label for="applicationMotivation">MOTIVATION</label>
-        <textarea id="applicationMotivation" minlength="10" maxlength="2000"
-          placeholder="Explique pourquoi tu souhaites rejoindre l'ALSF..."></textarea>
+        <textarea id="applicationMotivation" minlength="10" maxlength="2000" placeholder="Explique pourquoi tu souhaites rejoindre l'ALSF..."></textarea>
       </div>
-
       <div class="field">
         <label for="applicationPhoto">PHOTO DE PROFIL (FACULTATIVE)</label>
         <input id="applicationPhoto" type="file" accept="image/png,image/jpeg,image/webp">
         <p>Formats acceptés : PNG, JPG ou WEBP. Taille maximale : 5 Mo.</p>
       </div>
-
-      <button id="submitApplicationButton" class="primary-btn" type="button"
-              onclick="submitApplication()">
-        Envoyer ma candidature
-      </button>
+      <button id="submitApplicationButton" class="primary-btn" type="button" onclick="submitApplication()">Envoyer ma candidature</button>
       <div id="applicationMessage" class="message" role="status"></div>
     </div>
 
     <div id="codeAccessArea">
       <div class="gate-divider"></div>
-      <button id="codeAccessButton" class="access-btn" type="button"
-              onclick="openCodeForm()">
-        Accès développeur / administrateur
-      </button>
-      <p id="codeButtonHint" style="text-align:center;margin-top:8px;font-size:10px">
-        Accès développeur / administrateur.
-      </p>
+      <button id="codeAccessButton" class="access-btn" type="button" onclick="openCodeForm()">Accès développeur / administrateur</button>
+      <p id="codeButtonHint" style="text-align:center;margin-top:8px;font-size:10px">Accès développeur / administrateur.</p>
     </div>
 
     <div id="codeForm" class="hidden">
       <div class="gate-divider"></div>
       <h2>Activation par code</h2>
       <p>Entre le code fourni par un développeur et choisis ton pseudo.</p>
-
       <div class="field">
         <label for="accessCodeInput">CODE D'ACCÈS</label>
-        <input id="accessCodeInput" type="text" maxlength="32"
-               autocomplete="off" placeholder="Code à 32 caractères">
+        <input id="accessCodeInput" type="text" maxlength="32" autocomplete="off" placeholder="Code à 32 caractères">
       </div>
-
       <div class="field">
         <label for="accessCodeName">PSEUDO</label>
-        <input id="accessCodeName" type="text" maxlength="40"
-               autocomplete="nickname" placeholder="Ton pseudo">
+        <input id="accessCodeName" type="text" maxlength="40" autocomplete="nickname" placeholder="Ton pseudo">
       </div>
-
-      <button id="redeemCodeButton" class="primary-btn" type="button"
-              onclick="redeemAccessCode()">
-        Activer mon accès
-      </button>
-      <button class="secondary-btn" type="button" onclick="closeCodeForm()">
-        Retour
-      </button>
+      <button id="redeemCodeButton" class="primary-btn" type="button" onclick="redeemAccessCode()">Activer mon accès</button>
+      <button class="secondary-btn" type="button" onclick="closeCodeForm()">Retour</button>
       <div id="codeMessage" class="message" role="status"></div>
+    </div>
+
+    <!-- RÉCUPÉRATION DU COMPTE DÉVELOPPEUR -->
+    <div id="recoveryAccessArea">
+      <div class="gate-divider"></div>
+      <button class="access-btn" type="button" onclick="openRecoveryForm()">Récupérer mon compte développeur</button>
+    </div>
+
+    <div id="recoveryForm" class="hidden">
+      <div class="gate-divider"></div>
+      <h2>Récupération du compte</h2>
+      <p>Entre ton code personnel pour retrouver ton accès développeur. Aucun pseudo n'est nécessaire.</p>
+      <div class="field">
+        <label for="recoveryCodeInput">CODE DE RÉCUPÉRATION</label>
+        <input id="recoveryCodeInput" type="text" maxlength="32" autocomplete="off" placeholder="Code à 32 caractères">
+      </div>
+      <button id="recoverAccountButton" class="primary-btn" type="button" onclick="recoverDeveloperAccount()">Récupérer mon compte</button>
+      <button class="secondary-btn" type="button" onclick="closeRecoveryForm()">Retour</button>
+      <div id="recoveryMessage" class="message" role="status"></div>
     </div>
 
     <div class="gate-footer">ALSF // ACCÈS SÉCURISÉ</div>
@@ -432,8 +283,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
-        <img src="./icon.svg" alt="ALSF"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <img src="./icon.svg" alt="ALSF" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
         <span class="brand-fallback" style="display:none">ALSF</span>
       </div>
       <div>
@@ -442,12 +292,8 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       </div>
     </div>
     <div class="top-actions">
-      <div class="system-state" id="connectionState">
-        <span class="pulse"></span>CONNEXION…
-      </div>
-      <button id="installButton" class="install-btn hidden" type="button">
-        Installer ALSF
-      </button>
+      <div class="system-state" id="connectionState"><span class="pulse"></span>CONNEXION…</div>
+      <button id="installButton" class="install-btn hidden" type="button">Installer ALSF</button>
     </div>
   </header>
 
@@ -455,26 +301,13 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
     <aside class="sidebar">
       <div class="side-label">NAVIGATION PRINCIPALE</div>
       <nav class="nav-list">
-        <button class="nav-btn active" data-page="home" onclick="showPage('home')">
-          <span class="nav-icon">⌂</span>Tableau de bord
-        </button>
-        <button class="nav-btn" data-page="map" onclick="showPage('map')">
-          <span class="nav-icon">⌖</span>Carte
-        </button>
-        <button class="nav-btn" data-page="chat" onclick="showPage('chat')">
-          <span class="nav-icon">▤</span>Communications
-        </button>
-        <button class="nav-btn" data-page="members" onclick="showPage('members')">
-          <span class="nav-icon">♙</span>Effectifs
-        </button>
-        <button class="nav-btn" data-page="admin" onclick="showPage('admin')">
-          <span class="nav-icon">⚙</span>Administration
-        </button>
+        <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="nav-icon">⌂</span>Tableau de bord</button>
+        <button class="nav-btn" data-page="map" onclick="showPage('map')"><span class="nav-icon">⌖</span>Carte</button>
+        <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><span class="nav-icon">▤</span>Communications</button>
+        <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-icon">♙</span>Effectifs</button>
+        <button class="nav-btn" data-page="admin" onclick="showPage('admin')"><span class="nav-icon">⚙</span>Administration</button>
       </nav>
-      <div class="side-foot">
-        ALSF // ACCÈS INTERNE<br>
-        INTERFACE DE COMMANDEMENT
-      </div>
+      <div class="side-foot">ALSF // ACCÈS INTERNE<br>INTERFACE DE COMMANDEMENT</div>
     </aside>
 
     <main>
@@ -486,1281 +319,837 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <h1>Centre de commandement</h1>
           <p>Bienvenue dans l'interface centrale de l'Alliance.</p>
         </div>
-
         <div class="hero">
           <div class="hero-copy">
             <span class="tag">QUARTIER GÉNÉRAL EN LIGNE</span>
             <h1>Une Alliance.<br>Une seule direction.</h1>
-            <p class="intro">
-              Retrouve les informations essentielles, consulte les effectifs
-              et accède aux différents modules de l'ALSF depuis un seul espace.
-            </p>
-            <button class="primary-btn" onclick="showPage('members')">
-              Consulter les effectifs ↗
-            </button>
+            <p class="intro">Retrouve les informations essentielles, consulte les effectifs et accède aux différents modules de l'ALSF depuis un seul espace.</p>
+            <button class="primary-btn" onclick="showPage('members')">Consulter les effectifs ↗</button>
           </div>
         </div>
-
         <div class="section-label">APERÇU DES EFFECTIFS</div>
         <div class="stats">
-          <div class="stat-card">
-            <div class="stat-value" id="totalMembers">0</div>
-            <div class="stat-label">Membres enregistrés</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="alphaMembers">0</div>
-            <div class="stat-label">Membres ALPHA</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="deltaMembers">0</div>
-            <div class="stat-label">Membres DELTA</div>
-          </div>
+          <div class="stat-card"><div class="stat-value" id="totalMembers">0</div><div class="stat-label">Membres enregistrés</div></div>
+          <div class="stat-card"><div class="stat-value" id="alphaMembers">0</div><div class="stat-label">Membres ALPHA</div></div>
+          <div class="stat-card"><div class="stat-value" id="deltaMembers">0</div><div class="stat-label">Membres DELTA</div></div>
         </div>
-
         <div class="section-label">MODULES DISPONIBLES</div>
         <div class="dashboard-grid">
-          <button class="module-card" onclick="showPage('map')">
-            <div class="module-icon">⌖</div>
-            <div class="module-title">Carte stratégique</div>
-            <div class="module-desc">Espace réservé à la future carte des opérations.</div>
-          </button>
-          <button class="module-card" onclick="showPage('chat')">
-            <div class="module-icon">▤</div>
-            <div class="module-title">Communications</div>
-            <div class="module-desc">Espace réservé aux futures communications internes.</div>
-          </button>
-          <button class="module-card" onclick="showPage('members')">
-            <div class="module-icon">♙</div>
-            <div class="module-title">Gestion des effectifs</div>
-            <div class="module-desc">Consulter et gérer les grades des membres.</div>
-          </button>
-          <button class="module-card" onclick="showPage('admin')">
-            <div class="module-icon">⚙</div>
-            <div class="module-title">Administration</div>
-            <div class="module-desc">Informations et paramètres de l'interface.</div>
-          </button>
+          <button class="module-card" onclick="showPage('map')"><div class="module-icon">⌖</div><div class="module-title">Carte stratégique</div><div class="module-desc">Espace réservé à la future carte des opérations.</div></button>
+          <button class="module-card" onclick="showPage('chat')"><div class="module-icon">▤</div><div class="module-title">Communications</div><div class="module-desc">Espace réservé aux futures communications internes.</div></button>
+          <button class="module-card" onclick="showPage('members')"><div class="module-icon">♙</div><div class="module-title">Gestion des effectifs</div><div class="module-desc">Consulter et gérer les grades des membres.</div></button>
+          <button class="module-card" onclick="showPage('admin')"><div class="module-icon">⚙</div><div class="module-title">Administration</div><div class="module-desc">Informations et paramètres de l'interface.</div></button>
         </div>
       </section>
 
       <section id="map" class="page hidden">
-        <div class="page-head">
-          <div class="eyebrow">ALSF <span class="slash">/</span> GÉOGRAPHIE</div>
-          <h1>Carte stratégique</h1>
-          <p>Centre de visualisation géographique.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Module cartographique</h2>
-            <span class="panel-note">EN PRÉPARATION</span>
-          </div>
-          <div class="notice">
-            La carte stratégique sera intégrée dans une prochaine version.
-            Aucun emplacement ni aucune donnée opérationnelle n'est encore enregistré ici.
-          </div>
-        </div>
+        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> GÉOGRAPHIE</div><h1>Carte stratégique</h1><p>Centre de visualisation géographique.</p></div>
+        <div class="panel"><div class="panel-head"><h2>Module cartographique</h2><span class="panel-note">EN PRÉPARATION</span></div><div class="notice">La carte stratégique sera intégrée dans une prochaine version. Aucun emplacement ni aucune donnée opérationnelle n'est encore enregistré ici.</div></div>
       </section>
 
       <section id="chat" class="page hidden">
-        <div class="page-head">
-          <div class="eyebrow">ALSF <span class="slash">/</span> RÉSEAU</div>
-          <h1>Communications</h1>
-          <p>Centre de communication interne.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Réseau de communication</h2>
-            <span class="panel-note">EN PRÉPARATION</span>
-          </div>
-          <div class="notice">
-            Le système de messagerie n'est pas encore connecté. Une base de données
-            et un service serveur seront nécessaires pour permettre aux membres
-            de communiquer entre différents appareils.
-          </div>
-        </div>
+        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> RÉSEAU</div><h1>Communications</h1><p>Centre de communication interne.</p></div>
+        <div class="panel"><div class="panel-head"><h2>Réseau de communication</h2><span class="panel-note">EN PRÉPARATION</span></div><div class="notice">Le système de messagerie n'est pas encore connecté. Une base de données et un service serveur seront nécessaires pour permettre aux membres de communiquer entre différents appareils.</div></div>
       </section>
 
       <section id="members" class="page hidden">
-        <div class="page-head">
-          <div class="eyebrow">ALSF <span class="slash">/</span> PERSONNEL</div>
-          <h1>Gestion des effectifs</h1>
-          <p>Annuaire interne et organisation hiérarchique de l'Alliance.</p>
-        </div>
-
+        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> PERSONNEL</div><h1>Gestion des effectifs</h1><p>Annuaire interne et organisation hiérarchique de l'Alliance.</p></div>
         <div class="panel" id="recruitmentPanel">
-  <div class="panel-head">
-    <h2>Recrutement</h2>
-    <span class="panel-note">ADMINISTRATION</span>
-  </div>
-  <p>
-    Consulte les candidatures reçues et décide qui peut rejoindre l'Alliance.
-  </p>
-  <button class="primary-btn" onclick="openApplicationsFromMembers()">
-    Consulter les candidatures ↗
-  </button>
-</div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Annuaire des membres</h2>
-            <span class="panel-note" id="directoryCount">0 membre</span>
-          </div>
-          <div id="memberList">
-            <div class="empty">Chargement des effectifs…</div>
-          </div>
+          <div class="panel-head"><h2>Recrutement</h2><span class="panel-note">ADMINISTRATION</span></div>
+          <p>Consulte les candidatures reçues et décide qui peut rejoindre l'Alliance.</p>
+          <button class="primary-btn" onclick="openApplicationsFromMembers()">Consulter les candidatures ↗</button>
         </div>
-
         <div class="panel">
-          <div class="panel-head">
-            <h2>Hiérarchie ALSF</h2>
-            <span class="panel-note">DU PLUS ÉLEVÉ AU PLUS BAS</span>
-          </div>
+          <div class="panel-head"><h2>Annuaire des membres</h2><span class="panel-note" id="directoryCount">0 membre</span></div>
+          <div id="memberList"><div class="empty">Chargement des effectifs…</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Hiérarchie ALSF</h2><span class="panel-note">DU PLUS ÉLEVÉ AU PLUS BAS</span></div>
           <div id="rankList"></div>
         </div>
       </section>
 
       <section id="admin" class="page hidden">
-        <div class="page-head">
-          <div class="eyebrow">ALSF <span class="slash">/</span> CONTRÔLE</div>
-          <h1>Administration</h1>
-          <p>Gestion des candidatures, des accès et des paramètres.</p>
-        </div>
-
-        <div class="panel">
-          <h2>État de l'application</h2>
-          <div class="notice" id="adminStatusNotice">
-            Connexion à Supabase en cours…
-          </div>
-        </div>
+        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> CONTRÔLE</div><h1>Administration</h1><p>Gestion des candidatures, des accès et des paramètres.</p></div>
+        <div class="panel"><h2>État de l'application</h2><div class="notice" id="adminStatusNotice">Connexion à Supabase en cours…</div></div>
 
         <div class="panel hidden" id="applicationsAdminPanel">
-          <div class="panel-head">
-            <h2>Candidatures reçues</h2>
-            <button class="secondary-btn" onclick="loadApplications()">Actualiser</button>
-          </div>
+          <div class="panel-head"><h2>Candidatures reçues</h2><button class="secondary-btn" onclick="loadApplications()">Actualiser</button></div>
           <p>Les administrateurs et développeurs peuvent accepter ou refuser les candidatures.</p>
-          <div id="applicationsList">
-            <div class="empty">Chargement des candidatures…</div>
-          </div>
+          <div id="applicationsList"><div class="empty">Chargement des candidatures…</div></div>
         </div>
 
         <div class="panel hidden" id="developerCodePanel">
-          <div class="panel-head">
-            <h2>Génération des codes d'accès</h2>
-            <span class="panel-note">DÉVELOPPEUR UNIQUEMENT</span>
-          </div>
-          <div class="notice">
-            Les codes créés ici donnent les droits administrateur.
-            Chaque code est utilisable une seule fois et expire après 15 minutes.
-          </div>
-          <button id="generateCodeButton" class="primary-btn" onclick="generateAccessCode()">
-            Générer un code administrateur
-          </button>
+          <div class="panel-head"><h2>Génération des codes d'accès</h2><span class="panel-note">DÉVELOPPEUR UNIQUEMENT</span></div>
+          <div class="notice">Les codes créés ici donnent les droits administrateur. Chaque code est utilisable une seule fois et expire après 15 minutes.</div>
+          <button id="generateCodeButton" class="primary-btn" onclick="generateAccessCode()">Générer un code administrateur</button>
           <div id="generatedCodeArea" class="hidden">
             <p style="margin-top:15px">Nouveau code — à transmettre à son destinataire :</p>
             <div id="generatedCode" class="code-display"></div>
-            <button class="secondary-btn" style="margin-top:10px" onclick="copyGeneratedCode()">
-              Copier le code
-            </button>
+            <button class="secondary-btn" style="margin-top:10px" onclick="copyGeneratedCode()">Copier le code</button>
             <p id="generatedCodeMessage" class="message"></p>
+          </div>
+
+          <!-- GÉNÉRATION DU CODE PERSONNEL DE RÉCUPÉRATION -->
+          <div class="gate-divider"></div>
+          <h2>Récupération du compte développeur</h2>
+          <p>Génère un code personnel pour récupérer ton compte si tu perds ta session. Il expire après 30 minutes et ne peut être utilisé qu'une seule fois.</p>
+          <button id="generateRecoveryButton" class="primary-btn" type="button" onclick="generateRecoveryCode()">Générer un code de récupération</button>
+          <div id="recoveryCodeArea" class="hidden">
+            <p style="margin-top:15px">Ton code personnel de récupération :</p>
+            <div id="generatedRecoveryCode" class="code-display"></div>
+            <button class="secondary-btn" style="margin-top:10px" onclick="copyRecoveryCode()">Copier le code de récupération</button>
+            <p id="recoveryCodeStatus" class="message"></p>
           </div>
         </div>
 
         <div class="panel">
           <h2>Hiérarchie actuelle</h2>
-          <p>
-            DELTA est la catégorie la plus élevée, suivie de ALPHA.
-            Dans chaque catégorie, le numéro 1 est le rang le plus élevé.
-            Chaque rang précis ne peut être occupé que par un seul membre.
-          </p>
+          <p>DELTA est la catégorie la plus élevée, suivie de ALPHA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre.</p>
         </div>
-
         <div class="panel">
           <h2>Stockage des données</h2>
-          <p>
-            Les effectifs et les candidatures sont enregistrés dans Supabase
-            et synchronisés en ligne. Les droits de modification sont contrôlés
-            par les règles de sécurité de la base de données.
-          </p>
+          <p>Les effectifs et les candidatures sont enregistrés dans Supabase et synchronisés en ligne. Les droits de modification sont contrôlés par les règles de sécurité de la base de données.</p>
         </div>
       </section>
     </main>
   </div>
 </div>
 
-<div id="installHelp" class="modal-backdrop hidden" role="dialog"
-     aria-modal="true" aria-labelledby="installHelpTitle">
+<div id="installHelp" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
   <div class="modal">
     <div class="eyebrow">INSTALLATION ALSF</div>
     <h2 id="installHelpTitle">Ajouter ALSF à l'écran d'accueil</h2>
-    <p id="installHelpText">
-      Ouvre le menu de ton navigateur puis choisis « Ajouter à l'écran d'accueil »
-      ou « Installer l'application ».
-    </p>
-    <div class="modal-actions">
-      <button class="secondary-btn" onclick="closeInstallHelp()">Fermer</button>
-    </div>
+    <p id="installHelpText">Ouvre le menu de ton navigateur puis choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p>
+    <div class="modal-actions"><button class="secondary-btn" onclick="closeInstallHelp()">Fermer</button></div>
   </div>
 </div>
 
 <script>
 "use strict";
 
-/* =========================================================
-   CONFIGURATION SUPABASE
-========================================================= */
-
+/* CONFIGURATION SUPABASE */
 const SUPABASE_URL = "https://vmvmvqnhglnthifxkajo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_K1a5f8DU7-HijfRB4UiDSQ_uD_eB230";
 const PHOTO_BUCKET = "lsf-application-photos";
-
 const CATEGORY_ORDER = ["DELTA", "ALPHA"];
-const CATEGORY_LABELS = {
-  DELTA: "DELTA",
-  ALPHA: "ALPHA"
-};
+const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA"};
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+/* SESSION PERSISTANTE : les mises à jour du site ne déconnectent pas les membres */
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:true
+    }
+  }
+);
 
-let currentUser = null;
-let currentRole = null;
-let members = [];
-let isAdmin = false;
-let isDeveloper = false;
-let isReady = false;
-let deferredInstallPrompt = null;
+let currentUser=null;
+let currentRole=null;
+let members=[];
+let isAdmin=false;
+let isDeveloper=false;
+let isReady=false;
+let deferredInstallPrompt=null;
 
-/* =========================================================
-   OUTILS
-========================================================= */
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
+/* OUTILS */
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   }[char]));
 }
-
-function escapeAttribute(value) {
-  return escapeHTML(value).replace(/`/g, "&#096;");
+function escapeAttribute(value){return escapeHTML(value).replace(/`/g,"&#096;")}
+function showMessage(message,type="error",targetId="formMessage"){
+  const target=document.getElementById(targetId);
+  if(!target)return;
+  target.textContent=message;
+  target.className="message "+(type==="success"?"success":"error");
 }
-
-function showMessage(message, type = "error", targetId = "formMessage") {
-  const target = document.getElementById(targetId);
-  if (!target) return;
-
-  target.textContent = message;
-  target.className = "message " + (type === "success" ? "success" : "error");
+function setConnectionState(message,good=true){
+  const target=document.getElementById("connectionState");
+  if(!target)return;
+  target.innerHTML='<span class="pulse"></span>'+escapeHTML(message);
+  target.style.color=good?"#9aecc7":"var(--red)";
 }
-
-function setConnectionState(message, good = true) {
-  const target = document.getElementById("connectionState");
-  if (!target) return;
-
-  target.innerHTML = '<span class="pulse"></span>' + escapeHTML(message);
-  target.style.color = good ? "#9aecc7" : "var(--red)";
+function setGateStatus(message,visible=true){
+  const target=document.getElementById("gateStatus");
+  target.textContent=message;
+  target.classList.toggle("hidden",!visible);
 }
-
-function setGateStatus(message, visible = true) {
-  const target = document.getElementById("gateStatus");
-  target.textContent = message;
-  target.classList.toggle("hidden", !visible);
-}
-
-function showGate() {
+function showGate(){
   document.getElementById("appShell").classList.add("hidden");
   document.getElementById("accessGate").classList.remove("hidden");
 }
-
-function showApplication() {
+function showApplication(){
   document.getElementById("accessGate").classList.add("hidden");
   document.getElementById("appShell").classList.remove("hidden");
 }
 
-/* =========================================================
-   BOUTON DE CODE
-   Le bouton reste visible en permanence.
-========================================================= */
-
-window.addEventListener("load", () => {
-  const codeButton = document.getElementById("codeAccessButton");
-
-  if (codeButton) {
-    codeButton.classList.remove("hidden", "fading");
-    codeButton.style.display = "block";
-    codeButton.style.opacity = "1";
+/* BOUTON DE CODE */
+window.addEventListener("load",()=>{
+  const codeButton=document.getElementById("codeAccessButton");
+  if(codeButton){
+    codeButton.classList.remove("hidden","fading");
+    codeButton.style.display="block";
+    codeButton.style.opacity="1";
   }
 });
-
-function openCodeForm() {
+function openCodeForm(){
   document.getElementById("codeForm").classList.remove("hidden");
   document.getElementById("codeAccessArea").classList.add("hidden");
   document.getElementById("accessCodeInput").focus();
 }
-
-function closeCodeForm() {
+function closeCodeForm(){
   document.getElementById("codeForm").classList.add("hidden");
   document.getElementById("codeAccessArea").classList.remove("hidden");
-
-  const codeButton = document.getElementById("codeAccessButton");
-  codeButton.classList.remove("hidden", "fading");
-  codeButton.style.display = "block";
-  codeButton.style.opacity = "1";
+  const codeButton=document.getElementById("codeAccessButton");
+  codeButton.classList.remove("hidden","fading");
+  codeButton.style.display="block";
+  codeButton.style.opacity="1";
 }
 
-/* =========================================================
-   AUTHENTIFICATION ET CONTRÔLE D'ACCÈS
-========================================================= */
-
-async function getOrCreateSession() {
-  const { data: sessionData, error: sessionError } = await db.auth.getSession();
-  if (sessionError) throw sessionError;
-
-  if (!sessionData.session) {
-    const { data, error } = await db.auth.signInAnonymously();
-    if (error) throw error;
-    currentUser = data.user;
-  } else {
-    const { data, error } = await db.auth.getUser();
-    if (error) throw error;
-    currentUser = data.user;
-  }
-
-  if (!currentUser) {
-    throw new Error("Impossible de récupérer l'identité de cette session.");
-  }
+/* RÉCUPÉRATION DU COMPTE */
+function openRecoveryForm(){
+  document.getElementById("recoveryForm").classList.remove("hidden");
+  document.getElementById("recoveryAccessArea").classList.add("hidden");
+  document.getElementById("recoveryCodeInput").focus();
+}
+function closeRecoveryForm(){
+  document.getElementById("recoveryForm").classList.add("hidden");
+  document.getElementById("recoveryAccessArea").classList.remove("hidden");
 }
 
-async function initializeApp() {
-  try {
-    setGateStatus("Vérification de ton accès…", true);
+/* AUTHENTIFICATION */
+async function getOrCreateSession(){
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+
+  if(!sessionData.session){
+    const {data,error}=await db.auth.signInAnonymously();
+    if(error)throw error;
+    currentUser=data.user;
+  }else{
+    const {data,error}=await db.auth.getUser();
+    if(error)throw error;
+    currentUser=data.user;
+  }
+  if(!currentUser)throw new Error("Impossible de récupérer l'identité de cette session.");
+}
+
+async function initializeApp(){
+  try{
+    setGateStatus("Vérification de ton accès…",true);
     showGate();
-
     await getOrCreateSession();
 
-    const { data: roleData, error: roleError } = await db.rpc("get_lsf_role");
-    if (roleError) throw roleError;
+    const {data:roleData,error:roleError}=await db.rpc("get_lsf_role");
+    if(roleError)throw roleError;
 
-    currentRole = roleData || null;
-    isAdmin = currentRole === "admin" || currentRole === "developer";
-    isDeveloper = currentRole === "developer";
+    currentRole=roleData||null;
+    isAdmin=currentRole==="admin"||currentRole==="developer";
+    isDeveloper=currentRole==="developer";
 
-    const { data: application, error: applicationError } = await db
+    const {data:application,error:applicationError}=await db
       .from("lsf_applications")
       .select("id, applicant_id, applicant_name, status, admin_note, created_at")
-      .eq("applicant_id", currentUser.id)
+      .eq("applicant_id",currentUser.id)
       .maybeSingle();
+    if(applicationError)throw applicationError;
 
-    if (applicationError) throw applicationError;
+    const hasAccess=isAdmin||(application&&application.status==="accepted");
+    console.log("DIAGNOSTIC ALSF :",{
+      userId:currentUser.id,role:currentRole,isAdmin,
+      applicationStatus:application?application.status:"aucune candidature",
+      hasAccess
+    });
 
-    const hasAccess = isAdmin || (application && application.status === "accepted");
-    console.log("DIAGNOSTIC ALSF :", {
-      userId: currentUser.id,
-      role: currentRole,
-      isAdmin: isAdmin,
-      applicationStatus: application ? application.status : "aucune candidature",
-      hasAccess: hasAccess
-      });
-    if (!hasAccess) {
-      isReady = false;
+    if(!hasAccess){
+      isReady=false;
       showGate();
-
       document.getElementById("codeForm").classList.add("hidden");
       document.getElementById("codeAccessArea").classList.remove("hidden");
+      document.getElementById("recoveryForm").classList.add("hidden");
+      document.getElementById("recoveryAccessArea").classList.remove("hidden");
 
-      if (application && application.status === "pending") {
+      if(application&&application.status==="pending"){
         document.getElementById("applicationForm").classList.add("hidden");
-        setGateStatus(
-          "CANDIDATURE EN ATTENTE : ton dossier a bien été transmis. Un administrateur doit encore l'examiner. Cet écran restera affiché jusqu'à la décision.",
-          true
-        );
-      } else if (application && application.status === "refused") {
+        setGateStatus("CANDIDATURE EN ATTENTE : ton dossier a bien été transmis. Un administrateur doit encore l'examiner. Cet écran restera affiché jusqu'à la décision.",true);
+      }else if(application&&application.status==="refused"){
         document.getElementById("applicationForm").classList.add("hidden");
-        setGateStatus(
-          "CANDIDATURE REFUSÉE : l'accès au quartier général n'est pas autorisé.",
-          true
-        );
-      } else {
+        setGateStatus("CANDIDATURE REFUSÉE : l'accès au quartier général n'est pas autorisé.",true);
+      }else{
         document.getElementById("applicationForm").classList.remove("hidden");
-        setGateStatus(
-          "Accès réservé. Dépose une candidature ou utilise un code d'accès valide.",
-          true
-        );
+        setGateStatus("Accès réservé. Dépose une candidature ou utilise un code d'accès valide.",true);
       }
-
       return;
     }
 
     showApplication();
-    isReady = true;
-
-    setConnectionState("SUPABASE CONNECTÉ", true);
+    isReady=true;
+    setConnectionState("SUPABASE CONNECTÉ",true);
     updateAccessUI();
 
-    const banner = document.getElementById("applicationStatusBanner");
-
-    if (application && application.status === "accepted" && !isAdmin) {
-      banner.textContent = "Ta candidature a été acceptée. Bienvenue dans l'Alliance.";
+    const banner=document.getElementById("applicationStatusBanner");
+    if(application&&application.status==="accepted"&&!isAdmin){
+      banner.textContent="Ta candidature a été acceptée. Bienvenue dans l'Alliance.";
       banner.classList.remove("hidden");
-    } else {
+    }else{
       banner.classList.add("hidden");
     }
 
-    try {
+    try{
       await loadMembers();
       renderMembers();
-    } catch (error) {
-      console.error("Chargement des membres impossible :", error);
-      document.getElementById("memberList").innerHTML =
-        '<div class="empty">Impossible de charger les effectifs : ' +
-        escapeHTML(error.message) + '</div>';
+    }catch(error){
+      console.error("Chargement des membres impossible :",error);
+      document.getElementById("memberList").innerHTML=
+        '<div class="empty">Impossible de charger les effectifs : '+escapeHTML(error.message)+'</div>';
     }
 
-    if (isAdmin) {
-      loadApplications();
-    }
-
+    if(isAdmin)loadApplications();
     renderStats();
 
-  } catch (error) {
-    console.error("Initialisation impossible :", error);
-
-    isReady = false;
+  }catch(error){
+    console.error("Initialisation impossible :",error);
+    isReady=false;
     showGate();
-
-    setGateStatus(
-      "Connexion impossible : " + (error.message || "erreur inconnue") +
-      ". Recharge la page ou vérifie la configuration Supabase.",
-      true
-    );
+    setGateStatus("Connexion impossible : "+(error.message||"erreur inconnue")+". Recharge la page ou vérifie la configuration Supabase.",true);
   }
 }
 
-/* =========================================================
-   CANDIDATURE
-========================================================= */
+/* GÉNÉRER UN CODE DE RÉCUPÉRATION */
+async function generateRecoveryCode(){
+  if(!isDeveloper)return alert("Cette fonction est réservée au développeur.");
 
-async function submitApplication() {
-  if (!currentUser) {
-    return showMessage("La connexion n'est pas prête. Recharge la page.", "error", "applicationMessage");
-  }
+  const button=document.getElementById("generateRecoveryButton");
+  button.disabled=true;
+  button.textContent="Génération…";
 
-  const name = document.getElementById("applicationName").value.trim();
-  const motivation = document.getElementById("applicationMotivation").value.trim();
-  const photoInput = document.getElementById("applicationPhoto");
-  const photo = photoInput.files[0] || null;
-  const button = document.getElementById("submitApplicationButton");
+  try{
+    const {data,error}=await db.rpc("generate_lsf_recovery_code");
+    if(error)throw error;
 
-  if (name.length < 2 || name.length > 30) {
-    return showMessage("Le pseudo doit contenir entre 2 et 30 caractères.", "error", "applicationMessage");
-  }
-
-  if (motivation.length < 10 || motivation.length > 2000) {
-    return showMessage("La motivation doit contenir entre 10 et 2000 caractères.", "error", "applicationMessage");
-  }
-
-  if (photo) {
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-
-    if (!allowedTypes.includes(photo.type)) {
-      return showMessage("Format de photo non accepté. Utilise JPG, PNG ou WEBP.", "error", "applicationMessage");
-    }
-
-    if (photo.size > 5 * 1024 * 1024) {
-      return showMessage("La photo dépasse la limite de 5 Mo.", "error", "applicationMessage");
-    }
-  }
-
-  button.disabled = true;
-  button.textContent = "Envoi de la candidature…";
-
-  try {
-    let photoPath = null;
-
-    if (photo) {
-      const extensionByType = {
-        "image/jpeg": "jpg",
-        "image/png": "png",
-        "image/webp": "webp"
-      };
-
-      const extension = extensionByType[photo.type];
-      const uniqueName = Date.now() + "-" + Math.random().toString(36).slice(2) + "." + extension;
-      photoPath = currentUser.id + "/" + uniqueName;
-
-      const { error: uploadError } = await db.storage
-        .from(PHOTO_BUCKET)
-        .upload(photoPath, photo, {
-          contentType: photo.type,
-          upsert: false
-        });
-
-      if (uploadError) throw uploadError;
-    }
-
-    const { error: insertError } = await db
-      .from("lsf_applications")
-      .insert({
-        applicant_id: currentUser.id,
-        applicant_name: name,
-        motivation: motivation,
-        status: "pending",
-        reviewed_by: null,
-        reviewed_at: null,
-        photo_path: photoPath
-      });
-
-    if (insertError) throw insertError;
-
-    showMessage("Candidature envoyée. Vérification de ton accès…", "success", "applicationMessage");
-
-    await initializeApp();
-
-  } catch (error) {
-    console.error("Envoi de candidature impossible :", error);
-
-    let message = error.message || "Erreur inconnue.";
-
-    if (message.includes("duplicate") || message.includes("unique")) {
-      message = "Une candidature existe déjà pour cette session.";
-    }
-
-    showMessage("Impossible d'envoyer la candidature : " + message, "error", "applicationMessage");
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Envoyer ma candidature";
+    document.getElementById("generatedRecoveryCode").textContent=data;
+    document.getElementById("recoveryCodeArea").classList.remove("hidden");
+    document.getElementById("recoveryCodeStatus").textContent=
+      "Code valable 30 minutes et utilisable une seule fois. Conserve-le dans un endroit sûr. Il ne pourra pas être réaffiché après actualisation.";
+  }catch(error){
+    console.error("Génération du code de récupération impossible :",error);
+    alert("Impossible de générer le code : "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Générer un code de récupération";
   }
 }
 
-/* =========================================================
-   ACTIVATION D'UN CODE ADMINISTRATEUR
-========================================================= */
+async function copyRecoveryCode(){
+  const code=document.getElementById("generatedRecoveryCode").textContent;
+  if(!code)return;
+  try{
+    await navigator.clipboard.writeText(code);
+    document.getElementById("recoveryCodeStatus").textContent="Code copié. Conserve-le précieusement.";
+  }catch(error){
+    document.getElementById("recoveryCodeStatus").textContent="Copie impossible. Sélectionne le code et copie-le manuellement.";
+  }
+}
 
-async function redeemAccessCode() {
-  const code = document.getElementById("accessCodeInput").value.trim().toUpperCase();
-  const name = document.getElementById("accessCodeName").value.trim();
-  const button = document.getElementById("redeemCodeButton");
+/* UTILISER LE CODE POUR RÉCUPÉRER LE COMPTE */
+async function recoverDeveloperAccount(){
+  const code=document.getElementById("recoveryCodeInput").value.trim().toUpperCase();
+  const button=document.getElementById("recoverAccountButton");
 
-  if (code.length !== 32) {
-    return showMessage("Le code doit contenir 32 caractères.", "error", "codeMessage");
+  if(!/^[A-F0-9]{32}$/.test(code)){
+    return showMessage("Le code doit contenir exactement 32 caractères hexadécimaux.","error","recoveryMessage");
   }
 
-  if (name.length < 2 || name.length > 40) {
-    return showMessage("Le pseudo doit contenir entre 2 et 40 caractères.", "error", "codeMessage");
-  }
+  button.disabled=true;
+  button.textContent="Récupération en cours…";
 
-  button.disabled = true;
-  button.textContent = "Activation…";
+  try{
+    await getOrCreateSession();
 
-  try {
-    const { data, error } = await db.rpc("redeem_lsf_admin_code", {
-      p_code: code,
-      p_member_name: name
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!sessionData.session)throw new Error("Session Supabase introuvable.");
+
+    const {data,error}=await db.functions.invoke("recover-developer-account",{
+      body:{code}
     });
 
-    if (error) throw error;
+    if(error){
+      let detail=error.message||"Erreur de communication avec le serveur.";
+      if(error.context&&typeof error.context.json==="function"){
+        try{
+          const body=await error.context.json();
+          if(body.error)detail=body.error;
+        }catch(_){}
+      }
+      throw new Error(detail);
+    }
 
-    showMessage(data || "Accès administrateur activé.", "success", "codeMessage");
+    if(!data||!data.success){
+      throw new Error(data?.error||"La récupération a été refusée.");
+    }
+
+    showMessage("Compte développeur récupéré. Ouverture du quartier général…","success","recoveryMessage");
 
     await initializeApp();
 
-  } catch (error) {
-    console.error("Activation du code impossible :", error);
-    showMessage(
-      "Code invalide, expiré ou déjà utilisé : " + (error.message || ""),
-      "error",
-      "codeMessage"
-    );
-  } finally {
-    button.disabled = false;
-    button.textContent = "Activer mon accès";
-  }
-}
-
-/* =========================================================
-   DROITS ET AFFICHAGE ADMINISTRATEUR
-========================================================= */
-
-function updateAccessUI() {
-  document.getElementById("applicationsAdminPanel").classList.toggle("hidden", !isAdmin);
-  document.getElementById("developerCodePanel").classList.toggle("hidden", !isDeveloper);
-
-  let roleText = "Membre";
-  if (currentRole === "admin") roleText = "Administrateur";
-  if (currentRole === "developer") roleText = "Développeur";
-
-  document.getElementById("adminStatusNotice").textContent =
-    "Connexion Supabase active. Session : " + roleText + ".";
-}
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-function showPage(page) {
-  if (!isReady) return;
-
-  const selected = document.getElementById(page);
-  if (!selected) return;
-
-  document.querySelectorAll("main > section").forEach(section => {
-    section.classList.add("hidden");
-  });
-
-  selected.classList.remove("hidden");
-  selected.style.animation = "none";
-  void selected.offsetWidth;
-  selected.style.animation = "";
-
-  document.querySelectorAll("[data-page]").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === page);
-  });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  if (page === "members") renderMembers();
-  if (page === "home") renderStats();
-  if (page === "admin" && isAdmin) loadApplications();
-}
-
-function openApplicationsFromMembers() {
-  if (!isAdmin) {
-    return alert("Tu n'as pas les droits nécessaires.");
-  }
-
-  showPage("admin");
-
-  setTimeout(() => {
-    const panel = document.getElementById("applicationsAdminPanel");
-
-    if (panel) {
-      panel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+    if(isDeveloper){
+      document.getElementById("recoveryCodeInput").value="";
+    }else{
+      throw new Error("Le compte a été récupéré, mais les droits développeur ne sont pas encore visibles. Recharge la page.");
     }
-  }, 100);
-}
-/* =========================================================
-   CHARGEMENT DES MEMBRES
-========================================================= */
 
-async function loadMembers() {
-  const { data, error } = await db
-    .from("lsf_directory_members")
-    .select("id, member_name, grade_category, grade_number")
-    .order("grade_number", { ascending: true });
-
-  if (error) throw error;
-
-  members = (data || []).map(row => ({
-    id: row.id,
-    name: row.member_name,
-    category: row.grade_category,
-    number: Number(row.grade_number)
-  })).filter(isValidMember);
+  }catch(error){
+    console.error("Récupération impossible :",error);
+    showMessage(error.message||"Une erreur est survenue.","error","recoveryMessage");
+  }finally{
+    button.disabled=false;
+    button.textContent="Récupérer mon compte";
+  }
 }
 
-function isValidMember(member) {
-  return member &&
-    typeof member.name === "string" &&
-    CATEGORY_ORDER.includes(member.category) &&
-    Number.isInteger(Number(member.number)) &&
-    Number(member.number) > 0;
+/* CANDIDATURE */
+async function submitApplication(){
+  if(!currentUser)return showMessage("La connexion n'est pas prête. Recharge la page.","error","applicationMessage");
+
+  const name=document.getElementById("applicationName").value.trim();
+  const motivation=document.getElementById("applicationMotivation").value.trim();
+  const photoInput=document.getElementById("applicationPhoto");
+  const photo=photoInput.files[0]||null;
+  const button=document.getElementById("submitApplicationButton");
+
+  if(name.length<2||name.length>30)return showMessage("Le pseudo doit contenir entre 2 et 30 caractères.","error","applicationMessage");
+  if(motivation.length<10||motivation.length>2000)return showMessage("La motivation doit contenir entre 10 et 2000 caractères.","error","applicationMessage");
+
+  if(photo){
+    const allowedTypes=["image/jpeg","image/png","image/webp"];
+    if(!allowedTypes.includes(photo.type))return showMessage("Format de photo non accepté. Utilise JPG, PNG ou WEBP.","error","applicationMessage");
+    if(photo.size>5*1024*1024)return showMessage("La photo dépasse la limite de 5 Mo.","error","applicationMessage");
+  }
+
+  button.disabled=true;
+  button.textContent="Envoi de la candidature…";
+
+  try{
+    let photoPath=null;
+    if(photo){
+      const extensionByType={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+      const extension=extensionByType[photo.type];
+      const uniqueName=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
+      photoPath=currentUser.id+"/"+uniqueName;
+      const {error:uploadError}=await db.storage.from(PHOTO_BUCKET).upload(photoPath,photo,{contentType:photo.type,upsert:false});
+      if(uploadError)throw uploadError;
+    }
+
+    const {error:insertError}=await db.from("lsf_applications").insert({
+      applicant_id:currentUser.id,
+      applicant_name:name,
+      motivation:motivation,
+      status:"pending",
+      reviewed_by:null,
+      reviewed_at:null,
+      photo_path:photoPath
+    });
+    if(insertError)throw insertError;
+
+    showMessage("Candidature envoyée. Vérification de ton accès…","success","applicationMessage");
+    await initializeApp();
+  }catch(error){
+    console.error("Envoi de candidature impossible :",error);
+    let message=error.message||"Erreur inconnue.";
+    if(message.includes("duplicate")||message.includes("unique"))message="Une candidature existe déjà pour cette session.";
+    showMessage("Impossible d'envoyer la candidature : "+message,"error","applicationMessage");
+  }finally{
+    button.disabled=false;
+    button.textContent="Envoyer ma candidature";
+  }
 }
 
-/* =========================================================
-   HIÉRARCHIE
-========================================================= */
+/* ACTIVATION D'UN CODE ADMINISTRATEUR */
+async function redeemAccessCode(){
+  const code=document.getElementById("accessCodeInput").value.trim().toUpperCase();
+  const name=document.getElementById("accessCodeName").value.trim();
+  const button=document.getElementById("redeemCodeButton");
 
-function getRankNumber(member) {
-  return Number(member.number);
+  if(code.length!==32)return showMessage("Le code doit contenir 32 caractères.","error","codeMessage");
+  if(name.length<2||name.length>40)return showMessage("Le pseudo doit contenir entre 2 et 40 caractères.","error","codeMessage");
+
+  button.disabled=true;
+  button.textContent="Activation…";
+  try{
+    const {data,error}=await db.rpc("redeem_lsf_admin_code",{p_code:code,p_member_name:name});
+    if(error)throw error;
+    showMessage(data||"Accès administrateur activé.","success","codeMessage");
+    await initializeApp();
+  }catch(error){
+    console.error("Activation du code impossible :",error);
+    showMessage("Code invalide, expiré ou déjà utilisé : "+(error.message||""),"error","codeMessage");
+  }finally{
+    button.disabled=false;
+    button.textContent="Activer mon accès";
+  }
 }
 
-function compareMembers(a, b) {
-  const categoryDifference =
-    CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category);
-
-  return categoryDifference || getRankNumber(a) - getRankNumber(b);
+/* DROITS ET AFFICHAGE ADMINISTRATEUR */
+function updateAccessUI(){
+  document.getElementById("applicationsAdminPanel").classList.toggle("hidden",!isAdmin);
+  document.getElementById("developerCodePanel").classList.toggle("hidden",!isDeveloper);
+  let roleText="Membre";
+  if(currentRole==="admin")roleText="Administrateur";
+  if(currentRole==="developer")roleText="Développeur";
+  document.getElementById("adminStatusNotice").textContent="Connexion Supabase active. Session : "+roleText+".";
 }
 
-function rankClass(category) {
-  return category.toLowerCase();
+/* NAVIGATION */
+function showPage(page){
+  if(!isReady)return;
+  const selected=document.getElementById(page);
+  if(!selected)return;
+  document.querySelectorAll("main > section").forEach(section=>section.classList.add("hidden"));
+  selected.classList.remove("hidden");
+  selected.style.animation="none";
+  void selected.offsetWidth;
+  selected.style.animation="";
+  document.querySelectorAll("[data-page]").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="members")renderMembers();
+  if(page==="home")renderStats();
+  if(page==="admin"&&isAdmin)loadApplications();
+}
+function openApplicationsFromMembers(){
+  if(!isAdmin)return alert("Tu n'as pas les droits nécessaires.");
+  showPage("admin");
+  setTimeout(()=>{
+    const panel=document.getElementById("applicationsAdminPanel");
+    if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  },100);
 }
 
-function formatRank(member) {
-  return CATEGORY_LABELS[member.category] + " " + member.number;
+/* CHARGEMENT DES MEMBRES */
+async function loadMembers(){
+  const {data,error}=await db.from("lsf_directory_members").select("id, member_name, grade_category, grade_number").order("grade_number",{ascending:true});
+  if(error)throw error;
+  members=(data||[]).map(row=>({id:row.id,name:row.member_name,category:row.grade_category,number:Number(row.grade_number)})).filter(isValidMember);
+}
+function isValidMember(member){
+  return member&&typeof member.name==="string"&&CATEGORY_ORDER.includes(member.category)&&Number.isInteger(Number(member.number))&&Number(member.number)>0;
 }
 
-/* =========================================================
-   STATISTIQUES
-========================================================= */
+/* HIÉRARCHIE */
+function getRankNumber(member){return Number(member.number)}
+function compareMembers(a,b){
+  const categoryDifference=CATEGORY_ORDER.indexOf(a.category)-CATEGORY_ORDER.indexOf(b.category);
+  return categoryDifference||getRankNumber(a)-getRankNumber(b);
+}
+function rankClass(category){return category.toLowerCase()}
+function formatRank(member){return CATEGORY_LABELS[member.category]+" "+member.number}
 
-function renderStats() {
-  document.getElementById("totalMembers").textContent = members.length;
-
-  document.getElementById("alphaMembers").textContent =
-    members.filter(member => member.category === "ALPHA").length;
-
-  document.getElementById("deltaMembers").textContent =
-    members.filter(member => member.category === "DELTA").length;
+/* STATISTIQUES */
+function renderStats(){
+  document.getElementById("totalMembers").textContent=members.length;
+  document.getElementById("alphaMembers").textContent=members.filter(member=>member.category==="ALPHA").length;
+  document.getElementById("deltaMembers").textContent=members.filter(member=>member.category==="DELTA").length;
 }
 
-/* =========================================================
-   AFFICHAGE DES MEMBRES
-========================================================= */
+/* AFFICHAGE DES MEMBRES */
+function renderMembers(){
+  const sorted=[...members].sort(compareMembers);
+  const list=document.getElementById("memberList");
+  const rankList=document.getElementById("rankList");
+  document.getElementById("directoryCount").textContent=`${sorted.length} membre${sorted.length>1?"s":""}`;
 
-function renderMembers() {
-  const sorted = [...members].sort(compareMembers);
-  const list = document.getElementById("memberList");
-  const rankList = document.getElementById("rankList");
-
-  document.getElementById("directoryCount").textContent =
-    `${sorted.length} membre${sorted.length > 1 ? "s" : ""}`;
-
-  if (!sorted.length) {
-    list.innerHTML = '<div class="empty">Aucun membre enregistré pour le moment.</div>';
-  } else {
-    list.innerHTML = sorted.map(member => `
+  if(!sorted.length){
+    list.innerHTML='<div class="empty">Aucun membre enregistré pour le moment.</div>';
+  }else{
+    list.innerHTML=sorted.map(member=>`
       <div class="member">
         <div class="member-info">
           <div class="member-name">${escapeHTML(member.name)}</div>
           <div class="member-rank">Membre de l'Alliance</div>
         </div>
         <span class="rank ${rankClass(member.category)}">${formatRank(member)}</span>
-        ${isAdmin ? `
+        ${isAdmin?`
           <div class="member-actions">
             <button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier</button>
             <button class="small-action" onclick="deleteMember('${escapeAttribute(member.id)}')">Supprimer</button>
-          </div>
-        ` : ""}
-      </div>
-    `).join("");
+          </div>`:""}
+      </div>`).join("");
   }
 
-  rankList.innerHTML = CATEGORY_ORDER.map(category => {
-    const group = sorted.filter(member => member.category === category);
-
+  rankList.innerHTML=CATEGORY_ORDER.map(category=>{
+    const group=sorted.filter(member=>member.category===category);
     return `
       <div class="rank-heading">${CATEGORY_LABELS[category]}</div>
-      ${
-        group.length
-          ? group.map(member => `
-              <div class="member">
-                <div class="member-info">
-                  <div class="member-name">${escapeHTML(member.name)}</div>
-                </div>
-                <span class="rank ${rankClass(category)}">${formatRank(member)}</span>
-              </div>
-            `).join("")
-          : '<div class="empty">Aucun membre dans cette catégorie.</div>'
-      }
-    `;
+      ${group.length?group.map(member=>`
+        <div class="member">
+          <div class="member-info"><div class="member-name">${escapeHTML(member.name)}</div></div>
+          <span class="rank ${rankClass(category)}">${formatRank(member)}</span>
+        </div>`).join(""):'<div class="empty">Aucun membre dans cette catégorie.</div>'}`;
   }).join("");
-
   renderStats();
 }
 
-/* =========================================================
-   AJOUT D'UN MEMBRE
-========================================================= */
+/* AJOUT D'UN MEMBRE */
+async function addMember(){
+  if(!isReady||!isAdmin)return showMessage("Tu n'as pas les droits pour ajouter un membre.","error");
+  const nameInput=document.getElementById("memberName");
+  const category=document.getElementById("memberCategory").value;
+  const number=Number(document.getElementById("memberNumber").value);
+  const name=nameInput.value.trim();
+  if(!name)return showMessage("Entre un pseudo pour le membre.","error");
+  if(!CATEGORY_ORDER.includes(category))return showMessage("Catégorie invalide.","error");
+  if(!Number.isSafeInteger(number)||number<1)return showMessage("Le numéro doit être un entier supérieur ou égal à 1.","error");
+  if(members.some(member=>member.category===category&&Number(member.number)===number))return showMessage("Ce rang est déjà occupé par un autre membre.","error");
 
-async function addMember() {
-  if (!isReady || !isAdmin) {
-    return showMessage("Tu n'as pas les droits pour ajouter un membre.", "error");
-  }
-
-  const nameInput = document.getElementById("memberName");
-  const category = document.getElementById("memberCategory").value;
-  const number = Number(document.getElementById("memberNumber").value);
-  const name = nameInput.value.trim();
-
-  if (!name) {
-    return showMessage("Entre un pseudo pour le membre.", "error");
-  }
-
-  if (!CATEGORY_ORDER.includes(category)) {
-    return showMessage("Catégorie invalide.", "error");
-  }
-
-  if (!Number.isSafeInteger(number) || number < 1) {
-    return showMessage("Le numéro doit être un entier supérieur ou égal à 1.", "error");
-  }
-
-  if (members.some(member =>
-    member.category === category && Number(member.number) === number
-  )) {
-    return showMessage("Ce rang est déjà occupé par un autre membre.", "error");
-  }
-
-  const button = document.getElementById("addMemberButton");
-  button.disabled = true;
-  button.textContent = "Enregistrement…";
-
-  try {
-    const { error } = await db
-      .from("lsf_directory_members")
-      .insert({
-        member_name: name,
-        grade_category: category,
-        grade_number: number
-      });
-
-    if (error) throw error;
-
-    nameInput.value = "";
-    document.getElementById("memberNumber").value = "";
-
+  const button=document.getElementById("addMemberButton");
+  if(!button)return;
+  button.disabled=true;
+  button.textContent="Enregistrement…";
+  try{
+    const {error}=await db.from("lsf_directory_members").insert({member_name:name,grade_category:category,grade_number:number});
+    if(error)throw error;
+    nameInput.value="";
+    document.getElementById("memberNumber").value="";
     await loadMembers();
     renderMembers();
-    showMessage("Membre ajouté et enregistré dans Supabase.", "success");
-
-  } catch (error) {
+    showMessage("Membre ajouté et enregistré dans Supabase.","success");
+  }catch(error){
     console.error(error);
-    showMessage("Échec de l'enregistrement : " + error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "+ Ajouter le membre";
+    showMessage("Échec de l'enregistrement : "+error.message,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="+ Ajouter le membre";
   }
 }
 
-/* =========================================================
-   MODIFICATION D'UN MEMBRE
-========================================================= */
+/* MODIFICATION D'UN MEMBRE */
+async function editMember(id){
+  if(!isAdmin)return;
+  const member=members.find(item=>item.id===id);
+  if(!member)return;
+  const newName=prompt("Nouveau pseudo :",member.name);
+  if(newName===null)return;
+  if(!newName.trim())return alert("Le pseudo ne peut pas être vide.");
+  const newRank=prompt("Nouveau grade (DELTA 1 ou ALPHA 1) :",formatRank(member));
+  if(newRank===null)return;
+  const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : DELTA 2.");
+  const category=match[1];
+  const number=Number(match[2]);
+  if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
+  if(members.some(item=>item.id!==id&&item.category===category&&Number(item.number)===number))return alert("Ce rang est déjà occupé.");
 
-async function editMember(id) {
-  if (!isAdmin) return;
-
-  const member = members.find(item => item.id === id);
-  if (!member) return;
-
-  const newName = prompt("Nouveau pseudo :", member.name);
-  if (newName === null) return;
-
-  if (!newName.trim()) {
-    return alert("Le pseudo ne peut pas être vide.");
-  }
-
-  const newRank = prompt(
-    "Nouveau grade (DELTA 1 ou ALPHA 1) :",
-    formatRank(member)
-  );
-
-  if (newRank === null) return;
-
-  const match = newRank.trim().toUpperCase().match(
-    /^(DELTA|ALPHA)\s+([1-9]\d*)$/
-  );
-
-  if (!match) {
-    return alert("Format invalide. Exemple : DELTA 2.");
-  }
-
-  const category = match[1];
-  const number = Number(match[2]);
-
-  if (!Number.isSafeInteger(number)) {
-    return alert("Numéro trop élevé.");
-  }
-
-  if (members.some(item =>
-    item.id !== id &&
-    item.category === category &&
-    Number(item.number) === number
-  )) {
-    return alert("Ce rang est déjà occupé.");
-  }
-
-  const { error } = await db
-    .from("lsf_directory_members")
-    .update({
-      member_name: newName.trim(),
-      grade_category: category,
-      grade_number: number
-    })
-    .eq("id", id);
-
-  if (error) {
-    console.error(error);
-    return alert("Modification impossible : " + error.message);
-  }
-
-  try {
-    await loadMembers();
-    renderMembers();
-  } catch (error) {
-    alert("Modification enregistrée, mais actualisation impossible : " + error.message);
-  }
+  const {error}=await db.from("lsf_directory_members").update({member_name:newName.trim(),grade_category:category,grade_number:number}).eq("id",id);
+  if(error){console.error(error);return alert("Modification impossible : "+error.message)}
+  try{await loadMembers();renderMembers()}catch(error){alert("Modification enregistrée, mais actualisation impossible : "+error.message)}
 }
 
-/* =========================================================
-   SUPPRESSION D'UN MEMBRE
-========================================================= */
-
-async function deleteMember(id) {
-  if (!isAdmin) return;
-
-  const member = members.find(item => item.id === id);
-
-  if (!member || !confirm("Supprimer " + member.name + " du classement ?")) {
-    return;
-  }
-
-  const { error } = await db
-    .from("lsf_directory_members")
-    .delete()
-    .eq("id", id);
-
-  if (error) {
-    console.error(error);
-    return alert("Suppression impossible : " + error.message);
-  }
-
-  try {
-    await loadMembers();
-    renderMembers();
-  } catch (error) {
-    alert("Suppression enregistrée, mais actualisation impossible : " + error.message);
-  }
+/* SUPPRESSION D'UN MEMBRE */
+async function deleteMember(id){
+  if(!isAdmin)return;
+  const member=members.find(item=>item.id===id);
+  if(!member||!confirm("Supprimer "+member.name+" du classement ?"))return;
+  const {error}=await db.from("lsf_directory_members").delete().eq("id",id);
+  if(error){console.error(error);return alert("Suppression impossible : "+error.message)}
+  try{await loadMembers();renderMembers()}catch(error){alert("Suppression enregistrée, mais actualisation impossible : "+error.message)}
 }
 
-/* =========================================================
-   GESTION DES CANDIDATURES
-========================================================= */
+/* GESTION DES CANDIDATURES */
+async function loadApplications(){
+  if(!isAdmin)return;
+  const target=document.getElementById("applicationsList");
+  target.innerHTML='<div class="empty">Chargement des candidatures…</div>';
+  try{
+    const {data,error}=await db.from("lsf_applications").select(`
+      id, applicant_id, applicant_name, motivation, status, admin_note,
+      created_at, photo_path, assigned_grade_category, assigned_grade_number
+    `).eq("status","pending").order("created_at",{ascending:true});
+    if(error)throw error;
+    if(!data||data.length===0){target.innerHTML='<div class="empty">Aucune candidature en attente.</div>';return}
 
-async function loadApplications() {
-  if (!isAdmin) return;
-
-  const target = document.getElementById("applicationsList");
-  target.innerHTML = '<div class="empty">Chargement des candidatures…</div>';
-
-  try {
-    const { data, error } = await db
-      .from("lsf_applications")
-      .select(`
-        id,
-        applicant_id,
-        applicant_name,
-        motivation,
-        status,
-        admin_note,
-        created_at,
-        photo_path,
-        assigned_grade_category,
-        assigned_grade_number
-      `)
-      .eq("status", "pending")
-      .order("created_at", { ascending: true });
-
-    if (error) throw error;
-
-    if (!data || data.length === 0) {
-      target.innerHTML = '<div class="empty">Aucune candidature en attente.</div>';
-      return;
-    }
-
-    const applicationsWithPhotos = await Promise.all(data.map(async application => {
-      let photoUrl = null;
-
-      if (application.photo_path) {
-        const { data: signedData, error: signedError } = await db.storage
-          .from(PHOTO_BUCKET)
-          .createSignedUrl(application.photo_path, 300);
-
-        if (!signedError && signedData) {
-          photoUrl = signedData.signedUrl;
-        }
+    const applicationsWithPhotos=await Promise.all(data.map(async application=>{
+      let photoUrl=null;
+      if(application.photo_path){
+        const {data:signedData,error:signedError}=await db.storage.from(PHOTO_BUCKET).createSignedUrl(application.photo_path,300);
+        if(!signedError&&signedData)photoUrl=signedData.signedUrl;
       }
-
-      return { ...application, photoUrl };
+      return {...application,photoUrl};
     }));
-
     renderApplications(applicationsWithPhotos);
-
-  } catch (error) {
-    console.error("Chargement des candidatures impossible :", error);
-    target.innerHTML =
-      '<div class="empty">Erreur : ' + escapeHTML(error.message) + '</div>';
+  }catch(error){
+    console.error("Chargement des candidatures impossible :",error);
+    target.innerHTML='<div class="empty">Erreur : '+escapeHTML(error.message)+'</div>';
   }
 }
 
-function renderApplications(applications) {
-  const target = document.getElementById("applicationsList");
-
-  target.innerHTML = applications.map(application => {
-    const id = escapeAttribute(application.id);
-
+function renderApplications(applications){
+  const target=document.getElementById("applicationsList");
+  target.innerHTML=applications.map(application=>{
+    const id=escapeAttribute(application.id);
     return `
       <div class="application-card">
-        <div class="panel-head">
-          <h3>${escapeHTML(application.applicant_name)}</h3>
-          <span class="panel-note">EN ATTENTE</span>
-        </div>
-
+        <div class="panel-head"><h3>${escapeHTML(application.applicant_name)}</h3><span class="panel-note">EN ATTENTE</span></div>
         <p><strong>Motivation :</strong></p>
         <p>${escapeHTML(application.motivation)}</p>
-
-        <p><strong>Déposée le :</strong>
-          ${new Date(application.created_at).toLocaleString("fr-FR")}
-        </p>
-
-        ${application.photoUrl ? `
+        <p><strong>Déposée le :</strong> ${new Date(application.created_at).toLocaleString("fr-FR")}</p>
+        ${application.photoUrl?`
           <a href="${escapeAttribute(application.photoUrl)}" target="_blank" rel="noopener">
-            <img class="application-photo"
-                 src="${escapeAttribute(application.photoUrl)}"
-                 alt="Photo de profil de ${escapeAttribute(application.applicant_name)}">
-          </a>
-        ` : '<p>Aucune photo fournie.</p>'}
-
+            <img class="application-photo" src="${escapeAttribute(application.photoUrl)}" alt="Photo de profil de ${escapeAttribute(application.applicant_name)}">
+          </a>`:'<p>Aucune photo fournie.</p>'}
         <div class="application-controls">
           <div class="field">
             <label for="application-grade-${id}">GRADE À ATTRIBUER</label>
-            <select id="application-grade-${id}">
-              <option value="DELTA">DELTA</option>
-              <option value="ALPHA">ALPHA</option>
-            </select>
+            <select id="application-grade-${id}"><option value="DELTA">DELTA</option><option value="ALPHA">ALPHA</option></select>
           </div>
           <div class="field">
             <label for="application-number-${id}">NUMÉRO</label>
             <input id="application-number-${id}" type="number" min="1" value="1">
           </div>
         </div>
-
         <div class="field">
           <label for="application-note-${id}">NOTE ADMINISTRATIVE (FACULTATIVE)</label>
-          <textarea id="application-note-${id}" maxlength="2000"
-            placeholder="Ajouter une note éventuelle…"></textarea>
+          <textarea id="application-note-${id}" maxlength="2000" placeholder="Ajouter une note éventuelle…"></textarea>
         </div>
-
         <div class="application-actions">
-          <button class="primary-btn"
-                  onclick="reviewApplication('${id}','accepted')">
-            Accepter
-          </button>
-          <button class="danger-btn"
-                  onclick="reviewApplication('${id}','refused')">
-            Refuser
-          </button>
+          <button class="primary-btn" onclick="reviewApplication('${id}','accepted')">Accepter</button>
+          <button class="danger-btn" onclick="reviewApplication('${id}','refused')">Refuser</button>
         </div>
-      </div>
-    `;
+      </div>`;
   }).join("");
 }
 
-async function reviewApplication(id, decision) {
-  if (!isAdmin) {
-    return alert("Tu n'as pas les droits nécessaires.");
-  }
+async function reviewApplication(id,decision){
+  if(!isAdmin)return alert("Tu n'as pas les droits nécessaires.");
+  const noteElement=document.getElementById("application-note-"+id);
+  const adminNote=noteElement?noteElement.value.trim():"";
+  let gradeCategory=null;
+  let gradeNumber=null;
 
-  const noteElement = document.getElementById("application-note-" + id);
-  const adminNote = noteElement ? noteElement.value.trim() : "";
+  if(decision==="accepted"){
+    gradeCategory=document.getElementById("application-grade-"+id).value;
+    gradeNumber=Number(document.getElementById("application-number-"+id).value);
+    if(!CATEGORY_ORDER.includes(gradeCategory))return alert("Catégorie de grade invalide.");
+    if(!Number.isSafeInteger(gradeNumber)||gradeNumber<1)return alert("Le numéro de grade doit être supérieur ou égal à 1.");
+    if(!confirm("Accepter cette candidature et attribuer "+gradeCategory+" "+gradeNumber+" ?"))return;
+  }else if(!confirm("Refuser définitivement cette candidature ?"))return;
 
-  let gradeCategory = null;
-  let gradeNumber = null;
-
-  if (decision === "accepted") {
-    gradeCategory = document.getElementById("application-grade-" + id).value;
-    gradeNumber = Number(document.getElementById("application-number-" + id).value);
-
-    if (!CATEGORY_ORDER.includes(gradeCategory)) {
-      return alert("Catégorie de grade invalide.");
-    }
-
-    if (!Number.isSafeInteger(gradeNumber) || gradeNumber < 1) {
-      return alert("Le numéro de grade doit être supérieur ou égal à 1.");
-    }
-
-    if (!confirm("Accepter cette candidature et attribuer " + gradeCategory + " " + gradeNumber + " ?")) {
-      return;
-    }
-  } else {
-    if (!confirm("Refuser définitivement cette candidature ?")) {
-      return;
-    }
-  }
-
-  try {
-    const { data, error } = await db.rpc("review_lsf_application", {
-      p_application_id: id,
-      p_decision: decision,
-      p_grade_category: gradeCategory,
-      p_grade_number: gradeNumber,
-      p_admin_note: adminNote || null
+  try{
+    const {data,error}=await db.rpc("review_lsf_application",{
+      p_application_id:id,p_decision:decision,p_grade_category:gradeCategory,
+      p_grade_number:gradeNumber,p_admin_note:adminNote||null
     });
-
-    if (error) throw error;
-
-    alert(data || "Candidature traitée.");
-
+    if(error)throw error;
+    alert(data||"Candidature traitée.");
     await loadApplications();
     await loadMembers();
     renderMembers();
-
-  } catch (error) {
-    console.error("Traitement de candidature impossible :", error);
-    alert("Impossible de traiter cette candidature : " + error.message);
+  }catch(error){
+    console.error("Traitement de candidature impossible :",error);
+    alert("Impossible de traiter cette candidature : "+error.message);
   }
 }
 
-/* =========================================================
-   GÉNÉRATION DES CODES — DÉVELOPPEUR UNIQUEMENT
-========================================================= */
-
-async function generateAccessCode() {
-  if (!isDeveloper) {
-    return alert("Seul un développeur peut générer des codes.");
-  }
-
-  const button = document.getElementById("generateCodeButton");
-  button.disabled = true;
-  button.textContent = "Génération…";
-
-  try {
-    const { data, error } = await db.rpc("generate_lsf_admin_code");
-    if (error) throw error;
-
-    document.getElementById("generatedCode").textContent = data;
+/* GÉNÉRATION DES CODES ADMINISTRATEURS */
+async function generateAccessCode(){
+  if(!isDeveloper)return alert("Seul un développeur peut générer des codes.");
+  const button=document.getElementById("generateCodeButton");
+  button.disabled=true;
+  button.textContent="Génération…";
+  try{
+    const {data,error}=await db.rpc("generate_lsf_admin_code");
+    if(error)throw error;
+    document.getElementById("generatedCode").textContent=data;
     document.getElementById("generatedCodeArea").classList.remove("hidden");
-    document.getElementById("generatedCodeMessage").textContent =
-      "Ce code ne peut être utilisé qu'une seule fois et expire dans 15 minutes.";
-
-  } catch (error) {
-    console.error("Génération du code impossible :", error);
-    alert("Impossible de générer le code : " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Générer un code administrateur";
+    document.getElementById("generatedCodeMessage").textContent="Ce code ne peut être utilisé qu'une seule fois et expire dans 15 minutes.";
+  }catch(error){
+    console.error("Génération du code impossible :",error);
+    alert("Impossible de générer le code : "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Générer un code administrateur";
   }
 }
 
-async function copyGeneratedCode() {
-  const code = document.getElementById("generatedCode").textContent;
-  if (!code) return;
-
-  try {
+async function copyGeneratedCode(){
+  const code=document.getElementById("generatedCode").textContent;
+  if(!code)return;
+  try{
     await navigator.clipboard.writeText(code);
-    document.getElementById("generatedCodeMessage").textContent = "Code copié.";
-  } catch (error) {
-    document.getElementById("generatedCodeMessage").textContent =
-      "Copie automatique impossible. Sélectionne le code et copie-le manuellement.";
+    document.getElementById("generatedCodeMessage").textContent="Code copié.";
+  }catch(error){
+    document.getElementById("generatedCodeMessage").textContent="Copie automatique impossible. Sélectionne le code et copie-le manuellement.";
   }
 }
 
-/* =========================================================
-   INSTALLATION PWA
-========================================================= */
-
-const installButton = document.getElementById("installButton");
-
-installButton.addEventListener("click", async () => {
-  if (deferredInstallPrompt) {
+/* INSTALLATION PWA */
+const installButton=document.getElementById("installButton");
+installButton.addEventListener("click",async()=>{
+  if(deferredInstallPrompt){
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
+    deferredInstallPrompt=null;
     installButton.classList.add("hidden");
-  } else {
-    showInstallHelp();
-  }
+  }else showInstallHelp();
 });
-
-window.addEventListener("beforeinstallprompt", event => {
+window.addEventListener("beforeinstallprompt",event=>{
   event.preventDefault();
-  deferredInstallPrompt = event;
+  deferredInstallPrompt=event;
   installButton.classList.remove("hidden");
 });
-
-window.addEventListener("appinstalled", () => {
+window.addEventListener("appinstalled",()=>{
   installButton.classList.add("hidden");
-  deferredInstallPrompt = null;
+  deferredInstallPrompt=null;
 });
+const isAppleMobile=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+if(isAppleMobile&&!isStandalone)installButton.classList.remove("hidden");
+if(isStandalone)installButton.classList.add("hidden");
 
-const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
-const isStandalone =
-  window.matchMedia("(display-mode: standalone)").matches ||
-  window.navigator.standalone === true;
-
-if (isAppleMobile && !isStandalone) {
-  installButton.classList.remove("hidden");
-}
-
-if (isStandalone) {
-  installButton.classList.add("hidden");
-}
-
-function showInstallHelp() {
-  const text = document.getElementById("installHelpText");
-  const ua = navigator.userAgent;
-
-  if (/iphone|ipad|ipod/i.test(ua)) {
-    text.textContent =
-      "Dans Safari : touche le bouton Partager, puis « Sur l’écran d’accueil » et confirme avec « Ajouter ». Si tu utilises un autre navigateur, ouvre cette page dans Safari.";
-  } else if (/android/i.test(ua)) {
-    text.textContent =
-      "Dans Chrome : ouvre le menu ⋮ puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil », selon la version du navigateur.";
-  } else {
-    text.textContent =
-      "Dans Chrome ou Edge : ouvre le menu du navigateur puis choisis « Installer ALSF » ou « Installer cette application ». Tu peux ensuite l'épingler à la barre des tâches.";
+function showInstallHelp(){
+  const text=document.getElementById("installHelpText");
+  const ua=navigator.userAgent;
+  if(/iphone|ipad|ipod/i.test(ua)){
+    text.textContent="Dans Safari : touche le bouton Partager, puis « Sur l’écran d’accueil » et confirme avec « Ajouter ». Si tu utilises un autre navigateur, ouvre cette page dans Safari.";
+  }else if(/android/i.test(ua)){
+    text.textContent="Dans Chrome : ouvre le menu ⋮ puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil », selon la version du navigateur.";
+  }else{
+    text.textContent="Dans Chrome ou Edge : ouvre le menu du navigateur puis choisis « Installer ALSF » ou « Installer cette application ». Tu peux ensuite l'épingler à la barre des tâches.";
   }
-
   document.getElementById("installHelp").classList.remove("hidden");
 }
+function closeInstallHelp(){document.getElementById("installHelp").classList.add("hidden")}
 
-function closeInstallHelp() {
-  document.getElementById("installHelp").classList.add("hidden");
-}
-
-/* =========================================================
-   SERVICE WORKER
-========================================================= */
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
-      .then(registration => registration.update())
-      .catch(error => console.error("Service Worker :", error));
+/* SERVICE WORKER */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
+      .then(registration=>registration.update())
+      .catch(error=>console.error("Service Worker :",error));
   });
 }
 
-/* =========================================================
-   VÉRIFICATION AUTOMATIQUE DES AUTORISATIONS
-========================================================= */
-
-setInterval(async () => {
-  if (isReady || !currentUser) return;
-
-  try {
-    const { data, error } = await db
-      .from("lsf_applications")
-      .select("status")
-      .eq("applicant_id", currentUser.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    const { data: role, error: roleError } = await db.rpc("get_lsf_role");
-    if (roleError) throw roleError;
-
-    if (
-      role === "admin" ||
-      role === "developer" ||
-      (data && data.status === "accepted")
-    ) {
-      await initializeApp();
-    }
-  } catch (error) {
-    console.error("Vérification automatique de l'accès :", error);
+/* VÉRIFICATION AUTOMATIQUE DES AUTORISATIONS */
+setInterval(async()=>{
+  if(isReady||!currentUser)return;
+  try{
+    const {data,error}=await db.from("lsf_applications").select("status").eq("applicant_id",currentUser.id).maybeSingle();
+    if(error)throw error;
+    const {data:role,error:roleError}=await db.rpc("get_lsf_role");
+    if(roleError)throw roleError;
+    if(role==="admin"||role==="developer"||(data&&data.status==="accepted"))await initializeApp();
+  }catch(error){
+    console.error("Vérification automatique de l'accès :",error);
   }
-}, 10000);
+},10000);
 
-/* =========================================================
-   DÉMARRAGE
-========================================================= */
-
+/* DÉMARRAGE */
 initializeApp();
-
 </script>
 </body>
 </html>
