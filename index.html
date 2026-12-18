@@ -259,6 +259,31 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .global-search{position:relative;width:min(390px,42vw)}.global-search input{width:100%;background:#0b141a;border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 38px;color:var(--text);outline:none}.global-search:before{content:"⌕";position:absolute;left:13px;top:7px;color:var(--green);font-size:22px;z-index:1}.search-results{position:absolute;z-index:80;top:calc(100% + 8px);left:0;right:0;background:#101c23;border:1px solid #43f0a54a;border-radius:12px;box-shadow:0 16px 40px #0009;max-height:330px;overflow:auto}.search-result{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #ffffff0d;color:var(--text);padding:11px 14px}.search-result:hover{background:#43f0a512}.search-result small{display:block;color:var(--muted);margin-top:3px}.comm-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;min-height:570px}.comm-sidebar,.comm-main{background:#0d171d;border:1px solid var(--line);border-radius:15px;overflow:hidden}.comm-sidebar{padding:14px}.comm-sidebar-head,.comm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.comm-group{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:11px;border-radius:11px;margin-top:5px}.comm-group.active,.comm-group:hover{background:#43f0a512;border-color:#43f0a533}.comm-avatar{width:36px;height:36px;border-radius:12px;background:#43f0a51a;border:1px solid #43f0a54a;color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}.comm-group small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.comm-main{display:flex;flex-direction:column;min-height:570px}.comm-head{padding:15px 18px}.comm-messages{padding:18px;flex:1;overflow:auto;max-height:420px;display:flex;flex-direction:column;gap:10px}.comm-bubble{max-width:min(78%,620px);padding:10px 13px;border-radius:13px;background:#17262e;border:1px solid #ffffff0c;align-self:flex-start;overflow-wrap:anywhere}.comm-bubble.mine{align-self:flex-end;background:#12352b;border-color:#43f0a533}.comm-bubble strong{display:block;font-size:11px;color:var(--green);margin-bottom:4px}.comm-bubble time{display:block;text-align:right;font-size:9px;color:var(--muted);margin-top:5px}.comm-compose{padding:13px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}.comm-compose input{flex:1;min-width:0;background:#071015;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text)}.comm-compose button,.comm-small-btn{border:1px solid #43f0a54a;background:#43f0a512;color:var(--green);border-radius:10px;padding:10px 13px}.emoji-row{display:flex;gap:6px;flex-wrap:wrap;padding:0 13px 12px}.neon-emoji{font-size:19px;border:1px solid #43f0a54a;background:#43f0a510;border-radius:9px;padding:5px 8px;filter:drop-shadow(0 0 5px #43f0a555)}.forum-card{background:#0d171d;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:10px}.forum-card h3{margin:0 0 7px}.forum-card p{color:var(--muted);white-space:pre-wrap}.comm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.comm-tabs button{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);padding:9px 13px}.comm-tabs button.active{border-color:#43f0a555;color:var(--green);background:#43f0a512}.comm-muted{color:var(--muted);font-size:12px}.comm-create{display:flex;gap:8px;align-items:center}
 @media(max-width:760px){.global-search{width:min(230px,48vw)}.comm-layout{grid-template-columns:1fr}.comm-sidebar{max-height:230px;overflow:auto}.comm-main{min-height:480px}.comm-messages{max-height:340px}.top-actions{gap:7px}}
 
+
+/* Ajustement des boutons de création dans la barre Communications */
+.comm-sidebar-head{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:10px;
+}
+.comm-create{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  width:100%;
+  min-width:0;
+}
+.comm-create .comm-small-btn{
+  min-width:0;
+  width:100%;
+  padding:9px 5px;
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+  text-align:center;
+}
 </style>
 </head>
 
