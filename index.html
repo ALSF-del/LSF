@@ -12,7 +12,12 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
 <title>ALSF | Centre de commandement</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- MOTEUR CARTOGRAPHIQUE -->
+<link href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.js"></script>
 
 <style>
 :root{
@@ -159,6 +164,50 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 @keyframes fadeOut{to{opacity:0;transform:translateY(-5px);pointer-events:none}}
 .gate-footer{text-align:center;color:#607681;font-size:9px;letter-spacing:1.5px;margin-top:22px}
 #applicationStatusBanner{margin-bottom:15px}
+
+/* CARTE STRATÉGIQUE */
+.map-toolbar{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;
+}
+.map-toolbar button{
+  border:1px solid var(--line);border-radius:9px;padding:10px 13px;
+  background:#13232d;color:#c6d8df;font-size:11px;font-weight:750;
+}
+.map-toolbar button:hover,.map-toolbar button.active{
+  color:var(--green);border-color:#43f0a577;background:#43f0a512;
+}
+.map-toolbar button:disabled{opacity:.5;cursor:not-allowed}
+.map-frame{
+  position:relative;width:100%;height:min(72vh,720px);min-height:430px;
+  overflow:hidden;border:1px solid #43f0a544;border-radius:16px;
+  background:#08131c;box-shadow:0 15px 40px #0005;
+}
+#strategicMap{position:absolute;inset:0;width:100%;height:100%}
+.map-status{
+  margin-top:10px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:10px;background:#0a141c;color:#a8c0c9;
+  font-size:11px;line-height:1.6;
+}
+.map-legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:12px;color:var(--muted);font-size:10px}
+.map-legend span{display:flex;align-items:center;gap:7px}
+.map-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px #43f0a5}
+.maplibregl-ctrl-group{background:#101c25!important;border:1px solid #334956!important}
+.maplibregl-ctrl-group button{background-color:transparent!important}
+.maplibregl-ctrl button .maplibregl-ctrl-icon{filter:invert(1)}
+.maplibregl-ctrl-attrib{background:#08131cdd!important;color:#d0dce1!important}
+.maplibregl-ctrl-attrib a{color:#70d9f0!important}
+.map-popup .maplibregl-popup-content{
+  background:#101e28;color:#eaf4f7;border:1px solid #43f0a566;
+  border-radius:10px;padding:12px;box-shadow:0 8px 25px #0008;
+}
+.map-popup .maplibregl-popup-tip{border-top-color:#101e28}
+.map-popup-title{font-weight:850;color:#43f0a5;font-size:13px;margin-bottom:4px}
+.map-popup-description{font-size:11px;color:#a8bac2}
+.maplibregl-marker{cursor:pointer}
+.map-user-marker{
+  width:18px;height:18px;border-radius:50%;background:#45d9f5;
+  border:3px solid white;box-shadow:0 0 0 7px #45d9f533,0 0 20px #45d9f5;
+}
 @media(max-width:850px){
   .layout{grid-template-columns:1fr;gap:16px;padding-top:18px}
   .sidebar{position:static;padding:8px}
@@ -187,6 +236,8 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
   .rank{margin-left:auto}
   .nav-btn{font-size:11px;padding:9px}
   .application-controls{grid-template-columns:1fr}
+  .map-frame{height:65vh;min-height:390px}
+  .map-toolbar button{flex:1 1 calc(50% - 8px)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -256,7 +307,6 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       <div id="codeMessage" class="message" role="status"></div>
     </div>
 
-    <!-- RÉCUPÉRATION DU COMPTE DÉVELOPPEUR -->
     <div id="recoveryAccessArea">
       <div class="gate-divider"></div>
       <button class="access-btn" type="button" onclick="openRecoveryForm()">Récupérer mon compte développeur</button>
@@ -335,16 +385,67 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         </div>
         <div class="section-label">MODULES DISPONIBLES</div>
         <div class="dashboard-grid">
-          <button class="module-card" onclick="showPage('map')"><div class="module-icon">⌖</div><div class="module-title">Carte stratégique</div><div class="module-desc">Espace réservé à la future carte des opérations.</div></button>
+          <button class="module-card" onclick="showPage('map')"><div class="module-icon">⌖</div><div class="module-title">Carte stratégique</div><div class="module-desc">Globe 3D, vue satellite et repères géographiques.</div></button>
           <button class="module-card" onclick="showPage('chat')"><div class="module-icon">▤</div><div class="module-title">Communications</div><div class="module-desc">Espace réservé aux futures communications internes.</div></button>
           <button class="module-card" onclick="showPage('members')"><div class="module-icon">♙</div><div class="module-title">Gestion des effectifs</div><div class="module-desc">Consulter et gérer les grades des membres.</div></button>
           <button class="module-card" onclick="showPage('admin')"><div class="module-icon">⚙</div><div class="module-title">Administration</div><div class="module-desc">Informations et paramètres de l'interface.</div></button>
         </div>
       </section>
 
+      <!-- CARTE STRATÉGIQUE -->
       <section id="map" class="page hidden">
-        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> GÉOGRAPHIE</div><h1>Carte stratégique</h1><p>Centre de visualisation géographique.</p></div>
-        <div class="panel"><div class="panel-head"><h2>Module cartographique</h2><span class="panel-note">EN PRÉPARATION</span></div><div class="notice">La carte stratégique sera intégrée dans une prochaine version. Aucun emplacement ni aucune donnée opérationnelle n'est encore enregistré ici.</div></div>
+        <div class="page-head">
+          <div class="eyebrow">ALSF <span class="slash">/</span> GÉOGRAPHIE</div>
+          <h1>Carte stratégique</h1>
+          <p>Visualisation géographique du territoire et des repères de l'Alliance.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Centre cartographique</h2>
+            <span class="panel-note" id="mapModeLabel">GLOBE 3D</span>
+          </div>
+
+          <div class="map-toolbar">
+            <button id="satelliteButton" class="active" onclick="setMapLayer('satellite')">Satellite</button>
+            <button id="streetButton" onclick="setMapLayer('streets')">Plan</button>
+            <button id="globeButton" class="active" onclick="setMapProjection('globe')">Globe 3D</button>
+            <button id="flatButton" onclick="setMapProjection('mercator')">Carte 2D</button>
+            <button onclick="focusFrance()">France</button>
+            <button onclick="focusLocalArea()">Zone locale</button>
+            <button id="myLocationButton" onclick="toggleMyLocation()">Ma position</button>
+          </div>
+
+          <div class="map-frame">
+            <div id="strategicMap" aria-label="Carte stratégique interactive"></div>
+          </div>
+
+          <div id="mapStatus" class="map-status" role="status">
+            Initialisation du centre cartographique…
+          </div>
+
+          <div class="map-legend">
+            <span><i class="map-dot"></i> Repères des communes</span>
+            <span><i class="map-dot" style="background:#45d9f5;box-shadow:0 0 8px #45d9f5"></i> Ta position (locale)</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Repères enregistrés</h2>
+          <p>Les marqueurs ci-dessous indiquent les centres des communes, et non des positions individuelles de membres.</p>
+          <div class="member">
+            <div class="member-info"><div class="member-name">Lésigny</div><div class="member-rank">Seine-et-Marne · France</div></div>
+            <button class="small-action" onclick="focusTown('lesigny')">Localiser</button>
+          </div>
+          <div class="member">
+            <div class="member-info"><div class="member-name">Servon</div><div class="member-rank">Seine-et-Marne · France</div></div>
+            <button class="small-action" onclick="focusTown('servon')">Localiser</button>
+          </div>
+          <div class="member">
+            <div class="member-info"><div class="member-name">Férolles-Attilly</div><div class="member-rank">Seine-et-Marne · France</div></div>
+            <button class="small-action" onclick="focusTown('ferolles')">Localiser</button>
+          </div>
+        </div>
       </section>
 
       <section id="chat" class="page hidden">
@@ -390,7 +491,6 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
             <p id="generatedCodeMessage" class="message"></p>
           </div>
 
-          <!-- GÉNÉRATION DU CODE PERSONNEL DE RÉCUPÉRATION -->
           <div class="gate-divider"></div>
           <h2>Récupération du compte développeur</h2>
           <p>Génère un code personnel pour récupérer ton compte si tu perds ta session. Il expire après 30 minutes et ne peut être utilisé qu'une seule fois.</p>
@@ -435,7 +535,7 @@ const PHOTO_BUCKET = "lsf-application-photos";
 const CATEGORY_ORDER = ["DELTA", "ALPHA"];
 const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA"};
 
-/* SESSION PERSISTANTE : les mises à jour du site ne déconnectent pas les membres */
+/* SESSION PERSISTANTE */
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
@@ -787,7 +887,7 @@ async function redeemAccessCode(){
     if(error)throw error;
     showMessage(data||"Accès administrateur activé.","success","codeMessage");
     await initializeApp();
-   }catch(error){
+  }catch(error){
     console.error("Activation du code impossible :",error);
     showMessage(
       "ERREUR SUPABASE : "+(error.message||"Erreur inconnue.")+
@@ -826,6 +926,13 @@ function showPage(page){
   if(page==="members")renderMembers();
   if(page==="home")renderStats();
   if(page==="admin"&&isAdmin)loadApplications();
+
+  if(page==="map"){
+    initializeStrategicMap();
+    setTimeout(()=>{
+      if(strategicMap)strategicMap.resize();
+    },150);
+  }
 }
 function openApplicationsFromMembers(){
   if(!isAdmin)return alert("Tu n'as pas les droits nécessaires.");
@@ -933,7 +1040,7 @@ async function addMember(){
   }
 }
 
-  /* MODIFICATION DU GRADE D'UN MEMBRE */
+/* MODIFICATION DU GRADE D'UN MEMBRE */
 async function editMember(id){
   if(!isAdmin)return;
 
@@ -949,16 +1056,12 @@ async function editMember(id){
 
   const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
 
-  if(!match){
-    return alert("Format invalide. Exemple : DELTA 2.");
-  }
+  if(!match)return alert("Format invalide. Exemple : DELTA 2.");
 
   const category=match[1];
   const number=Number(match[2]);
 
-  if(!Number.isSafeInteger(number)){
-    return alert("Numéro trop élevé.");
-  }
+  if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
 
   if(members.some(item=>
     item.id!==id &&
@@ -1091,6 +1194,385 @@ async function reviewApplication(id,decision){
     console.error("Traitement de candidature impossible :",error);
     alert("Impossible de traiter cette candidature : "+error.message);
   }
+}
+
+/* GÉNÉRATION DES CODES ADMINISTRATEURS */
+async function generateAccessCode(){
+  if(!isDeveloper)return alert("Seul un développeur peut générer des codes.");
+  const button=document.getElementById("generateCodeButton");
+  button.disabled=true;
+  button.textContent="Génération…";
+  try{
+    const {data,error}=await db.rpc("generate_lsf_admin_code");
+    if(error)throw error;
+    document.getElementById("generatedCode").textContent=data;
+    document.getElementById("generatedCodeArea").classList.remove("hidden");
+    document.getElementById("generatedCodeMessage").textContent="Ce code ne peut être utilisé qu'une seule fois et expire dans 15 minutes.";
+  }catch(error){
+    console.error("Génération du code impossible :",error);
+    alert("Impossible de générer le code : "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Générer un code administrateur";
+  }
+}
+
+async function copyGeneratedCode(){
+  const code=document.getElementById("generatedCode").textContent;
+  if(!code)return;
+  try{
+    await navigator.clipboard.writeText(code);
+    document.getElementById("generatedCodeMessage").textContent="Code copié.";
+  }catch(error){
+    document.getElementById("generatedCodeMessage").textContent="Copie automatique impossible. Sélectionne le code et copie-le manuellement.";
+  }
+}
+
+/* =========================================================
+   CARTE STRATÉGIQUE — MAPLIBRE
+   ========================================================= */
+
+let strategicMap=null;
+let mapInitialized=false;
+let currentMapLayer="satellite";
+let currentMapProjection="globe";
+let userLocationMarker=null;
+let userLocationWatch=null;
+
+const MAP_TOWNS={
+  lesigny:{
+    name:"Lésigny",
+    coordinates:[2.61610,48.74430],
+    description:"Centre de la commune de Lésigny."
+  },
+  servon:{
+    name:"Servon",
+    coordinates:[2.58770,48.71670],
+    description:"Centre de la commune de Servon."
+  },
+  ferolles:{
+    name:"Férolles-Attilly",
+    coordinates:[2.62870,48.73210],
+    description:"Centre de la commune de Férolles-Attilly."
+  }
+};
+
+function setMapStatus(message){
+  const target=document.getElementById("mapStatus");
+  if(target)target.textContent=message;
+}
+
+function updateMapToolbar(){
+  document.getElementById("satelliteButton").classList.toggle("active",currentMapLayer==="satellite");
+  document.getElementById("streetButton").classList.toggle("active",currentMapLayer==="streets");
+  document.getElementById("globeButton").classList.toggle("active",currentMapProjection==="globe");
+  document.getElementById("flatButton").classList.toggle("active",currentMapProjection==="mercator");
+  document.getElementById("mapModeLabel").textContent=
+    (currentMapProjection==="globe"?"GLOBE 3D":"CARTE 2D")+" · "+(currentMapLayer==="satellite"?"SATELLITE":"PLAN");
+}
+
+function initializeStrategicMap(){
+  if(mapInitialized){
+    if(strategicMap)strategicMap.resize();
+    return;
+  }
+
+  if(typeof maplibregl==="undefined"){
+    setMapStatus("Le moteur cartographique n'a pas pu être chargé. Vérifie ta connexion internet et recharge la page.");
+    return;
+  }
+
+  try{
+    strategicMap=new maplibregl.Map({
+      container:"strategicMap",
+      style:{
+        version:8,
+        sources:{
+          satellite:{
+            type:"raster",
+            tiles:[
+              "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+            ],
+            tileSize:256,
+            maxzoom:19,
+            attribution:"Tiles © Esri — Sources: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+          },
+          streets:{
+            type:"raster",
+            tiles:[
+              "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            ],
+            tileSize:256,
+            maxzoom:19,
+            attribution:"© OpenStreetMap contributors"
+          }
+        },
+        layers:[
+          {
+            id:"satellite-layer",
+            type:"raster",
+            source:"satellite",
+            layout:{visibility:"visible"}
+          },
+          {
+            id:"streets-layer",
+            type:"raster",
+            source:"streets",
+            layout:{visibility:"none"}
+          }
+        ]
+      },
+      center:[2.3,46.6],
+      zoom:4.3,
+      minZoom:1,
+      maxZoom:19,
+      pitch:0,
+      bearing:0,
+      attributionControl:true,
+      canvasContextAttributes:{antialias:true}
+    });
+
+    strategicMap.addControl(
+      new maplibregl.NavigationControl({visualizePitch:true}),
+      "top-right"
+    );
+    strategicMap.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-left");
+    strategicMap.addControl(new maplibregl.FullscreenControl(),"top-right");
+
+    strategicMap.on("load",()=>{
+      mapInitialized=true;
+
+      try{
+        strategicMap.setProjection({type:"globe"});
+      }catch(error){
+        console.warn("Projection globe non disponible :",error);
+      }
+
+      addTownMarkers();
+      updateMapToolbar();
+      setMapStatus("Carte chargée. Utilise les boutons pour passer du globe 3D au plan, changer de couche ou te déplacer vers les communes.");
+      strategicMap.resize();
+    });
+
+    strategicMap.on("error",event=>{
+      console.warn("Erreur cartographique :",event.error||event);
+    });
+
+  }catch(error){
+    console.error("Initialisation de la carte impossible :",error);
+    setMapStatus("Impossible d'initialiser la carte : "+error.message);
+  }
+}
+
+function addTownMarkers(){
+  if(!strategicMap)return;
+
+  Object.entries(MAP_TOWNS).forEach(([id,town])=>{
+    const popup=new maplibregl.Popup({
+      offset:18,
+      closeButton:true,
+      className:"map-popup"
+    }).setHTML(
+      '<div class="map-popup-title">'+escapeHTML(town.name)+'</div>'+
+      '<div class="map-popup-description">'+escapeHTML(town.description)+'</div>'
+    );
+
+    const markerElement=document.createElement("div");
+    markerElement.style.width="13px";
+    markerElement.style.height="13px";
+    markerElement.style.borderRadius="50%";
+    markerElement.style.background="#43f0a5";
+    markerElement.style.border="2px solid #ffffff";
+    markerElement.style.boxShadow="0 0 0 5px #43f0a533,0 0 16px #43f0a5";
+
+    new maplibregl.Marker({element:markerElement})
+      .setLngLat(town.coordinates)
+      .setPopup(popup)
+      .addTo(strategicMap);
+  });
+}
+
+function setMapLayer(layer){
+  if(!strategicMap||!mapInitialized)return;
+
+  if(layer!=="satellite"&&layer!=="streets")return;
+
+  currentMapLayer=layer;
+  strategicMap.setLayoutProperty(
+    "satellite-layer",
+    "visibility",
+    layer==="satellite"?"visible":"none"
+  );
+  strategicMap.setLayoutProperty(
+    "streets-layer",
+    "visibility",
+    layer==="streets"?"visible":"none"
+  );
+
+  updateMapToolbar();
+  setMapStatus(layer==="satellite"
+    ?"Vue satellite activée."
+    :"Plan OpenStreetMap activé."
+  );
+}
+
+function setMapProjection(projection){
+  if(!strategicMap||!mapInitialized)return;
+
+  if(projection!=="globe"&&projection!=="mercator")return;
+
+  currentMapProjection=projection;
+
+  try{
+    strategicMap.setProjection({type:projection});
+    updateMapToolbar();
+
+    if(projection==="globe"){
+      setMapStatus("Projection globe 3D activée. Tu peux faire pivoter le globe en maintenant le clic et en déplaçant la souris.");
+    }else{
+      setMapStatus("Projection cartographique 2D activée.");
+    }
+  }catch(error){
+    console.error("Changement de projection impossible :",error);
+    setMapStatus("Cette projection n'est pas disponible dans cette version du navigateur.");
+  }
+}
+
+function focusFrance(){
+  if(!strategicMap||!mapInitialized)return;
+
+  strategicMap.flyTo({
+    center:[2.3,46.6],
+    zoom:4.7,
+    pitch:0,
+    bearing:0,
+    duration:1800
+  });
+
+  setMapStatus("Centrage sur la France.");
+}
+
+function focusLocalArea(){
+  if(!strategicMap||!mapInitialized)return;
+
+  strategicMap.fitBounds(
+    [
+      [2.55,48.69],
+      [2.66,48.77]
+    ],
+    {
+      padding:70,
+      duration:1800,
+      maxZoom:12
+    }
+  );
+
+  setMapStatus("Zone locale : Lésigny, Servon et Férolles-Attilly.");
+}
+
+function focusTown(id){
+  if(!strategicMap||!mapInitialized){
+    showPage("map");
+    setTimeout(()=>focusTown(id),700);
+    return;
+  }
+
+  const town=MAP_TOWNS[id];
+  if(!town)return;
+
+  strategicMap.flyTo({
+    center:town.coordinates,
+    zoom:14,
+    pitch:35,
+    duration:1600
+  });
+
+  setMapStatus("Localisation : "+town.name+".");
+}
+
+function toggleMyLocation(){
+  if(!strategicMap||!mapInitialized){
+    setMapStatus("La carte est encore en cours de chargement.");
+    return;
+  }
+
+  if(userLocationWatch!==null){
+    navigator.geolocation.clearWatch(userLocationWatch);
+    userLocationWatch=null;
+
+    if(userLocationMarker){
+      userLocationMarker.remove();
+      userLocationMarker=null;
+    }
+
+    document.getElementById("myLocationButton").classList.remove("active");
+    document.getElementById("myLocationButton").textContent="Ma position";
+    setMapStatus("Affichage de ta position désactivé. Aucune position n'a été envoyée à Supabase.");
+    return;
+  }
+
+  if(!navigator.geolocation){
+    setMapStatus("La géolocalisation n'est pas prise en charge par ce navigateur.");
+    return;
+  }
+
+  const button=document.getElementById("myLocationButton");
+  button.disabled=true;
+  button.textContent="Localisation…";
+
+  navigator.geolocation.getCurrentPosition(
+    position=>{
+      const coordinates=[
+        position.coords.longitude,
+        position.coords.latitude
+      ];
+
+      const markerElement=document.createElement("div");
+      markerElement.className="map-user-marker";
+
+      userLocationMarker=new maplibregl.Marker({
+        element:markerElement
+      })
+      .setLngLat(coordinates)
+      .setPopup(
+        new maplibregl.Popup({offset:15,className:"map-popup"})
+          .setHTML(
+            '<div class="map-popup-title">Ta position</div>'+
+            '<div class="map-popup-description">Visible uniquement sur cet appareil dans cette session.</div>'
+          )
+      )
+      .addTo(strategicMap);
+
+      strategicMap.flyTo({
+        center:coordinates,
+        zoom:15,
+        pitch:45,
+        duration:1700
+      });
+
+      button.disabled=false;
+      button.classList.add("active");
+      button.textContent="Masquer ma position";
+
+      setMapStatus("Position affichée localement. Elle n'est pas enregistrée ni partagée avec les autres membres.");
+    },
+    error=>{
+      button.disabled=false;
+      button.textContent="Ma position";
+
+      let message="Impossible d'obtenir ta position.";
+      if(error.code===1)message="Autorisation de géolocalisation refusée. Tu peux l'autoriser dans les paramètres du navigateur.";
+      if(error.code===2)message="Position indisponible. Réessaie dans quelques instants.";
+      if(error.code===3)message="La demande de localisation a expiré.";
+
+      setMapStatus(message);
+    },
+    {
+      enableHighAccuracy:true,
+      timeout:15000,
+      maximumAge:10000
+    }
+  );
 }
 
 /* GÉNÉRATION DES CODES ADMINISTRATEURS */
