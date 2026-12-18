@@ -40,7 +40,29 @@
     button,input,select{font:inherit}
     button{cursor:pointer}
     button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-    .app-shell{max-width:1440px;margin:auto;min-height:100vh}
+    .app-shell{display:none;max-width:1440px;margin:auto;min-height:100vh}
+    .app-shell.unlocked{display:block}
+    .access-gate{min-height:100vh;padding:24px;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 12% -12%,#164d3a55,transparent 36%),radial-gradient(ellipse at 95% 8%,#10465a38,transparent 31%),linear-gradient(180deg,#080e14,var(--bg) 55%)}
+    .access-gate.hidden{display:none!important}
+    .gate-top{width:min(100%,1000px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #29404b99}
+    .gate-main{width:min(100%,620px);margin:36px auto;align-self:start}
+    .gate-card{padding:clamp(20px,4vw,34px);border:1px solid #43f0a54a;border-radius:22px;background:linear-gradient(145deg,#13222c,#0d161e 78%);box-shadow:var(--shadow)}
+    .gate-card h1{margin-top:12px}
+    .gate-card .notice{margin:16px 0}
+    .gate-brand{display:flex;align-items:center;gap:11px}
+    .gate-brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #43f0a577;border-radius:12px;color:var(--green);font-weight:950;background:#12392e}
+    .gate-brand-name{font-weight:900;letter-spacing:3px}
+    .muted-small{font-size:11px;color:var(--muted);line-height:1.6}
+    .textarea-field{width:100%;min-height:120px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#091119;color:var(--text);resize:vertical}
+    .status-pill{display:inline-flex;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:850}
+    .status-pending{color:var(--gold);background:#e8c36c14;border:1px solid #e8c36c55}
+    .status-accepted{color:var(--green);background:#43f0a514;border:1px solid #43f0a555}
+    .status-refused{color:var(--red);background:#ff777e14;border:1px solid #ff777e55}
+    .application-card{padding:15px;margin-top:10px;border:1px solid var(--line-soft);border-radius:12px;background:#0a141c}
+    .application-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    .application-photo{width:82px;height:82px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+    .application-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .code-output{padding:14px;border:1px dashed #43f0a577;border-radius:10px;background:#43f0a50b;color:var(--green);font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;user-select:all;margin-top:10px}
     .topbar{
       position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
       gap:16px;padding:13px clamp(16px,3vw,36px);border-bottom:1px solid #29404b99;
@@ -136,6 +158,7 @@
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .primary-btn{margin-top:8px}
     .secondary-btn{border-color:var(--line);background:#172630;color:#c5d6dc}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
     .danger-btn{border-color:#ff777e55;background:#ff777e12;color:#ff9ba0}
     .member{
       display:flex;align-items:center;gap:12px;padding:13px;margin-top:9px;
@@ -216,7 +239,31 @@
 </head>
 
 <body>
-<div class="app-shell">
+<div id="accessGate" class="access-gate">
+  <header class="gate-top">
+    <div class="gate-brand"><div class="gate-brand-mark">ALSF</div><div><div class="gate-brand-name">ALSF</div><div class="brand-sub">CENTRE DE COMMANDEMENT</div></div></div>
+    <button class="secondary-btn" type="button" onclick="openAccessModal()">Code d'accès</button>
+  </header>
+  <main class="gate-main">
+    <section class="gate-card">
+      <div class="eyebrow">ALSF <span class="slash">/</span> ACCÈS SÉCURISÉ</div>
+      <h1>Rejoindre l'Alliance</h1>
+      <p>Pour accéder au centre de commandement, envoie une candidature ou utilise un code d'accès fourni par un développeur.</p>
+      <div class="notice" style="margin-top:16px">Après l'envoi de ta candidature, tu pourras accéder à l'interface et suivre son examen. L'accès sera activé immédiatement après l'envoi.</div>
+      <div id="gateApplicationForm">
+        <div class="field"><label for="gateApplicationName">PSEUDO</label><input id="gateApplicationName" type="text" maxlength="30" minlength="2" placeholder="Ton pseudo" autocomplete="nickname"></div>
+        <div class="field"><label for="gateApplicationPhoto">PHOTO DE PROFIL (FACULTATIF)</label><input id="gateApplicationPhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="muted-small">JPG, PNG ou WEBP — 5 Mo maximum.</span></div>
+        <div class="field"><label for="gateApplicationMotivation">MOTIVATION</label><textarea id="gateApplicationMotivation" class="textarea-field" minlength="10" maxlength="2000" placeholder="Explique pourquoi tu souhaites rejoindre l'Alliance…"></textarea></div>
+        <button id="gateSubmitApplicationButton" class="primary-btn" type="button" onclick="submitApplication('gate')">Envoyer ma candidature</button>
+        <p id="gateApplicationMessage" role="status" aria-live="polite" style="margin-top:12px"></p>
+      </div>
+      <div id="gateApplicationStatus" class="notice hidden" role="status" aria-live="polite"></div>
+      <p class="muted-small" style="margin-top:18px">Une candidature ne peut être envoyée qu'une seule fois depuis ce compte. Si tu effaces les données de ton navigateur ou changes d'appareil, ton compte anonyme peut ne plus être accessible.</p>
+    </section>
+  </main>
+</div>
+
+<div class="app-shell" id="appShell">
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
@@ -230,7 +277,6 @@
     </div>
     <div class="top-actions">
       <div class="system-state" id="connectionState"><span class="pulse"></span>CONNEXION…</div>
-      <button id="accessButton" class="secondary-btn" type="button" onclick="openAccessModal()">Accès développeur / administrateur</button>
       <button id="installButton" class="install-btn hidden" type="button">Installer ALSF</button>
     </div>
   </header>
@@ -346,7 +392,6 @@
           <div id="rankList"></div>
         </div>
       </section>
-
 
       <section id="application" class="page hidden">
         <div class="page-head">
@@ -471,6 +516,7 @@ async function initializeApp() {
     renderMembers();
     renderStats();
     renderMyApplication();
+    updateAccessGate();
   } catch (error) {
     console.error("Initialisation Supabase impossible :", error);
     setConnectionState("ERREUR DE CONNEXION", false);
@@ -519,9 +565,6 @@ function updateAccessUI() {
   document.getElementById("addMemberPanel").classList.toggle("hidden", !isAdmin);
   document.getElementById("applicationsAdminPanel").classList.toggle("hidden", !isAdmin);
   document.getElementById("developerCodesPanel").classList.toggle("hidden", !isDeveloper);
-  const accessButton = document.getElementById("accessButton");
-  accessButton.classList.toggle("hidden", isAdmin);
-  accessButton.textContent = "Accès développeur / administrateur";
   document.getElementById("adminStatusNotice").textContent = isDeveloper
     ? "Compte développeur actif. Tu peux gérer les candidatures, les effectifs et générer des codes administrateur."
     : isAdmin
@@ -529,8 +572,33 @@ function updateAccessUI() {
       : "Mode consultation. Tu peux consulter les effectifs et envoyer une candidature. Les fonctions d'administration nécessitent un accès autorisé.";
 }
 
+/* VERROUILLAGE DE L'INTERFACE */
+function hasInterfaceAccess() {
+  return isAdmin || !!(myApplication && ["pending", "accepted"].includes(myApplication.status));
+}
+
+function updateAccessGate() {
+  const gate = document.getElementById("accessGate");
+  const appShell = document.getElementById("appShell");
+  const form = document.getElementById("gateApplicationForm");
+  const status = document.getElementById("gateApplicationStatus");
+  const allowed = hasInterfaceAccess();
+  gate.classList.toggle("hidden", allowed);
+  appShell.classList.toggle("unlocked", allowed);
+  if (myApplication && myApplication.status === "refused" && !isAdmin) {
+    form.classList.add("hidden");
+    status.classList.remove("hidden");
+    status.textContent = "Ta candidature a été refusée. L'accès au centre de commandement n'est pas activé. Tu peux toujours utiliser un code d'accès valide.";
+  } else if (!allowed) {
+    form.classList.remove("hidden");
+    status.classList.add("hidden");
+  }
+}
+
 /* NAVIGATION */
 function showPage(page) {
+
+  if (!isReady || !hasInterfaceAccess()) return;
   const selected = document.getElementById(page);
   if (!selected) return;
 
@@ -801,7 +869,6 @@ async function deleteMember(id) {
   }
 }
 
-
 /* CANDIDATURES : COMPTE UTILISATEUR */
 async function loadMyApplication() {
   if (!currentUserId) return;
@@ -840,16 +907,17 @@ function renderMyApplication() {
     <p class="muted-small" style="margin-top:10px">Envoyée le ${new Date(myApplication.created_at).toLocaleString("fr-FR")}</p>`;
 }
 
-async function submitApplication() {
-  if (!isReady || !currentUserId) return setApplicationMessage("La connexion n'est pas encore prête.", "error");
-  if (myApplication) return setApplicationMessage("Une candidature existe déjà sur ce compte.", "error");
-  const name = document.getElementById("applicationName").value.trim();
-  const motivation = document.getElementById("applicationMotivation").value.trim();
-  const file = document.getElementById("applicationPhoto").files[0] || null;
-  if (name.length < 2 || name.length > 30) return setApplicationMessage("Le pseudo doit contenir entre 2 et 30 caractères.", "error");
-  if (motivation.length < 10 || motivation.length > 2000) return setApplicationMessage("La motivation doit contenir entre 10 et 2 000 caractères.", "error");
-  if (file && (! ["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) return setApplicationMessage("La photo doit être au format JPG, PNG ou WEBP et ne pas dépasser 5 Mo.", "error");
-  const button = document.getElementById("submitApplicationButton");
+async function submitApplication(source = "page") {
+  if (!isReady || !currentUserId) return setApplicationMessage("La connexion n'est pas prête. Réessaie dans quelques instants.", "error", source);
+  if (myApplication) return setApplicationMessage("Une candidature existe déjà pour ce compte.", "error", source);
+  const prefix = source === "gate" ? "gate" : "";
+  const name = document.getElementById(prefix ? "gateApplicationName" : "applicationName").value.trim();
+  const motivation = document.getElementById(prefix ? "gateApplicationMotivation" : "applicationMotivation").value.trim();
+  const file = document.getElementById(prefix ? "gateApplicationPhoto" : "applicationPhoto").files[0] || null;
+  if (name.length < 2 || name.length > 30) return setApplicationMessage("Le pseudo doit contenir entre 2 et 30 caractères.", "error", source);
+  if (motivation.length < 10 || motivation.length > 2000) return setApplicationMessage("La motivation doit contenir entre 10 et 2 000 caractères.", "error", source);
+  if (file && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) return setApplicationMessage("La photo doit être au format JPG, PNG ou WEBP et ne pas dépasser 5 Mo.", "error", source);
+  const button = document.getElementById(source === "gate" ? "gateSubmitApplicationButton" : "submitApplicationButton");
   button.disabled = true;
   button.textContent = "Envoi en cours…";
   try {
@@ -864,19 +932,20 @@ async function submitApplication() {
     if (error) throw error;
     await loadMyApplication();
     renderMyApplication();
-    setApplicationMessage("Candidature envoyée. Tu peux suivre son état dans cette page.", "success");
+    updateAccessGate();
+    setApplicationMessage("Candidature envoyée. Accès au centre de commandement activé.", "success", source);
     if (isAdmin) await loadApplications();
   } catch (error) {
     console.error("Envoi candidature :", error);
-    setApplicationMessage("Impossible d'envoyer la candidature : " + error.message, "error");
+    setApplicationMessage("Impossible d'envoyer la candidature : " + error.message, "error", source);
   } finally {
     button.disabled = false;
     button.textContent = "Envoyer ma candidature";
   }
 }
 
-function setApplicationMessage(message, type) {
-  const target = document.getElementById("applicationMessage");
+function setApplicationMessage(message, type, source = "page") {
+  const target = document.getElementById(source === "gate" ? "gateApplicationMessage" : "applicationMessage");
   target.textContent = message;
   target.style.color = type === "success" ? "var(--green)" : "var(--red)";
 }
@@ -955,6 +1024,10 @@ async function reviewApplication(id, decision) {
 
 /* ACTIVATION ADMINISTRATEUR */
 function openAccessModal() {
+  if (isAdmin) {
+    alert("Un accès administrateur est déjà actif sur ce compte.");
+    return;
+  }
   document.getElementById("accessMessage").textContent = "";
   document.getElementById("accessModal").classList.remove("hidden");
 }
@@ -976,6 +1049,7 @@ async function redeemAdminCode() {
     await loadMembers();
     await loadApplications();
     renderMembers();
+    updateAccessGate();
     closeAccessModal();
     alert("Accès administrateur activé. Ton grade initial est ALPHA 1.");
   } catch (error) {
