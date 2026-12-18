@@ -1,24 +1,8 @@
-
 {
-  "id": "./",
-  "name": "ALSF - Centre de commandement",
+  "name": "ALSF",
   "short_name": "ALSF",
-  "description": "Quartier général numérique de l'ALSF",
-  "lang": "fr",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "any",
   "background_color": "#080d12",
-  "theme_color": "#080d12",
-  "categories": ["productivity", "utilities"],
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "theme_color": "#080d12"
 }
