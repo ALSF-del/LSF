@@ -2234,7 +2234,15 @@ async function loadChatMessages(){if(!activeChatGroup)return;const el=document.g
 }
 async function toggleMessageLike(id){const {data,error}=await db.from("lsf_chat_message_likes").select("message_id").eq("message_id",id).eq("user_id",currentUser.id).maybeSingle();if(error)return alert(error.message);const result=data?await db.from("lsf_chat_message_likes").delete().eq("message_id",id).eq("user_id",currentUser.id):await db.from("lsf_chat_message_likes").insert({message_id:id,user_id:currentUser.id});if(result.error)alert("Like impossible : "+result.error.message);await loadChatMessages()}
 async function editChatMessage(id){const m=(await db.from("lsf_chat_messages").select("body,user_id").eq("id",id).single()).data;if(!m||m.user_id!==currentUser.id)return alert("Tu peux modifier uniquement tes messages.");const body=prompt("Modifier le message :",m.body);if(body===null||!body.trim())return;const {error}=await db.from("lsf_chat_messages").update({body:body.trim(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert("Modification impossible : "+error.message);else await loadChatMessages()}
-async function deleteChatMessage(id){if(!confirm("Supprimer définitivement ce message ?"))return;const {error}=await db.from("lsf_chat_messages").delete().eq("id",id);if(error)alert("Suppression impossible : "+error.message);else await loadChatMessages()}
+async function deleteChatMessage(id){
+  if(!confirm("Supprimer définitivement ce message ?"))return;
+  try{
+    const {data,error}=await db.from("lsf_chat_messages").delete().eq("id",id).select("id");
+    if(error)throw error;
+    if(!data||data.length===0){alert("Supabase n'a supprimé aucune ligne. Vérifie que tu es bien l'auteur du message ou administrateur/développeur, puis exécute le SQL de correction des permissions.");return;}
+    await loadChatMessages();
+  }catch(error){alert("Suppression du message refusée par Supabase : "+(error.message||error));}
+}
 async function sendChatMessage(event){event.preventDefault();const input=document.getElementById("chatMessageInput"),body=input.value.trim();if(!body||!activeChatGroup)return;
   input.disabled=true;
   try{const {error}=await db.from("lsf_chat_messages").insert({group_id:activeChatGroup,user_id:currentUser.id,author_name:commAuthorName,body});if(error)throw error;input.value="";await loadChatMessages();}
@@ -2284,7 +2292,15 @@ async function loadForumPosts(){const {data,error}=await db.from("lsf_forum_post
 async function renderForumPosts(){const el=document.getElementById("forumPosts");if(!el)return;const ids=forumPosts.map(p=>p.id);let likes=[];if(ids.length){const result=await db.from("lsf_forum_post_likes").select("post_id,user_id").in("post_id",ids);if(!result.error)likes=result.data||[];}el.innerHTML=forumPosts.length?forumPosts.map(p=>{const mine=p.author_id===currentUser.id,canDelete=mine||isAdmin,count=likes.filter(l=>l.post_id===p.id).length,liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser.id);return `<article class="forum-card"><div class="comm-muted">${escapeHTML(p.author_name||p.author_role||'Équipe LSF')} · ${new Date(p.created_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}${p.updated_at?' · modifié':''}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.body)}</p><div class="content-actions"><button onclick="toggleForumLike('${p.id}')" class="content-action ${liked?'liked':''}">${liked?'♥':'♡'} ${count}</button>${mine?`<button class="content-action" onclick="editForumPost('${p.id}')">Modifier</button>`:''}${canDelete?`<button class="content-action danger" onclick="deleteForumPost('${p.id}')">Supprimer</button>`:''}</div></article>`}).join(""):'<div class="comm-muted" style="padding:16px 0">Aucune publication pour le moment.</div>'}
 async function toggleForumLike(id){const {data,error}=await db.from("lsf_forum_post_likes").select("post_id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(error)return alert(error.message);const result=data?await db.from("lsf_forum_post_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("lsf_forum_post_likes").insert({post_id:id,user_id:currentUser.id});if(result.error)alert("Like impossible : "+result.error.message);await loadForumPosts()}
 async function editForumPost(id){const p=forumPosts.find(x=>x.id===id);if(!p||p.author_id!==currentUser.id)return alert("Tu peux modifier uniquement tes publications.");const title=prompt("Modifier le titre :",p.title);if(title===null||!title.trim())return;const body=prompt("Modifier le contenu :",p.body);if(body===null||!body.trim())return;const {error}=await db.from("lsf_forum_posts").update({title:title.trim(),body:body.trim(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert("Modification impossible : "+error.message);else await loadForumPosts()}
-async function deleteForumPost(id){if(!confirm("Supprimer définitivement cette publication ?"))return;const {error}=await db.from("lsf_forum_posts").delete().eq("id",id);if(error)alert("Suppression impossible : "+error.message);else await loadForumPosts()}
+async function deleteForumPost(id){
+  if(!confirm("Supprimer définitivement cette publication ?"))return;
+  try{
+    const {data,error}=await db.from("lsf_forum_posts").delete().eq("id",id).select("id");
+    if(error)throw error;
+    if(!data||data.length===0){alert("Supabase n'a supprimé aucune ligne. Vérifie que tu es bien l'auteur de la publication ou administrateur/développeur, puis exécute le SQL de correction des permissions.");return;}
+    await loadForumPosts();
+  }catch(error){alert("Suppression de la publication refusée par Supabase : "+(error.message||error));}
+}
 async function publishForumPost(){if(!isAdmin)return alert("Publication réservée aux administrateurs et développeurs.");const title=document.getElementById("forumTitleInput").value.trim(),body=document.getElementById("forumBodyInput").value.trim();if(title.length<3||body.length<5)return alert("Ajoute un titre et un contenu plus complet.");
   try{const {error}=await db.from("lsf_forum_posts").insert({title,body,author_id:currentUser.id,author_name:commAuthorName,author_role:isDeveloper?"DÉVELOPPEUR":"ADMINISTRATEUR"});if(error)throw error;document.getElementById("forumTitleInput").value="";document.getElementById("forumBodyInput").value="";await loadForumPosts();alert("Publication mise en ligne.");}catch(error){alert("Publication impossible : "+error.message)}
 }
