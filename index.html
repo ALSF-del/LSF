@@ -933,26 +933,59 @@ async function addMember(){
   }
 }
 
-/* MODIFICATION D'UN MEMBRE */
+  /* MODIFICATION DU GRADE D'UN MEMBRE */
 async function editMember(id){
   if(!isAdmin)return;
+
   const member=members.find(item=>item.id===id);
   if(!member)return;
-  const newName=prompt("Nouveau pseudo :",member.name);
-  if(newName===null)return;
-  if(!newName.trim())return alert("Le pseudo ne peut pas être vide.");
-  const newRank=prompt("Nouveau grade (DELTA 1 ou ALPHA 1) :",formatRank(member));
+
+  const newRank=prompt(
+    "Nouveau grade pour "+member.name+" (DELTA 1 ou ALPHA 1) :",
+    formatRank(member)
+  );
+
   if(newRank===null)return;
+
   const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
-  if(!match)return alert("Format invalide. Exemple : DELTA 2.");
+
+  if(!match){
+    return alert("Format invalide. Exemple : DELTA 2.");
+  }
+
   const category=match[1];
   const number=Number(match[2]);
-  if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
-  if(members.some(item=>item.id!==id&&item.category===category&&Number(item.number)===number))return alert("Ce rang est déjà occupé.");
 
-  const {error}=await db.from("lsf_directory_members").update({member_name:newName.trim(),grade_category:category,grade_number:number}).eq("id",id);
-  if(error){console.error(error);return alert("Modification impossible : "+error.message)}
-  try{await loadMembers();renderMembers()}catch(error){alert("Modification enregistrée, mais actualisation impossible : "+error.message)}
+  if(!Number.isSafeInteger(number)){
+    return alert("Numéro trop élevé.");
+  }
+
+  if(members.some(item=>
+    item.id!==id &&
+    item.category===category &&
+    Number(item.number)===number
+  )){
+    return alert("Ce rang est déjà occupé.");
+  }
+
+  try{
+    const {data,error}=await db.rpc("change_lsf_member_rank",{
+      p_member_id:id,
+      p_grade_category:category,
+      p_grade_number:number
+    });
+
+    if(error)throw error;
+
+    await loadMembers();
+    renderMembers();
+
+    alert(data||"Grade modifié avec succès.");
+
+  }catch(error){
+    console.error("Modification du grade impossible :",error);
+    alert("Modification impossible : "+error.message);
+  }
 }
 
 /* SUPPRESSION D'UN MEMBRE */
