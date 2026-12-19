@@ -1082,15 +1082,30 @@ async function loadMembers(){
   if(!staffResult.error){
     staff=staffResult.data||[];
   }else{
-    console.warn("Chargement des rôles privilégiés impossible :",staffResult.error.message);
-    // Repli sur le profil du compte connecté pour que le développeur/admin
-    // puisse au minimum apparaître dans son propre effectif.
+    console.warn("Chargement de l'effectif privilégié impossible :",staffResult.error.message);
+  }
+
+  // IMPORTANT : une lecture autorisée peut renvoyer [] à cause de la RLS,
+  // sans produire d'erreur. On récupère donc toujours le profil du compte connecté.
+  if(currentUser && (currentRole==="admin" || currentRole==="developer")){
     const own=await db.from("alsf_members")
       .select("user_id,member_name,system_role,is_active")
       .eq("user_id",currentUser.id)
       .eq("is_active",true)
       .maybeSingle();
-    if(!own.error&&own.data&&["admin","developer"].includes(own.data.system_role))staff=[own.data];
+    if(!own.error && own.data && ["admin","developer"].includes(own.data.system_role)){
+      staff=staff.filter(row=>row.user_id!==own.data.user_id);
+      staff.push(own.data);
+    }else if(!staff.some(row=>row.user_id===currentUser.id)){
+      // Dernier recours : le rôle est déjà confirmé par get_lsf_role().
+      // Le nom est récupéré depuis le profil quand il est lisible.
+      staff.push({
+        user_id:currentUser.id,
+        member_name:(own.data&&own.data.member_name) || (currentRole==="developer"?"Développeur LSF":"Administrateur LSF"),
+        system_role:currentRole,
+        is_active:true
+      });
+    }
   }
 
   for(const row of staff){
