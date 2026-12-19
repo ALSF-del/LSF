@@ -128,6 +128,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 @keyframes memberIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .member-info{flex:1;min-width:0}
 .member-name{font-weight:800;overflow-wrap:anywhere;font-size:13px}
+.member-role-tag{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid rgba(67,240,165,.35);border-radius:6px;color:#43f0a5;font-size:10px;font-weight:800;letter-spacing:.08em;background:rgba(67,240,165,.07)}
 .member-rank{font-size:10px;color:var(--muted);margin-top:4px}
 .rank{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #43f0a544;border-radius:7px;background:#43f0a512;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .rank.alpha{background:#e8c36c12;color:var(--gold);border-color:#e8c36c55}
@@ -395,7 +396,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
     <div class="top-actions">
       <div class="global-search"><input id="globalSearchInput" type="search" placeholder="Rechercher dans LSF…" autocomplete="off" oninput="runGlobalSearch(this.value)" onkeydown="if(event.key==='Escape')closeGlobalSearch()"><div id="globalSearchResults" class="search-results hidden"></div></div>
       <div class="system-state" id="connectionState"><span class="pulse"></span>CONNEXION…</div>
-      <button id="installButton" class="install-btn hidden" type="button">Installer LSF</button>
+      <button id="installButton" class="install-btn" type="button">Installer LSF</button>
     </div>
   </header>
 
@@ -1062,12 +1063,57 @@ function openApplicationsFromMembers(){
 
 /* CHARGEMENT DES MEMBRES */
 async function loadMembers(){
-  const {data,error}=await db.from("lsf_directory_members").select("id, member_name, grade_category, grade_number").order("grade_number",{ascending:true});
+  const {data,error}=await db.from("lsf_directory_members")
+    .select("id, member_name, grade_category, grade_number")
+    .order("grade_number",{ascending:true});
   if(error)throw error;
-  members=(data||[]).map(row=>({id:row.id,name:row.member_name,category:row.grade_category,number:Number(row.grade_number)})).filter(isValidMember);
+
+  const directory=(data||[])
+    .map(row=>({id:row.id,name:row.member_name,category:row.grade_category,number:Number(row.grade_number),systemRole:null}))
+    .filter(isValidMember);
+
+  // Les comptes administrateur et développeur sont aussi visibles dans l'effectif,
+  // même lorsqu'aucun grade ne leur a été attribué.
+  let staff=[];
+  const staffResult=await db.from("alsf_members")
+    .select("user_id,member_name,system_role,is_active")
+    .eq("is_active",true)
+    .in("system_role",["admin","developer"]);
+  if(!staffResult.error){
+    staff=staffResult.data||[];
+  }else{
+    console.warn("Chargement des rôles privilégiés impossible :",staffResult.error.message);
+    // Repli sur le profil du compte connecté pour que le développeur/admin
+    // puisse au minimum apparaître dans son propre effectif.
+    const own=await db.from("alsf_members")
+      .select("user_id,member_name,system_role,is_active")
+      .eq("user_id",currentUser.id)
+      .eq("is_active",true)
+      .maybeSingle();
+    if(!own.error&&own.data&&["admin","developer"].includes(own.data.system_role))staff=[own.data];
+  }
+
+  for(const row of staff){
+    const role=row.system_role==="developer"?"developer":"admin";
+    const existing=directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===String(row.member_name||"").trim().toLocaleLowerCase("fr"));
+    if(existing){
+      existing.systemRole=role;
+    }else{
+      directory.push({
+        id:"staff-"+row.user_id,
+        name:row.member_name||"Membre LSF",
+        category:null,
+        number:null,
+        systemRole:role
+      });
+    }
+  }
+  members=directory.filter(isValidMember);
 }
 function isValidMember(member){
-  return member&&typeof member.name==="string"&&CATEGORY_ORDER.includes(member.category)&&Number.isInteger(Number(member.number))&&Number(member.number)>0;
+  if(!member||typeof member.name!=="string"||!member.name.trim())return false;
+  if(member.systemRole==="admin"||member.systemRole==="developer")return true;
+  return CATEGORY_ORDER.includes(member.category)&&Number.isInteger(Number(member.number))&&Number(member.number)>0;
 }
 
 /* HIÉRARCHIE */
@@ -1088,7 +1134,13 @@ function renderStats(){
 
 /* AFFICHAGE DES MEMBRES */
 function renderMembers(){
-  const sorted=[...members].sort(compareMembers);
+  const sorted=[...members].sort((a,b)=>{
+    if(a.category&&!b.category)return -1;
+    if(!a.category&&b.category)return 1;
+    if(!a.category&&!b.category)return a.name.localeCompare(b.name,"fr");
+    return compareMembers(a,b);
+  });
+  const ranked=sorted.filter(member=>member.category);
   const list=document.getElementById("memberList");
   const rankList=document.getElementById("rankList");
   document.getElementById("directoryCount").textContent=`${sorted.length} membre${sorted.length>1?"s":""}`;
@@ -1096,23 +1148,26 @@ function renderMembers(){
   if(!sorted.length){
     list.innerHTML='<div class="empty">Aucun membre enregistré pour le moment.</div>';
   }else{
-    list.innerHTML=sorted.map(member=>`
+    list.innerHTML=sorted.map(member=>{
+      const roleLabel=member.systemRole==="developer"?"DÉVELOPPEUR":member.systemRole==="admin"?"ADMINISTRATEUR":null;
+      return `
       <div class="member">
         <div class="member-info">
           <div class="member-name">${escapeHTML(member.name)}</div>
-          <div class="member-rank">Membre de l'Alliance</div>
+          <div class="member-rank">${roleLabel||"Membre de l'Alliance"}</div>
         </div>
-        <span class="rank ${rankClass(member.category)}">${formatRank(member)}</span>
-        ${isAdmin?`
+        ${member.category?`<span class="rank ${rankClass(member.category)}">${formatRank(member)}</span>`:`<span class="member-role-tag">${roleLabel||"MEMBRE"}</span>`}
+        ${isAdmin&&member.category?`
           <div class="member-actions">
             <button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier</button>
             <button class="small-action" onclick="deleteMember('${escapeAttribute(member.id)}')">Supprimer</button>
           </div>`:""}
-      </div>`).join("");
+      </div>`;
+    }).join("");
   }
 
   rankList.innerHTML=CATEGORY_ORDER.map(category=>{
-    const group=sorted.filter(member=>member.category===category);
+    const group=ranked.filter(member=>member.category===category);
     return `
       <div class="rank-heading">${CATEGORY_LABELS[category]}</div>
       ${group.length?group.map(member=>`
@@ -2254,7 +2309,7 @@ function runGlobalSearch(value){
   const q=String(value||"").trim().toLocaleLowerCase("fr");
   if(q.length<2){box.classList.add("hidden");box.innerHTML="";return;}
   const results=[];
-  (members||[]).forEach(m=>{const name=m.member_name||"";if(name.toLocaleLowerCase("fr").includes(q))results.push({label:name,detail:(m.grade_category||"")+" "+(m.grade_number||""),page:"members"})});
+  (members||[]).forEach(m=>{const name=m.name||"";if(name.toLocaleLowerCase("fr").includes(q))results.push({label:name,detail:m.systemRole==="developer"?"Développeur":m.systemRole==="admin"?"Administrateur":(m.category||"")+" "+(m.number||""),page:"members"})});
   (commGroups||[]).forEach(g=>{if((g.name||"").toLocaleLowerCase("fr").includes(q))results.push({label:g.name,detail:"Groupe de discussion",page:"chat",group:g.id})});
   (forumPosts||[]).forEach(post=>{if(((post.title||"")+" "+(post.body||"")).toLocaleLowerCase("fr").includes(q))results.push({label:post.title,detail:"Publication du forum",page:"chat",forum:true})});
   box.innerHTML=results.length?results.slice(0,12).map((r,i)=>`<button class="search-result" onclick="openSearchResult(${i})"><strong>${escapeHTML(r.label)}</strong><small>${escapeHTML(r.detail)}</small></button>`).join(""):'<div class="search-result comm-muted">Aucun résultat.</div>';
