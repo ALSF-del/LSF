@@ -132,8 +132,6 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .member-rank{font-size:10px;color:var(--muted);margin-top:4px}
 .rank{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #43f0a544;border-radius:7px;background:#43f0a512;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .rank.alpha{background:#e8c36c12;color:var(--gold);border-color:#e8c36c55}
-.rank.beta{background:#45d9f512;color:#45d9f5;border-color:#45d9f555}
-.rank.gamma{background:#b18cff12;color:#c5a8ff;border-color:#b18cff55}
 .rank.delta{background:#43f0a512;color:var(--green);border-color:#43f0a555}
 .member-actions{display:flex;gap:6px;flex-wrap:wrap}
 .small-action{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#14232d;color:#b8cbd2;font-size:10px}
@@ -629,7 +627,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
         <div class="panel">
           <h2>Hiérarchie actuelle</h2>
-          <p>ALPHA est la catégorie la plus élevée, suivie de BETA, GAMMA puis DELTA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre. Les grades sont indépendants des rôles administrateur et développeur.</p>
+          <p>DELTA est la catégorie la plus élevée, suivie de ALPHA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre. Les grades sont indépendants des rôles administrateur et développeur.</p>
         </div>
         <div class="panel">
           <h2>Stockage des données</h2>
@@ -658,8 +656,8 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 const SUPABASE_URL = "https://vmvmvqnhglnthifxkajo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_K1a5f8DU7-HijfRB4UiDSQ_uD_eB230";
 const PHOTO_BUCKET = "lsf-application-photos";
-const CATEGORY_ORDER = ["ALPHA", "BETA", "GAMMA", "DELTA"];
-const CATEGORY_LABELS = {ALPHA:"ALPHA",BETA:"BETA",GAMMA:"GAMMA",DELTA:"DELTA"};
+const CATEGORY_ORDER = ["DELTA", "ALPHA"];
+const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA"};
 
 /* SESSION PERSISTANTE */
 const db = window.supabase.createClient(
@@ -1257,10 +1255,10 @@ async function editMember(id){
   const member=members.find(item=>item.id===id);
   if(!member)return;
   const current=member.category?formatRank(member):"DELTA 1";
-  const newRank=prompt("Nouveau grade pour "+member.name+". Format : ALPHA 1, BETA 2, GAMMA 1 ou DELTA 3.",current);
+  const newRank=prompt("Nouveau grade pour "+member.name+". Format : DELTA 1 ou ALPHA 1.",current);
   if(newRank===null)return;
-  const match=newRank.trim().toUpperCase().match(/^(ALPHA|BETA|GAMMA|DELTA)\s+([1-9]\d*)$/);
-  if(!match)return alert("Format invalide. Exemple : GAMMA 2.");
+  const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : DELTA 2.");
   const category=match[1];
   const number=Number(match[2]);
   if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
@@ -1280,10 +1278,10 @@ async function changeMemberRank(id,direction){
   if(!member)return;
   const action=direction==="promote"?"promotion":"rétrogradation";
   const current=member.category?formatRank(member):"aucun grade";
-  const proposed=prompt("Choisis le nouveau grade pour "+member.name+" ("+action+").\nHiérarchie : ALPHA, BETA, GAMMA, DELTA ; le numéro 1 est le plus élevé.",member.category?formatRank(member):"DELTA 1");
+  const proposed=prompt("Choisis le nouveau grade pour "+member.name+" ("+action+").\nHiérarchie : DELTA au-dessus de ALPHA ; le numéro 1 est le plus élevé dans chaque catégorie.",member.category?formatRank(member):"DELTA 1");
   if(proposed===null)return;
-  const match=proposed.trim().toUpperCase().match(/^(ALPHA|BETA|GAMMA|DELTA)\s+([1-9]\d*)$/);
-  if(!match)return alert("Format invalide. Exemple : BETA 2.");
+  const match=proposed.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : ALPHA 2.");
   const next={category:match[1],number:Number(match[2])};
   if(!Number.isSafeInteger(next.number))return alert("Numéro trop élevé.");
   if(member.category){
@@ -1377,7 +1375,7 @@ function renderApplications(applications){
         <div class="application-controls">
           <div class="field">
             <label for="application-grade-${id}">GRADE À ATTRIBUER</label>
-            <select id="application-grade-${id}"><option value="ALPHA">ALPHA</option><option value="BETA">BETA</option><option value="GAMMA">GAMMA</option><option value="DELTA">DELTA</option></select>
+            <select id="application-grade-${id}"><option value="DELTA">DELTA</option><option value="ALPHA">ALPHA</option></select>
           </div>
           <div class="field">
             <label for="application-number-${id}">NUMÉRO</label>
