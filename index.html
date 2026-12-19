@@ -106,7 +106,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .module-icon{font-size:24px;margin-bottom:15px}
 .module-title{font-size:14px;font-weight:850}
 .module-desc{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .stat-card{padding:15px}
 .stat-value{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--green)}
 .stat-label{font-size:9px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-top:5px}
@@ -239,7 +239,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
   .system-state{display:none}
   .layout{padding:13px 13px 30px}
   .dashboard-grid{grid-template-columns:1fr}
-  .stats{gap:7px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .stat-card{padding:11px}
   .stat-value{font-size:21px}
   .stat-label{font-size:8px}
@@ -437,6 +437,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <div class="stat-card"><div class="stat-value" id="totalMembers">0</div><div class="stat-label">Membres enregistrés</div></div>
           <div class="stat-card"><div class="stat-value" id="alphaMembers">0</div><div class="stat-label">Membres ALPHA</div></div>
           <div class="stat-card"><div class="stat-value" id="deltaMembers">0</div><div class="stat-label">Membres DELTA</div></div>
+          <div class="stat-card"><div class="stat-value" id="limaMembers">0</div><div class="stat-label">Membres LIMA</div></div>
         </div>
         <div class="section-label">MODULES DISPONIBLES</div>
         <div class="dashboard-grid">
@@ -1168,6 +1169,7 @@ function renderStats(){
   document.getElementById("totalMembers").textContent=members.length;
   document.getElementById("alphaMembers").textContent=members.filter(member=>member.category==="ALPHA").length;
   document.getElementById("deltaMembers").textContent=members.filter(member=>member.category==="DELTA").length;
+  document.getElementById("limaMembers").textContent=members.filter(member=>member.category==="LIMA").length;
 }
 
 /* AFFICHAGE DES MEMBRES */
