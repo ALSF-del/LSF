@@ -1192,7 +1192,8 @@ function renderMembers(){
       const canManage=!!member.id && !String(member.id).startsWith("staff-");
       const actions=canManage?`
         <div class="member-actions">
-          ${isAdmin?`<button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier le grade</button>
+          ${isAdmin?`<button class="small-action" onclick="changeMemberName('${escapeAttribute(member.id)}')">Modifier le pseudo</button>
+          <button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier le grade</button>
           ${member.category==="ALPHA"?`<button class="small-action" onclick="makeMemberLima('${escapeAttribute(member.id)}')">Passer en LIMA</button>`:""}
           <button class="small-action" onclick="changeMemberRank('${escapeAttribute(member.id)}','promote')">Promouvoir</button>
           <button class="small-action" onclick="changeMemberRank('${escapeAttribute(member.id)}','demote')">Rétrograder</button>`:""}
@@ -1269,13 +1270,36 @@ async function editMember(id){
   const category=match[1];
   const number=Number(match[2]);
   if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
-  if(members.some(item=>item.id!==id&&item.category===category&&Number(item.number)===number))return alert("Ce grade est déjà occupé.");
   try{
     const {data,error}=await db.rpc("change_lsf_member_rank",{p_member_id:id,p_grade_category:category,p_grade_number:number});
     if(error)throw error;
     await loadMembers();renderMembers();
     alert(data||"Grade modifié avec succès.");
   }catch(error){console.error("Modification du grade impossible :",error);alert("Modification impossible : "+error.message);}
+}
+
+/* MODIFICATION DU PSEUDO */
+async function changeMemberName(id){
+  if(!isAdmin)return alert("Cette action est réservée aux administrateurs et développeurs.");
+  const member=members.find(item=>item.id===id);
+  if(!member)return;
+  if(String(id).startsWith("staff-"))return alert("Ce membre doit d'abord être présent dans l'annuaire.");
+  const newName=prompt("Nouveau pseudo pour "+member.name+" (2 à 30 caractères).",member.name);
+  if(newName===null)return;
+  const cleaned=newName.trim();
+  if(cleaned.length<2||cleaned.length>30)return alert("Le pseudo doit contenir entre 2 et 30 caractères.");
+  if(cleaned.toLocaleLowerCase("fr")===member.name.trim().toLocaleLowerCase("fr"))return;
+  if(!confirm("Remplacer le pseudo « "+member.name+" » par « "+cleaned+" » ?"))return;
+  try{
+    const {data,error}=await db.rpc("change_lsf_member_name",{p_member_id:id,p_new_member_name:cleaned});
+    if(error)throw error;
+    await loadMembers();
+    renderMembers();
+    alert(data||"Pseudo modifié avec succès.");
+  }catch(error){
+    console.error("Modification du pseudo impossible :",error);
+    alert("Modification du pseudo impossible : "+error.message);
+  }
 }
 
 /* PASSAGE D'UN MEMBRE ALPHA EN LIMA */
@@ -1289,7 +1313,6 @@ async function makeMemberLima(id){
   if(raw===null)return;
   const number=Number(raw.trim());
   if(!/^[1-9]\d*$/.test(raw.trim())||!Number.isSafeInteger(number))return alert("Numéro LIMA invalide.");
-  if(members.some(item=>item.id!==id&&item.category==="LIMA"&&Number(item.number)===number))return alert("LIMA "+number+" est déjà occupé.");
   if(!confirm("Attribuer LIMA "+number+" à "+member.name+" ?"))return;
   try{
     const {data,error}=await db.rpc("change_lsf_member_rank",{p_member_id:id,p_grade_category:"LIMA",p_grade_number:number});
@@ -1322,7 +1345,6 @@ async function changeMemberRank(id,direction){
     if(direction==="promote"&&comparison>=0)return alert("Pour une promotion, choisis un grade supérieur à "+current+".");
     if(direction==="demote"&&comparison<=0)return alert("Pour une rétrogradation, choisis un grade inférieur à "+current+".");
   }
-  if(members.some(item=>item.id!==id&&item.category===next.category&&Number(item.number)===next.number))return alert("Ce grade est déjà occupé.");
   try{
     const {data,error}=await db.rpc("change_lsf_member_rank",{p_member_id:id,p_grade_category:next.category,p_grade_number:next.number});
     if(error)throw error;
