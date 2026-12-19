@@ -14,6 +14,7 @@
 <title>LSF | Centre de commandement</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
 <!-- MOTEUR CARTOGRAPHIQUE -->
 <link
@@ -296,21 +297,23 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .content-action:hover,.content-action.liked{border-color:var(--green);color:var(--green);box-shadow:0 0 8px #00ff8830}
 .content-action.danger:hover{border-color:#ff6262;color:#ff7777;box-shadow:none}
 
-/* BUREAU DE COMMANDEMENT — tableau personnel du chef suprême et des développeurs */
-.command-desk{position:relative;overflow:hidden;padding:clamp(16px,3vw,28px);border:1px solid #765b3b;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#8d63302b,transparent 45%),linear-gradient(145deg,#241d18,#151411 62%,#101411);box-shadow:0 24px 60px #0009,inset 0 1px #ffffff18}
-.command-desk:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.19;background:repeating-linear-gradient(3deg,transparent 0 22px,#c18b4c12 23px,#0000 25px),linear-gradient(90deg,#0004,transparent 18%,transparent 82%,#0005)}
-.desk-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;margin-bottom:18px;border:1px solid #80613d;border-radius:12px;background:linear-gradient(180deg,#403022,#211a14);box-shadow:0 7px 0 #100d0a,0 13px 22px #0008,inset 0 1px #ffffff22}
+/* BUREAU CENTRAL LSF — espaces partagés/privés, tableau infini et salle 3D */
+.command-desk{position:relative;padding:clamp(12px,2vw,24px);border:1px solid #80613d;border-radius:18px;background:radial-gradient(ellipse at 12% 0%,#8d63302b,transparent 45%),linear-gradient(145deg,#241d18,#151411 62%,#101411);box-shadow:0 24px 60px #0009,inset 0 1px #ffffff18}
+.desk-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;margin-bottom:14px;border:1px solid #80613d;border-radius:12px;background:linear-gradient(180deg,#403022,#211a14);box-shadow:0 7px 0 #100d0a,0 13px 22px #0008,inset 0 1px #ffffff22}
 .desk-top small{display:block;color:#d0aa73;font-size:9px;letter-spacing:2px;font-weight:900}.desk-top strong{display:block;margin-top:5px;font-size:18px;letter-spacing:1px;color:#f1dfbd;text-shadow:0 2px #000}
-.desk-status{font-size:9px;letter-spacing:1.5px;color:#8ef0ad;border:1px solid #4d9a6255;border-radius:7px;padding:8px 10px;background:#15301e;white-space:nowrap;box-shadow:inset 0 0 12px #42f08018}
-.desk-toolbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}
-.desk-toolbar p{font-size:11px;color:#b5a58f}.desk-add{border:1px solid #a87d45;border-radius:9px;padding:11px 15px;color:#f4d7a4;font-weight:900;font-size:11px;letter-spacing:1px;background:linear-gradient(180deg,#78552f,#49311d);box-shadow:0 4px 0 #21170f,0 8px 16px #0008,inset 0 1px #ffffff30;transition:.15s}.desk-add:hover{transform:translateY(-2px);filter:brightness(1.2)}
-.desk-board{position:relative;min-height:320px;padding:16px;border:1px solid #52614c;border-radius:12px;background-color:#172019;background-image:linear-gradient(#8ba77b12 1px,transparent 1px),linear-gradient(90deg,#8ba77b12 1px,transparent 1px),radial-gradient(ellipse at center,#263328,#121a15 85%);background-size:28px 28px,28px 28px,auto;box-shadow:inset 0 12px 30px #0008,0 5px 0 #090e0b;}
-.desk-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid #a6c29b35;color:#b5c7aa;font-size:9px;letter-spacing:2px;font-weight:900}.desk-count{color:#7ee3a1}
-.desk-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:15px;align-items:start}
-.desk-note{position:relative;min-height:155px;padding:16px 15px 13px;border:1px solid #c9a96d66;border-radius:3px;color:#261f16;background:linear-gradient(145deg,#f0d99f,#c7a86c);box-shadow:3px 8px 13px #0009, inset 0 1px #fff9;transform:rotate(var(--tilt,0deg));transition:transform .2s,box-shadow .2s;overflow-wrap:anywhere}
-.desk-note:nth-child(4n+2){--tilt:1.1deg;background:linear-gradient(145deg,#d9e3b2,#a8b77c);border-color:#d6e5a477}.desk-note:nth-child(4n+3){--tilt:-.8deg;background:linear-gradient(145deg,#d7dce0,#aeb9c1);border-color:#e4edf477}.desk-note:nth-child(4n){--tilt:.6deg;background:linear-gradient(145deg,#e7b5a6,#bf8278);border-color:#f0c2b677}.desk-note:hover{transform:translateY(-5px) rotate(0deg);box-shadow:5px 14px 22px #000b;z-index:2}
-.desk-note.pinned{outline:2px solid #e6bd65;outline-offset:3px}.desk-note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#bd4c35 42%,#581d18 75%);box-shadow:0 2px 4px #0009}.desk-note h3{padding:4px 22px 9px 0;color:#292016;font-family:Georgia,serif;font-size:16px;border-bottom:1px solid #3b2d1d35}.desk-note-body{padding-top:10px;color:#33291d;font-family:Georgia,serif;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.desk-note-date{margin-top:13px;color:#4d402d;font-size:9px;opacity:.8}.desk-note-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}.desk-note-actions button{border:1px solid #45351f55;border-radius:5px;padding:5px 8px;background:#ffffff45;color:#332719;font-size:10px;font-weight:800}.desk-note-actions button:hover{background:#ffffff9c}.desk-empty{grid-column:1/-1;padding:45px 15px;text-align:center;color:#9eb19a;font-size:12px;line-height:1.8}.desk-foot{position:relative;margin-top:16px;color:#887b68;font-size:9px;letter-spacing:1px;text-align:right}
-@media(max-width:650px){.desk-top{align-items:flex-start;flex-direction:column}.desk-board{padding:11px}.desk-notes{grid-template-columns:1fr}}
+.desk-status{font-size:9px;letter-spacing:1.5px;color:#8ef0ad;border:1px solid #4d9a6255;border-radius:7px;padding:8px 10px;background:#15301e;white-space:nowrap}
+.desk-workspaces,.desk-modes,.desk-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.desk-workspaces button,.desk-modes button,.desk-tools button{border:1px solid #80613d;border-radius:9px;padding:9px 12px;color:#d9c7a8;background:#211b15;font-size:11px;font-weight:800;cursor:pointer}
+.desk-workspaces button.active,.desk-modes button.active{background:#294432;border-color:#76c68d;color:#b8f5c8;box-shadow:inset 0 0 15px #42f08016}
+.desk-workspaces button:disabled{opacity:.35;cursor:not-allowed}
+.desk-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}.desk-toolbar p{font-size:11px;color:#b5a58f;margin:0}.desk-add{border:1px solid #a87d45!important;border-radius:9px;padding:10px 14px!important;color:#f4d7a4!important;font-weight:900;background:linear-gradient(180deg,#78552f,#49311d)!important;box-shadow:0 4px 0 #21170f,0 8px 16px #0008}
+.desk-board-shell{position:relative;height:min(68vh,690px);min-height:430px;overflow:hidden;border:1px solid #52614c;border-radius:12px;background-color:#101912;background-image:linear-gradient(#8ba77b1c 1px,transparent 1px),linear-gradient(90deg,#8ba77b1c 1px,transparent 1px);background-size:40px 40px;box-shadow:inset 0 12px 30px #0008,0 5px 0 #090e0b;cursor:grab;touch-action:none}
+.desk-board-shell.dragging{cursor:grabbing}.desk-board-world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;background-image:linear-gradient(#8ba77b1c 1px,transparent 1px),linear-gradient(90deg,#8ba77b1c 1px,transparent 1px);background-size:40px 40px}
+.desk-board-hint{position:absolute;left:14px;bottom:12px;z-index:4;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#050a08c9;color:#9bad99;font-size:10px;pointer-events:none}
+.desk-note{position:absolute;width:220px;min-height:150px;padding:15px 14px 12px;border:1px solid #c9a96d66;border-radius:4px;color:#261f16;background:linear-gradient(145deg,#f0d99f,#c7a86c);box-shadow:4px 10px 20px #0009,inset 0 1px #fff9;overflow-wrap:anywhere;cursor:move;user-select:none}
+.desk-note:nth-child(4n+2){background:linear-gradient(145deg,#d9e3b2,#a8b77c)}.desk-note:nth-child(4n+3){background:linear-gradient(145deg,#d7dce0,#aeb9c1)}.desk-note:nth-child(4n){background:linear-gradient(145deg,#e7b5a6,#bf8278)}.desk-note.pinned{outline:2px solid #e6bd65;outline-offset:3px}.desk-note h3{margin:0;padding:4px 0 9px;color:#292016;font-family:Georgia,serif;font-size:16px;border-bottom:1px solid #3b2d1d35;overflow-wrap:anywhere}.desk-note-body{padding-top:10px;color:#33291d;font-family:Georgia,serif;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;cursor:text}.desk-note-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}.desk-note-actions button{border:1px solid #45351f55;border-radius:5px;padding:5px 8px;background:#ffffff55;color:#332719;font-size:10px;font-weight:800;cursor:pointer}.desk-note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#bd4c35 42%,#581d18 75%);box-shadow:0 2px 4px #0009}
+.desk-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,85%);text-align:center;color:#9eb19a;font-size:12px;line-height:1.8;pointer-events:none}.desk-foot{margin-top:12px;color:#887b68;font-size:9px;letter-spacing:1px;text-align:right}.desk-3d-wrap{position:relative;height:min(70vh,720px);min-height:430px;overflow:hidden;border:1px solid #80613d;border-radius:12px;background:#080b0c}.desk-3d-wrap canvas{display:block;width:100%;height:100%}.desk-3d-overlay{position:absolute;left:12px;top:12px;z-index:3;max-width:calc(100% - 24px);padding:10px 12px;border:1px solid #a87d4566;border-radius:9px;background:#080d0bd9;color:#d9c7a8;font-size:11px;pointer-events:none}.desk-3d-overlay strong{display:block;color:#a8e7b9;margin-bottom:4px}.desk-3d-crosshair{position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:1px solid #b5f6c6;border-radius:50%;pointer-events:none}.desk-hidden{display:none!important}
+@media(max-width:650px){.desk-top{align-items:flex-start;flex-direction:column}.desk-board-shell{height:60vh;min-height:380px}.desk-note{width:190px}}
 
 </style>
 </head>
@@ -467,27 +470,42 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         </div>
       </section>
 
-      <!-- BUREAU DE COMMANDEMENT PRIVÉ -->
+      <!-- BUREAU CENTRAL LSF -->
       <section id="commandDesk" class="page hidden">
         <div class="page-head">
-          <div class="eyebrow">LSF <span class="slash">/</span> ACCÈS RESTREINT</div>
-          <h1>Bureau de commandement</h1>
-          <p>Espace de travail réservé au DELTA 1 et aux développeurs.</p>
+          <div class="eyebrow">LSF <span class="slash">/</span> ESPACE PRIVILÉGIÉ</div>
+          <h1>Bureau central</h1>
+          <p>Un espace commun pour le commandement et un espace privé strictement personnel pour chaque utilisateur autorisé.</p>
         </div>
         <div class="command-desk">
           <div class="desk-top">
-            <div><small>LSF // SALLE DE DIRECTION</small><strong>TABLEAU DE PLANIFICATION</strong></div>
-            <div class="desk-status">● SESSION PRIVILÉGIÉE</div>
+            <div><small>LSF // CENTRE DE TRAVAIL</small><strong id="deskWorkspaceTitle">BUREAU COMMUN</strong></div>
+            <div class="desk-status" id="deskSyncStatus">● SYNCHRONISATION</div>
           </div>
-          <div class="desk-toolbar">
-            <p>Consigne, rappel, idée ou plan d'action : garde tout sous la main.</p>
-            <button class="desk-add" onclick="addDeskNote()">＋ NOUVELLE NOTE</button>
+          <div class="desk-workspaces">
+            <button id="deskSharedButton" class="active" onclick="switchDeskWorkspace('shared')">▣ ESPACE COMMUN</button>
+            <button id="deskPrivateButton" onclick="switchDeskWorkspace('private')">▤ MON ESPACE PRIVÉ</button>
           </div>
-          <div class="desk-board">
-            <div class="desk-board-head"><span>TABLEAU CENTRAL // NOTES ET RAPPELS</span><span class="desk-count" id="deskNoteCount">0 NOTE</span></div>
-            <div class="desk-notes" id="deskNotes"></div>
+          <div class="desk-modes">
+            <button id="deskBoardMode" class="active" onclick="switchDeskMode('board')">TABLEAU LIBRE 2D</button>
+            <button id="desk3dMode" onclick="switchDeskMode('3d')">BUREAU IMMERSIF 3D</button>
+            <span class="comm-muted" id="deskModeHelp">Déplace le fond pour naviguer, utilise la molette pour zoomer.</span>
           </div>
-          <div class="desk-foot">ARCHIVES LOCALES · NOTES CONSERVÉES SUR CET APPAREIL</div>
+          <div id="deskBoardView">
+            <div class="desk-toolbar">
+              <p>Pose tes notes où tu veux. Déplace-les librement, agrandis ou réduis le tableau.</p>
+              <div class="desk-tools"><button onclick="deskZoom(1.2)">＋ Zoom</button><button onclick="deskZoom(.83)">－ Zoom</button><button onclick="deskResetView()">Recentrer</button><button class="desk-add" onclick="addDeskNote()">＋ NOUVELLE NOTE</button></div>
+            </div>
+            <div id="deskBoard" class="desk-board-shell" aria-label="Tableau de travail infini">
+              <div id="deskBoardWorld" class="desk-board-world"></div>
+              <div class="desk-board-hint">CLIC + GLISSER : déplacer le tableau · Glisser une note : la déplacer · Molette : zoom</div>
+            </div>
+          </div>
+          <div id="desk3dView" class="desk-3d-wrap desk-hidden">
+            <div class="desk-3d-overlay"><strong>BUREAU IMMERSIF // MODE EXPLORATION</strong>Clique dans la pièce pour prendre le contrôle · ZQSD / WASD : se déplacer · Souris : regarder · Échap : libérer la souris · Double-clique un objet-note pour l'ouvrir.</div>
+            <div class="desk-3d-crosshair"></div>
+          </div>
+          <div class="desk-foot">ESPACE COMMUN SYNCHRONISÉ · ESPACES PRIVÉS ISOLÉS PAR UTILISATEUR</div>
         </div>
       </section>
 
@@ -875,7 +893,7 @@ async function initializeApp(){
     updateAccessUI();
     const deskNav=document.getElementById("commandDeskNav");
     if(deskNav)deskNav.classList.toggle("hidden",!canUseCommandDesk);
-    if(canUseCommandDesk)loadDeskNotes();
+    if(canUseCommandDesk){initDeskBoard();loadDeskNotes();}
 
     const banner=document.getElementById("applicationStatusBanner");
     if(application&&application.status==="accepted"&&!isAdmin){
@@ -1100,6 +1118,7 @@ function updateAccessUI(){
 function showPage(page){
   if(!isReady)return;
   if(page==="commandDesk"&&!canUseCommandDesk)return alert("Accès réservé au DELTA 1 et aux développeurs.");
+  if(page==="commandDesk"){initDeskBoard();loadDeskNotes();}
   const selected=document.getElementById(page);
   if(!selected)return;
   document.querySelectorAll("main > section").forEach(section=>section.classList.add("hidden"));
@@ -1222,38 +1241,83 @@ function compareMembers(a,b){
 function rankClass(category){return category.toLowerCase()}
 function formatRank(member){return CATEGORY_LABELS[member.category]+" "+member.number}
 
-/* BUREAU DE COMMANDEMENT — notes privées, sans limite pratique */
-function deskStorageKey(){return "lsf_command_desk_notes_"+(currentUser?.id||"unknown")}
-function loadDeskNotes(){
+/* BUREAU CENTRAL LSF — stockage Supabase et espaces isolés */
+let deskWorkspace='shared';
+let deskMode='board';
+let deskView={x:0,y:0,scale:1};
+let deskDragging=null;
+let desk3d={renderer:null,scene:null,camera:null,raf:0,keys:{},yaw:0,pitch:0,objects:[],raycaster:null,mouse:null,locked:false,clickHandler:null,changeHandler:null,moveHandler:null,keyDown:null,keyUp:null};
+const DESK_COLORS=['#f0d99f','#d9e3b2','#d7dce0','#e7b5a6'];
+function deskSetStatus(message,good=true){const el=document.getElementById('deskSyncStatus');if(el){el.textContent=(good?'● ':'! ')+message;el.style.color=good?'#8ef0ad':'#f0ad8e';}}
+function deskWorkspacePayload(){return deskWorkspace==='shared'?{workspace_type:'shared',owner_id:null}:{workspace_type:'private',owner_id:currentUser.id};}
+async function loadDeskNotes(){
   if(!canUseCommandDesk||!currentUser)return;
-  try{const parsed=JSON.parse(localStorage.getItem(deskStorageKey())||"[]");deskNotes=Array.isArray(parsed)?parsed.filter(n=>n&&typeof n.id==="string"&&typeof n.title==="string"&&typeof n.body==="string"):[];}
-  catch(error){console.warn("Lecture des notes du bureau impossible :",error);deskNotes=[];}
-  renderDeskNotes();
-}
-function saveDeskNotes(){
-  try{localStorage.setItem(deskStorageKey(),JSON.stringify(deskNotes));renderDeskNotes();}
-  catch(error){alert("Enregistrement impossible. Le stockage de ce navigateur est peut-être plein.");console.error(error);}
+  deskSetStatus('CHARGEMENT…');
+  try{
+    const base=db.from('lsf_command_desk_items').select('id,workspace_type,owner_id,created_by,title,body,x,y,color,pinned,created_at,updated_at');
+    const q=deskWorkspace==='shared'?base.eq('workspace_type','shared').is('owner_id',null):base.eq('workspace_type','private').eq('owner_id',currentUser.id);
+    const {data,error}=await q.order('created_at',{ascending:true});
+    if(error)throw error;
+    deskNotes=(data||[]).map(n=>({...n,x:Number(n.x)||0,y:Number(n.y)||0}));
+    renderDeskNotes();deskSetStatus('SYNCHRONISÉ');
+  }catch(error){deskSetStatus('SQL À CONFIGURER',false);console.error('Lecture du bureau impossible :',error);const w=document.getElementById('deskBoardWorld');if(w)w.innerHTML='<div class="desk-empty">La base du Bureau central doit encore être créée dans Supabase.<br>Exécute le SQL fourni avec cette version, puis recharge la page.</div>';}
 }
 function renderDeskNotes(){
-  const container=document.getElementById("deskNotes");if(!container)return;
-  const count=document.getElementById("deskNoteCount");if(count)count.textContent=deskNotes.length+" NOTE"+(deskNotes.length>1?"S":"");
-  const sorted=[...deskNotes].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||(b.createdAt||0)-(a.createdAt||0));
-  container.innerHTML=sorted.length?sorted.map(note=>`<article class="desk-note ${note.pinned?"pinned":""}"><span class="desk-note-pin"></span><h3>${escapeHTML(note.title)}</h3><div class="desk-note-body">${escapeHTML(note.body)}</div><div class="desk-note-date">${note.updatedAt?"MODIFIÉE":"CRÉÉE"} · ${new Date(note.updatedAt||note.createdAt||Date.now()).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</div><div class="desk-note-actions"><button onclick="toggleDeskPin('${escapeAttribute(note.id)}')">${note.pinned?"Désépingler":"Épingler"}</button><button onclick="editDeskNote('${escapeAttribute(note.id)}')">Modifier</button><button onclick="deleteDeskNote('${escapeAttribute(note.id)}')">Supprimer</button></div></article>`).join(""):'<div class="desk-empty">LE TABLEAU EST VIDE.<br>Ajoute une première note pour commencer à organiser le QG.</div>';
+  const world=document.getElementById('deskBoardWorld');if(!world)return;
+  world.innerHTML='';world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;
+  if(!deskNotes.length){const empty=document.createElement('div');empty.className='desk-empty';empty.textContent='LE TABLEAU EST VIDE. Ajoute une première note pour commencer.';world.appendChild(empty);}
+  deskNotes.forEach(note=>{
+    const card=document.createElement('article');card.className='desk-note'+(note.pinned?' pinned':'');card.dataset.id=note.id;card.style.left=(Number(note.x)||0)+'px';card.style.top=(Number(note.y)||0)+'px';card.style.background=`linear-gradient(145deg,${note.color||DESK_COLORS[0]},${note.color||DESK_COLORS[0]}dd)`;
+    card.innerHTML=`<span class="desk-note-pin"></span><h3>${escapeHTML(note.title)}</h3><div class="desk-note-body">${escapeHTML(note.body)}</div><div class="desk-note-actions"><button data-action="pin">${note.pinned?'Désépingler':'Épingler'}</button><button data-action="edit">Modifier</button><button data-action="delete">Supprimer</button></div>`;
+    card.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('.desk-note-body'))return;e.stopPropagation();deskDragging={type:'note',id:note.id,startX:e.clientX,startY:e.clientY,origX:Number(note.x)||0,origY:Number(note.y)||0};card.setPointerCapture(e.pointerId);});
+    card.addEventListener('pointermove',e=>{if(!deskDragging||deskDragging.id!==note.id)return;const dx=(e.clientX-deskDragging.startX)/deskView.scale,dy=(e.clientY-deskDragging.startY)/deskView.scale;note.x=deskDragging.origX+dx;note.y=deskDragging.origY+dy;card.style.left=note.x+'px';card.style.top=note.y+'px';});
+    card.addEventListener('pointerup',()=>{if(deskDragging?.id===note.id){deskDragging=null;saveDeskNote(note,{positionOnly:true});}});
+    card.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(action==='pin')toggleDeskPin(note.id);if(action==='edit')editDeskNote(note.id);if(action==='delete')deleteDeskNote(note.id);});
+    world.appendChild(card);
+  });
+  updateDesk3DNotes();
 }
-function addDeskNote(){
+async function saveDeskNote(note,{positionOnly=false}={}){
+  if(!canUseCommandDesk||!currentUser)return;
+  const payload={workspace_type:deskWorkspace,owner_id:deskWorkspace==='shared'?null:currentUser.id,created_by:note.created_by||currentUser.id,title:note.title,body:note.body,x:note.x||0,y:note.y||0,color:note.color||DESK_COLORS[0],pinned:!!note.pinned,updated_at:new Date().toISOString()};
+  try{const {error}=await db.from('lsf_command_desk_items').upsert(note.id?{...payload,id:note.id}:payload);if(error)throw error;deskSetStatus('ENREGISTRÉ');}
+  catch(error){deskSetStatus('ÉCHEC ENREGISTREMENT',false);console.error(error);alert('Impossible d’enregistrer la note dans Supabase : '+error.message);}
+}
+async function addDeskNote(){
   if(!canUseCommandDesk)return;
-  const title=prompt("Titre de la note :");if(title===null||!title.trim())return;
-  const body=prompt("Contenu de la note :");if(body===null)return;
-  const now=Date.now();deskNotes.unshift({id:now.toString(36)+Math.random().toString(36).slice(2,7),title:title.trim().slice(0,100),body:body.trim(),createdAt:now,pinned:false});saveDeskNotes();
+  const title=prompt('Titre de la note :');if(title===null||!title.trim())return;
+  const body=prompt('Contenu de la note :');if(body===null)return;
+  const note={title:title.trim().slice(0,120),body:body.trim(),x:Math.round((180-deskView.x)/deskView.scale+Math.random()*90),y:Math.round((120-deskView.y)/deskView.scale+Math.random()*90),color:DESK_COLORS[deskNotes.length%DESK_COLORS.length],pinned:false};
+  await saveDeskNote(note);await loadDeskNotes();
 }
-function editDeskNote(id){
-  if(!canUseCommandDesk)return;const note=deskNotes.find(n=>n.id===id);if(!note)return;
-  const title=prompt("Modifier le titre :",note.title);if(title===null||!title.trim())return;
-  const body=prompt("Modifier le contenu :",note.body);if(body===null)return;
-  note.title=title.trim().slice(0,100);note.body=body.trim();note.updatedAt=Date.now();saveDeskNotes();
-}
-function toggleDeskPin(id){if(!canUseCommandDesk)return;const note=deskNotes.find(n=>n.id===id);if(!note)return;note.pinned=!note.pinned;saveDeskNotes();}
-function deleteDeskNote(id){if(!canUseCommandDesk)return;const note=deskNotes.find(n=>n.id===id);if(!note)return;if(!confirm("Supprimer définitivement cette note ?"))return;deskNotes=deskNotes.filter(n=>n.id!==id);saveDeskNotes();}
+async function editDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;const title=prompt('Modifier le titre :',note.title);if(title===null||!title.trim())return;const body=prompt('Modifier le contenu :',note.body);if(body===null)return;note.title=title.trim().slice(0,120);note.body=body.trim();await saveDeskNote(note);renderDeskNotes();}
+async function toggleDeskPin(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;note.pinned=!note.pinned;await saveDeskNote(note);renderDeskNotes();}
+async function deleteDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note||!confirm('Supprimer cette note ?'))return;try{const {error}=await db.from('lsf_command_desk_items').delete().eq('id',id);if(error)throw error;deskNotes=deskNotes.filter(n=>n.id!==id);renderDeskNotes();deskSetStatus('NOTE SUPPRIMÉE');}catch(error){alert('Suppression impossible : '+error.message);}}
+async function switchDeskWorkspace(workspace){if(!canUseCommandDesk)return;deskWorkspace=workspace;document.getElementById('deskSharedButton').classList.toggle('active',workspace==='shared');document.getElementById('deskPrivateButton').classList.toggle('active',workspace==='private');document.getElementById('deskWorkspaceTitle').textContent=workspace==='shared'?'BUREAU COMMUN':'MON ESPACE PRIVÉ';deskView={x:0,y:0,scale:1};await loadDeskNotes();}
+function switchDeskMode(mode){deskMode=mode;document.getElementById('deskBoardView').classList.toggle('desk-hidden',mode!=='board');document.getElementById('desk3dView').classList.toggle('desk-hidden',mode!=='3d');document.getElementById('deskBoardMode').classList.toggle('active',mode==='board');document.getElementById('desk3dMode').classList.toggle('active',mode==='3d');document.getElementById('deskModeHelp').textContent=mode==='board'?'Déplace le fond pour naviguer, utilise la molette pour zoomer.':'ZQSD / WASD pour marcher · Souris pour regarder · Échap pour libérer la souris.';if(mode==='3d')startDesk3D();else stopDesk3D();}
+function deskZoom(factor){const board=document.getElementById('deskBoard');if(!board)return;const rect=board.getBoundingClientRect(),cx=rect.width/2,cy=rect.height/2,old=deskView.scale;deskView.scale=Math.max(.35,Math.min(2.5,old*factor));deskView.x=cx-(cx-deskView.x)*deskView.scale/old;deskView.y=cy-(cy-deskView.y)*deskView.scale/old;renderDeskNotes();}
+function deskResetView(){deskView={x:0,y:0,scale:1};renderDeskNotes();}
+function initDeskBoard(){const board=document.getElementById('deskBoard');if(!board||board.dataset.ready)return;board.dataset.ready='1';board.addEventListener('pointerdown',e=>{if(e.target.closest('.desk-note'))return;deskDragging={type:'board',startX:e.clientX,startY:e.clientY,origX:deskView.x,origY:deskView.y};board.classList.add('dragging');board.setPointerCapture(e.pointerId);});board.addEventListener('pointermove',e=>{if(deskDragging?.type!=='board')return;deskView.x=deskDragging.origX+e.clientX-deskDragging.startX;deskView.y=deskDragging.origY+e.clientY-deskDragging.startY;const world=document.getElementById('deskBoardWorld');world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;});board.addEventListener('pointerup',()=>{deskDragging=null;board.classList.remove('dragging');});board.addEventListener('wheel',e=>{e.preventDefault();const factor=e.deltaY<0?1.08:.92;const rect=board.getBoundingClientRect(),cx=e.clientX-rect.left,cy=e.clientY-rect.top,old=deskView.scale;deskView.scale=Math.max(.35,Math.min(2.5,old*factor));deskView.x=cx-(cx-deskView.x)*deskView.scale/old;deskView.y=cy-(cy-deskView.y)*deskView.scale/old;const world=document.getElementById('deskBoardWorld');world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;},{passive:false});}
+
+/* Salle 3D : pièce explorable à la première personne, avec notes interactives */
+function startDesk3D(){if(desk3d.renderer){resizeDesk3D();return;}const host=document.getElementById('desk3dView');if(!host||!window.THREE){deskSetStatus('MOTEUR 3D INDISPONIBLE',false);return;}const T=window.THREE;const scene=new T.Scene();scene.background=new T.Color(0x101414);scene.fog=new T.Fog(0x101414,12,35);const camera=new T.PerspectiveCamera(72,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,1.65,7);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.appendChild(renderer.domElement);scene.add(new T.HemisphereLight(0x9eb7bd,0x21180f,1.4));const lamp=new T.PointLight(0xffd49a,35,22);lamp.position.set(0,4,0);lamp.castShadow=true;scene.add(lamp);
+  function mat(color,rough=.8,metal=0){return new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});}function box(w,h,d,x,y,z,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
+  box(20,.25,20,0,-.15,0,mat(0x30271e));box(20,8,.25,0,3.8,-10,mat(0x242a28));box(.25,8,20,-10,3.8,0,mat(0x1d2524));box(.25,8,20,10,3.8,0,mat(0x1d2524));box(20,8,.25,0,3.8,10,mat(0x202725));
+  // Panneaux muraux et mobilier à l'esthétique atelier de commandement.
+  box(7,2.7,.16,0,3.2,-9.78,mat(0x101a16));box(4.6,.12,2.2,0,1.1,-2,mat(0x503820));box(4.5,.16,2.1,0,2.25,-2,mat(0x30251b));box(.12,1.1,.12,-1.8,1.65,-2.8,mat(0x6a4b2b));box(.12,1.1,.12,1.8,1.65,-2.8,mat(0x6a4b2b));
+  for(let i=0;i<5;i++){box(.5,2.5,.65,-7,1.25,-6+i*2,mat(0x46301f));for(let j=0;j<4;j++)box(.36,.07,.5,-7,0.35+j*.55,-6+i*2,mat([0x657d65,0x92734d,0x596c7a][(i+j)%3]));}
+  for(let i=0;i<4;i++){const c=box(.7,1.1,.7,6,0.55,-6+i*2,mat(0x59402a));c.rotation.y=.04*i;}
+  const desk3dState={scene,camera,renderer,host};desk3d.scene=scene;desk3d.camera=camera;desk3d.renderer=renderer;desk3d.host=host;desk3d.raycaster=new T.Raycaster();desk3d.mouse=new T.Vector2();desk3d.objects=[];updateDesk3DNotes();
+  renderer.domElement.addEventListener('click',()=>{if(!desk3d.locked)renderer.domElement.requestPointerLock?.();});
+  desk3d.changeHandler=()=>{desk3d.locked=document.pointerLockElement===renderer.domElement;};document.addEventListener('pointerlockchange',desk3d.changeHandler);
+  desk3d.moveHandler=e=>{if(!desk3d.locked)return;desk3d.yaw-=e.movementX*.0022;desk3d.pitch=Math.max(-1.25,Math.min(1.25,desk3d.pitch-e.movementY*.0022));camera.rotation.order='YXZ';camera.rotation.set(desk3d.pitch,desk3d.yaw,0);};document.addEventListener('mousemove',desk3d.moveHandler);
+  desk3d.keyDown=e=>{desk3d.keys[e.key.toLowerCase()]=true;};desk3d.keyUp=e=>{desk3d.keys[e.key.toLowerCase()]=false;};document.addEventListener('keydown',desk3d.keyDown);document.addEventListener('keyup',desk3d.keyUp);
+  renderer.domElement.addEventListener('dblclick',e=>{const rect=renderer.domElement.getBoundingClientRect();desk3d.mouse.x=((e.clientX-rect.left)/rect.width)*2-1;desk3d.mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;desk3d.raycaster.setFromCamera(desk3d.mouse,camera);const hit=desk3d.raycaster.intersectObjects(desk3d.objects)[0];if(hit?.object.userData.noteId)editDeskNote(hit.object.userData.noteId);});
+  const tick=()=>{if(!desk3d.renderer)return;desk3d.raf=requestAnimationFrame(tick);const k=desk3d.keys,speed=.095,forward=new T.Vector3(-Math.sin(desk3d.yaw),0,-Math.cos(desk3d.yaw)),right=new T.Vector3(Math.cos(desk3d.yaw),0,-Math.sin(desk3d.yaw));if(k.z||k.w)camera.position.addScaledVector(forward,speed);if(k.s)camera.position.addScaledVector(forward,-speed);if(k.q||k.a)camera.position.addScaledVector(right,-speed);if(k.d)camera.position.addScaledVector(right,speed);camera.position.x=Math.max(-9,Math.min(9,camera.position.x));camera.position.z=Math.max(-9,Math.min(9,camera.position.z));camera.position.y=1.65;renderer.render(scene,camera);};tick();deskSetStatus('SALLE 3D PRÊTE');}
+function updateDesk3DNotes(){if(!desk3d.scene||!window.THREE)return;const T=window.THREE;desk3d.objects.forEach(o=>desk3d.scene.remove(o));desk3d.objects=[];deskNotes.forEach((note,i)=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=320;const ctx=canvas.getContext('2d');ctx.fillStyle=note.color||'#e4d19d';ctx.fillRect(0,0,512,320);ctx.fillStyle='#241f17';ctx.font='bold 34px Georgia';ctx.fillText(String(note.title||'NOTE').slice(0,24),24,58);ctx.font='24px Georgia';const words=String(note.body||'').split(/\s+/);let line='',y=105;for(const word of words){const test=line+word+' ';if(ctx.measureText(test).width>460){ctx.fillText(line,24,y);line=word+' ';y+=32;if(y>270)break;}else line=test;}if(line&&y<290)ctx.fillText(line,24,y);const texture=new T.CanvasTexture(canvas);const mesh=new T.Mesh(new T.PlaneGeometry(1.55,.97),new T.MeshStandardMaterial({map:texture,roughness:.9,side:T.DoubleSide}));mesh.position.set(-3.8+(i%4)*2.5,2.8-Math.floor(i/4)*1.45,-9.55);mesh.userData.noteId=note.id;desk3d.scene.add(mesh);desk3d.objects.push(mesh);});}
+function resizeDesk3D(){if(!desk3d.renderer||!desk3d.host)return;const w=desk3d.host.clientWidth,h=desk3d.host.clientHeight;desk3d.camera.aspect=w/h;desk3d.camera.updateProjectionMatrix();desk3d.renderer.setSize(w,h);}
+function stopDesk3D(){if(desk3d.renderer){cancelAnimationFrame(desk3d.raf);if(document.pointerLockElement===desk3d.renderer.domElement)document.exitPointerLock?.();document.removeEventListener('pointerlockchange',desk3d.changeHandler);document.removeEventListener('mousemove',desk3d.moveHandler);document.removeEventListener('keydown',desk3d.keyDown);document.removeEventListener('keyup',desk3d.keyUp);desk3d.renderer.dispose();desk3d.renderer.domElement.remove();desk3d.renderer=null;desk3d.scene=null;desk3d.camera=null;desk3d.objects=[];}}
+window.addEventListener('resize',()=>{if(desk3d.renderer)resizeDesk3D();});
 
 /* STATISTIQUES */
 function renderStats(){
