@@ -869,6 +869,19 @@ async function getOrCreateSession(){
   currentMemberId=memberId||null;
 }
 
+// Partage la même initialisation entre le chargement de l'application et
+// une éventuelle association lancée très rapidement depuis la page d'accès.
+let sessionInitializationPromise=null;
+async function ensureDeviceSession(){
+  if(!sessionInitializationPromise){
+    sessionInitializationPromise=getOrCreateSession().catch(error=>{
+      sessionInitializationPromise=null;
+      throw error;
+    });
+  }
+  await sessionInitializationPromise;
+}
+
 async function loadCurrentApplication(){
   if(!currentUser)return null;
   if(currentMemberId){
@@ -892,7 +905,7 @@ async function initializeApp(){
   try{
     setGateStatus("Vérification de ton accès…",true);
     showGate();
-    await getOrCreateSession();
+    await ensureDeviceSession();
 
     const {data:roleData,error:roleError}=await db.rpc("get_lsf_role");
     if(roleError)throw roleError;
@@ -1028,6 +1041,7 @@ async function redeemDevicePairingCode(fromGate=false){
   if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){message.textContent="Entre les 6 caractères du code affiché sur l'autre appareil.";return;}
   button.disabled=true;button.textContent="Association…";message.textContent="Vérification du code…";
   try{
+    await ensureDeviceSession();
     const {data:sessionData,error:sessionError}=await db.auth.getSession();
     if(sessionError)throw sessionError;
     const session=sessionData.session;
