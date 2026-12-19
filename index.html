@@ -315,6 +315,129 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .desk-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,85%);text-align:center;color:#9eb19a;font-size:12px;line-height:1.8;pointer-events:none}.desk-foot{margin-top:12px;color:#887b68;font-size:9px;letter-spacing:1px;text-align:right}.desk-3d-wrap{position:relative;height:min(70vh,720px);min-height:430px;overflow:hidden;border:1px solid #80613d;border-radius:12px;background:#080b0c}.desk-3d-wrap canvas{display:block;width:100%;height:100%}.desk-3d-overlay{position:absolute;left:12px;top:12px;z-index:3;max-width:calc(100% - 24px);padding:10px 12px;border:1px solid #a87d4566;border-radius:9px;background:#080d0bd9;color:#d9c7a8;font-size:11px;pointer-events:none}.desk-3d-overlay strong{display:block;color:#a8e7b9;margin-bottom:4px}.desk-3d-crosshair{position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:1px solid #b5f6c6;border-radius:50%;pointer-events:none}.desk-hidden{display:none!important}
 @media(max-width:650px){.desk-top{align-items:flex-start;flex-direction:column}.desk-board-shell{height:60vh;min-height:380px}.desk-note{width:190px}}
 
+
+
+.desk-modal{position:absolute;inset:0;z-index:15;display:grid;place-items:center;padding:18px;background:#020705c9;backdrop-filter:blur(9px);border-radius:16px}
+.desk-modal.desk-hidden{display:none!important}
+.desk-modal-card{width:min(100%,560px);max-height:90%;overflow:auto;padding:22px;border:1px solid #aa8758;border-radius:16px;background:linear-gradient(145deg,#243129,#111a15 72%);box-shadow:0 28px 80px #000d,inset 0 1px #ffffff18}
+.desk-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #8e795433}
+.desk-modal-head small{color:#d0aa73;font-size:9px;font-weight:900;letter-spacing:2px}
+.desk-modal-head h2{margin:6px 0 0;color:#f0e2c7;font-size:22px}
+.desk-modal-close{width:34px;height:34px;border:1px solid #92754e;border-radius:9px;background:#171e19;color:#e8d6b7;font-size:23px}
+.desk-modal-label{display:block;margin:13px 0 7px;color:#c5b394;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.desk-modal-input{display:block;width:100%;min-height:44px;padding:12px;border:1px solid #596b59;border-radius:9px;background:#0a120e;color:#edf4ed;outline:none}
+.desk-modal-input:focus{border-color:#72d99b;box-shadow:0 0 0 3px #43f0a51c}
+.desk-modal-textarea{min-height:160px;resize:vertical;line-height:1.6}
+.desk-modal-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.desk-modal-pin{display:flex;align-items:center;gap:8px;min-height:44px;color:#d4c6a9;font-size:12px}
+.desk-modal-pin input{accent-color:#43f0a5;width:16px;height:16px}
+.desk-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.desk-modal-actions button{padding:10px 15px;border-radius:9px;font-size:12px;font-weight:850}
+.desk-modal-cancel{border:1px solid #59675d;background:#18231c;color:#cbd8cc}
+.desk-modal-save{border:1px solid #83dba0;background:linear-gradient(135deg,#286642,#17452d);color:#e2ffea;box-shadow:0 4px 12px #0005}
+.desk-modal-status{margin-top:10px;color:#ffb6a4;font-size:11px}
+@media(max-width:520px){.desk-modal-bottom{grid-template-columns:1fr}.desk-modal-card{padding:16px}.desk-modal-actions button{flex:1}}
+
+/* FINITION PREMIUM — BUREAU CENTRAL */
+.command-desk{
+  isolation:isolate;
+  border-color:#9c8056;
+  background:
+    radial-gradient(ellipse at 50% -18%,#b58a4a35,transparent 46%),
+    radial-gradient(ellipse at 100% 100%,#1d6b4930,transparent 42%),
+    linear-gradient(145deg,#211c17 0%,#111a17 52%,#0b1210 100%);
+  box-shadow:0 28px 80px #000b,inset 0 1px #fff2,inset 0 -1px #0009;
+}
+.command-desk:before{
+  content:"";position:absolute;inset:8px;z-index:-1;pointer-events:none;
+  border:1px solid #d5b77b20;border-radius:13px;
+}
+.desk-top{
+  position:relative;overflow:hidden;
+  min-height:82px;padding:17px 20px;
+  border-color:#a88450;
+  background:
+    linear-gradient(110deg,#3b3023 0%,#1e2b23 58%,#17241f 100%);
+  box-shadow:0 8px 0 #090d0b,0 17px 30px #0009,inset 0 1px #fff3;
+}
+.desk-top:after{
+  content:"";position:absolute;right:-20px;top:-70px;width:230px;height:230px;
+  border:1px solid #c5a36a38;border-radius:50%;
+  box-shadow:0 0 0 22px #c5a36a0c,0 0 0 48px #c5a36a08;
+  pointer-events:none;
+}
+.desk-top strong{font-size:20px;letter-spacing:2px;color:#f4e6c9}
+.desk-status{position:relative;z-index:1;box-shadow:0 0 18px #43f0a512,inset 0 1px #fff1}
+.desk-workspaces,.desk-modes{gap:9px;margin:15px 0}
+.desk-workspaces button,.desk-modes button,.desk-tools button{
+  min-height:39px;border-color:#796344;background:linear-gradient(180deg,#30291f,#1a1d18);
+  box-shadow:inset 0 1px #fff1,0 3px 8px #0005;
+  transition:transform .18s,border-color .18s,background .18s,color .18s;
+}
+.desk-workspaces button:hover,.desk-modes button:hover,.desk-tools button:hover{
+  transform:translateY(-2px);border-color:#d0ad70;color:#f4e2bf;
+}
+.desk-workspaces button.active,.desk-modes button.active{
+  background:linear-gradient(145deg,#24583c,#173425);
+  border-color:#75d69b;color:#c9ffda;box-shadow:0 0 18px #43f0a51c,inset 0 1px #ffffff20;
+}
+.desk-toolbar{
+  padding:12px 14px;border:1px solid #6f6248;border-radius:11px;
+  background:linear-gradient(100deg,#1d2821,#171d19);
+}
+.desk-toolbar p{color:#c3b79f}
+.desk-tools{margin:0}
+.desk-board-shell{
+  border-color:#637b61;border-radius:13px;
+  background-color:#101a15;
+  background-image:
+    linear-gradient(#a6c59b17 1px,transparent 1px),
+    linear-gradient(90deg,#a6c59b17 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 50%,#1c38281a,transparent 70%);
+  background-size:32px 32px,32px 32px,auto;
+  box-shadow:inset 0 18px 45px #000a,inset 0 0 0 1px #ffffff0a,0 8px 18px #0007;
+}
+.desk-note{
+  width:238px;min-height:168px;padding:16px 15px 12px;
+  border:1px solid #f4dfaa;border-radius:7px;
+  box-shadow:5px 13px 24px #000a,inset 0 1px #ffffffb0;
+  transition:box-shadow .18s,filter .18s;
+}
+.desk-note:hover{filter:brightness(1.045);box-shadow:7px 17px 30px #000c,inset 0 1px #ffffffb0}
+.desk-note h3{font-size:17px;letter-spacing:.1px}
+.desk-note-body{font-size:13px;line-height:1.55}
+.desk-note-actions button{transition:background .15s,transform .15s}
+.desk-note-actions button:hover{background:#fff9;transform:translateY(-1px)}
+.desk-3d-wrap{
+  border-color:#92754e;border-radius:14px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#1e5940 0%,transparent 55%),
+    linear-gradient(145deg,#0d1712,#070b09);
+  box-shadow:inset 0 0 45px #000a,0 12px 28px #0008;
+}
+.desk-3d-wrap canvas{outline:none;cursor:crosshair}
+.desk-3d-overlay{
+  border-color:#b08b5666;border-radius:10px;
+  background:linear-gradient(135deg,#101b16ed,#080e0be8);
+  box-shadow:0 8px 24px #0008,inset 0 1px #ffffff18;
+  line-height:1.6;backdrop-filter:blur(8px);
+}
+.desk-3d-overlay strong{color:#a7f3bd;letter-spacing:1px}
+.desk-3d-crosshair{
+  width:17px;height:17px;border-color:#b5f6c6;
+  box-shadow:0 0 0 5px #43f0a51c,0 0 15px #43f0a5a0;
+}
+.desk-foot{
+  padding-top:11px;border-top:1px solid #80613d55;
+  color:#b4a184;letter-spacing:1.4px;
+}
+@media(max-width:650px){
+  .desk-toolbar{align-items:flex-start}
+  .desk-tools{width:100%}
+  .desk-tools button{flex:1}
+  .desk-note{width:205px}
+}
+
 </style>
 </head>
 
@@ -506,6 +629,31 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
             <div class="desk-3d-crosshair"></div>
           </div>
           <div class="desk-foot">ESPACE COMMUN SYNCHRONISÉ · ESPACES PRIVÉS ISOLÉS PAR UTILISATEUR</div>
+          <div id="deskNoteModal" class="desk-modal desk-hidden" role="dialog" aria-modal="true" aria-labelledby="deskNoteModalTitle">
+            <form class="desk-modal-card" onsubmit="submitDeskNote(event)">
+              <div class="desk-modal-head">
+                <div><small>LSF // CENTRE DE TRAVAIL</small><h2 id="deskNoteModalTitle">Nouvelle note</h2></div>
+                <button type="button" class="desk-modal-close" onclick="closeDeskNoteEditor()" aria-label="Fermer">×</button>
+              </div>
+              <label class="desk-modal-label" for="deskNoteTitle">TITRE</label>
+              <input id="deskNoteTitle" class="desk-modal-input" maxlength="120" required placeholder="Ex. Priorités de la semaine">
+              <label class="desk-modal-label" for="deskNoteBody">CONTENU</label>
+              <textarea id="deskNoteBody" class="desk-modal-input desk-modal-textarea" maxlength="5000" placeholder="Écris tes idées, consignes ou informations…"></textarea>
+              <div class="desk-modal-bottom">
+                <label class="desk-modal-label" for="deskNoteColor">COULEUR</label>
+                <select id="deskNoteColor" class="desk-modal-input">
+                  <option value="#f0d99f">Parchemin</option><option value="#d9e3b2">Sauge</option>
+                  <option value="#d7dce0">Ardoise</option><option value="#e7b5a6">Terre cuite</option>
+                </select>
+                <label class="desk-modal-pin"><input id="deskNotePinned" type="checkbox"> Épingler cette note</label>
+              </div>
+              <div class="desk-modal-actions">
+                <button type="button" class="desk-modal-cancel" onclick="closeDeskNoteEditor()">Annuler</button>
+                <button type="submit" class="desk-modal-save">Enregistrer la note</button>
+              </div>
+              <p id="deskNoteEditorStatus" class="desk-modal-status" role="status"></p>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -1283,14 +1431,48 @@ async function saveDeskNote(note,{positionOnly=false}={}){
   try{const {error}=await db.from('lsf_command_desk_items').upsert(note.id?{...payload,id:note.id}:payload);if(error)throw error;deskSetStatus('ENREGISTRÉ');}
   catch(error){deskSetStatus('ÉCHEC ENREGISTREMENT',false);console.error(error);alert('Impossible d’enregistrer la note dans Supabase : '+error.message);}
 }
-async function addDeskNote(){
+let deskEditingNoteId=null;
+function openDeskNoteEditor(id=null){
   if(!canUseCommandDesk)return;
-  const title=prompt('Titre de la note :');if(title===null||!title.trim())return;
-  const body=prompt('Contenu de la note :');if(body===null)return;
-  const note={title:title.trim().slice(0,120),body:body.trim(),x:Math.round((180-deskView.x)/deskView.scale+Math.random()*90),y:Math.round((120-deskView.y)/deskView.scale+Math.random()*90),color:DESK_COLORS[deskNotes.length%DESK_COLORS.length],pinned:false};
-  await saveDeskNote(note);await loadDeskNotes();
+  deskEditingNoteId=id;
+  const note=id?deskNotes.find(n=>n.id===id):null;
+  document.getElementById('deskNoteModalTitle').textContent=note?'Modifier la note':'Nouvelle note';
+  document.getElementById('deskNoteTitle').value=note?.title||'';
+  document.getElementById('deskNoteBody').value=note?.body||'';
+  document.getElementById('deskNoteColor').value=note?.color||DESK_COLORS[deskNotes.length%DESK_COLORS.length];
+  document.getElementById('deskNotePinned').checked=!!note?.pinned;
+  document.getElementById('deskNoteEditorStatus').textContent='';
+  const modal=document.getElementById('deskNoteModal');
+  modal.classList.remove('desk-hidden');
+  setTimeout(()=>document.getElementById('deskNoteTitle').focus(),40);
 }
-async function editDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;const title=prompt('Modifier le titre :',note.title);if(title===null||!title.trim())return;const body=prompt('Modifier le contenu :',note.body);if(body===null)return;note.title=title.trim().slice(0,120);note.body=body.trim();await saveDeskNote(note);renderDeskNotes();}
+function closeDeskNoteEditor(){
+  const modal=document.getElementById('deskNoteModal');
+  if(modal)modal.classList.add('desk-hidden');
+  deskEditingNoteId=null;
+}
+async function submitDeskNote(event){
+  event.preventDefault();
+  if(!canUseCommandDesk)return;
+  const title=document.getElementById('deskNoteTitle').value.trim();
+  const body=document.getElementById('deskNoteBody').value.trim();
+  const status=document.getElementById('deskNoteEditorStatus');
+  if(!title)return status.textContent='Ajoute un titre pour continuer.';
+  let note=deskEditingNoteId?deskNotes.find(n=>n.id===deskEditingNoteId):null;
+  if(!note){
+    note={x:Math.round((180-deskView.x)/deskView.scale+Math.random()*90),y:Math.round((120-deskView.y)/deskView.scale+Math.random()*90),created_by:currentUser.id};
+  }
+  Object.assign(note,{
+    title:title.slice(0,120),body,color:document.getElementById('deskNoteColor').value,
+    pinned:document.getElementById('deskNotePinned').checked
+  });
+  status.textContent='Enregistrement…';
+  await saveDeskNote(note);
+  closeDeskNoteEditor();
+  await loadDeskNotes();
+}
+async function addDeskNote(){openDeskNoteEditor();}
+async function editDeskNote(id){openDeskNoteEditor(id);}
 async function toggleDeskPin(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;note.pinned=!note.pinned;await saveDeskNote(note);renderDeskNotes();}
 async function deleteDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note||!confirm('Supprimer cette note ?'))return;try{const {error}=await db.from('lsf_command_desk_items').delete().eq('id',id);if(error)throw error;deskNotes=deskNotes.filter(n=>n.id!==id);renderDeskNotes();deskSetStatus('NOTE SUPPRIMÉE');}catch(error){alert('Suppression impossible : '+error.message);}}
 async function switchDeskWorkspace(workspace){if(!canUseCommandDesk)return;deskWorkspace=workspace;document.getElementById('deskSharedButton').classList.toggle('active',workspace==='shared');document.getElementById('deskPrivateButton').classList.toggle('active',workspace==='private');document.getElementById('deskWorkspaceTitle').textContent=workspace==='shared'?'BUREAU COMMUN':'MON ESPACE PRIVÉ';deskView={x:0,y:0,scale:1};await loadDeskNotes();}
@@ -1299,22 +1481,253 @@ function deskZoom(factor){const board=document.getElementById('deskBoard');if(!b
 function deskResetView(){deskView={x:0,y:0,scale:1};renderDeskNotes();}
 function initDeskBoard(){const board=document.getElementById('deskBoard');if(!board||board.dataset.ready)return;board.dataset.ready='1';board.addEventListener('pointerdown',e=>{if(e.target.closest('.desk-note'))return;deskDragging={type:'board',startX:e.clientX,startY:e.clientY,origX:deskView.x,origY:deskView.y};board.classList.add('dragging');board.setPointerCapture(e.pointerId);});board.addEventListener('pointermove',e=>{if(deskDragging?.type!=='board')return;deskView.x=deskDragging.origX+e.clientX-deskDragging.startX;deskView.y=deskDragging.origY+e.clientY-deskDragging.startY;const world=document.getElementById('deskBoardWorld');world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;});board.addEventListener('pointerup',()=>{deskDragging=null;board.classList.remove('dragging');});board.addEventListener('wheel',e=>{e.preventDefault();const factor=e.deltaY<0?1.08:.92;const rect=board.getBoundingClientRect(),cx=e.clientX-rect.left,cy=e.clientY-rect.top,old=deskView.scale;deskView.scale=Math.max(.35,Math.min(2.5,old*factor));deskView.x=cx-(cx-deskView.x)*deskView.scale/old;deskView.y=cy-(cy-deskView.y)*deskView.scale/old;const world=document.getElementById('deskBoardWorld');world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;},{passive:false});}
 
-/* Salle 3D : pièce explorable à la première personne, avec notes interactives */
-function startDesk3D(){if(desk3d.renderer){resizeDesk3D();return;}const host=document.getElementById('desk3dView');if(!host||!window.THREE){deskSetStatus('MOTEUR 3D INDISPONIBLE',false);return;}const T=window.THREE;const scene=new T.Scene();scene.background=new T.Color(0x101414);scene.fog=new T.Fog(0x101414,12,35);const camera=new T.PerspectiveCamera(72,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,1.65,7);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.appendChild(renderer.domElement);scene.add(new T.HemisphereLight(0x9eb7bd,0x21180f,1.4));const lamp=new T.PointLight(0xffd49a,35,22);lamp.position.set(0,4,0);lamp.castShadow=true;scene.add(lamp);
-  function mat(color,rough=.8,metal=0){return new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});}function box(w,h,d,x,y,z,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
-  box(20,.25,20,0,-.15,0,mat(0x30271e));box(20,8,.25,0,3.8,-10,mat(0x242a28));box(.25,8,20,-10,3.8,0,mat(0x1d2524));box(.25,8,20,10,3.8,0,mat(0x1d2524));box(20,8,.25,0,3.8,10,mat(0x202725));
-  // Panneaux muraux et mobilier à l'esthétique atelier de commandement.
-  box(7,2.7,.16,0,3.2,-9.78,mat(0x101a16));box(4.6,.12,2.2,0,1.1,-2,mat(0x503820));box(4.5,.16,2.1,0,2.25,-2,mat(0x30251b));box(.12,1.1,.12,-1.8,1.65,-2.8,mat(0x6a4b2b));box(.12,1.1,.12,1.8,1.65,-2.8,mat(0x6a4b2b));
-  for(let i=0;i<5;i++){box(.5,2.5,.65,-7,1.25,-6+i*2,mat(0x46301f));for(let j=0;j<4;j++)box(.36,.07,.5,-7,0.35+j*.55,-6+i*2,mat([0x657d65,0x92734d,0x596c7a][(i+j)%3]));}
-  for(let i=0;i<4;i++){const c=box(.7,1.1,.7,6,0.55,-6+i*2,mat(0x59402a));c.rotation.y=.04*i;}
-  const desk3dState={scene,camera,renderer,host};desk3d.scene=scene;desk3d.camera=camera;desk3d.renderer=renderer;desk3d.host=host;desk3d.raycaster=new T.Raycaster();desk3d.mouse=new T.Vector2();desk3d.objects=[];updateDesk3DNotes();
+/* Salle 3D : véritable bureau de commandement explorable */
+function startDesk3D(){
+  if(desk3d.renderer){resizeDesk3D();return;}
+  const host=document.getElementById('desk3dView');
+  if(!host||!window.THREE){deskSetStatus('MOTEUR 3D INDISPONIBLE',false);return;}
+  const T=window.THREE;
+  const scene=new T.Scene();
+  scene.background=new T.Color(0x080d0c);
+  scene.fog=new T.FogExp2(0x080d0c,.018);
+  const camera=new T.PerspectiveCamera(68,Math.max(1,host.clientWidth)/Math.max(1,host.clientHeight),.1,100);
+  camera.position.set(0,1.68,8.5);
+  camera.rotation.order='YXZ';
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.setSize(host.clientWidth,host.clientHeight);
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  host.appendChild(renderer.domElement);
+
+  const mats={
+    floor:new T.MeshStandardMaterial({color:0x252a25,roughness:.82}),
+    wall:new T.MeshStandardMaterial({color:0x202925,roughness:.9}),
+    wallDark:new T.MeshStandardMaterial({color:0x111a17,roughness:.85}),
+    metal:new T.MeshStandardMaterial({color:0x343d39,metalness:.72,roughness:.34}),
+    black:new T.MeshStandardMaterial({color:0x080d0c,metalness:.28,roughness:.45}),
+    wood:new T.MeshStandardMaterial({color:0x493522,roughness:.55}),
+    leather:new T.MeshStandardMaterial({color:0x191f1c,roughness:.72}),
+    green:new T.MeshStandardMaterial({color:0x1b5b3e,metalness:.25,roughness:.4}),
+    gold:new T.MeshStandardMaterial({color:0x92703e,metalness:.65,roughness:.32}),
+    glass:new T.MeshStandardMaterial({color:0x142a2a,metalness:.4,roughness:.18,transparent:true,opacity:.72}),
+    screen:new T.MeshStandardMaterial({color:0x071c17,emissive:0x0b6d45,emissiveIntensity:1.05,roughness:.28}),
+    screenBlue:new T.MeshStandardMaterial({color:0x081722,emissive:0x14516c,emissiveIntensity:.75,roughness:.3})
+  };
+  function addMesh(geo,material,x,y,z,opts={}){
+    const m=new T.Mesh(geo,material);
+    m.position.set(x,y,z);
+    if(opts.rx)m.rotation.x=opts.rx;
+    if(opts.ry)m.rotation.y=opts.ry;
+    if(opts.rz)m.rotation.z=opts.rz;
+    m.castShadow=opts.cast!==false;
+    m.receiveShadow=true;
+    scene.add(m);
+    return m;
+  }
+  function cube(w,h,d,x,y,z,material,opts={}){return addMesh(new T.BoxGeometry(w,h,d),material,x,y,z,opts);}
+  function cyl(rt,rb,h,x,y,z,material,segments=20){return addMesh(new T.CylinderGeometry(rt,rb,h,segments),material,x,y,z);}
+  function glow(x,y,z,color=0x43f0a5,intensity=1.5,distance=10){
+    const light=new T.PointLight(color,intensity,distance,2);
+    light.position.set(x,y,z);scene.add(light);return light;
+  }
+  function line(points,color=0x43f0a5,opacity=.55){
+    const g=new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...p)));
+    const m=new T.Line(g,new T.LineBasicMaterial({color,transparent:true,opacity}));
+    scene.add(m);return m;
+  }
+  function makeScreen(w,h,x,y,z,material=mats.screen,ry=0){
+    cube(w+.12,h+.12,.12,x,y,z,mats.black,{ry});
+    const panel=cube(w,h,.035,x,y,z-.075,material,{ry,cast:false});
+    return panel;
+  }
+  function makeChair(x,z,rotation=0){
+    const group=new T.Group();group.position.set(x,0,z);group.rotation.y=rotation;scene.add(group);
+    const add=(geo,mat,px,py,pz)=>{const o=new T.Mesh(geo,mat);o.position.set(px,py,pz);o.castShadow=true;o.receiveShadow=true;group.add(o);return o;};
+    add(new T.CylinderGeometry(.42,.48,.12,24),mats.black,0,.62,0);
+    add(new T.BoxGeometry(.78,.12,.72),mats.leather,0,1.08,-.05);
+    add(new T.BoxGeometry(.78,.95,.14),mats.leather,0,1.58,-.34);
+    add(new T.CylinderGeometry(.055,.055,.62,12),mats.metal,0,.3,0);
+    for(let i=0;i<5;i++){const a=i*Math.PI*2/5;add(new T.BoxGeometry(.48,.07,.08),mats.metal,Math.cos(a)*.23,.08,Math.sin(a)*.23).rotation.y=-a;}
+    for(const sx of [-.47,.47])add(new T.BoxGeometry(.09,.55,.09),mats.metal,sx,.88,-.02);
+  }
+  function makePlant(x,z){
+    cyl(.32,.4,.12,x,.06,z,mats.black);
+    for(let i=0;i<7;i++){
+      const a=i*Math.PI*2/7;
+      const leaf=addMesh(new T.ConeGeometry(.12,.95,7),mats.green,x+Math.cos(a)*.2,.72,z+Math.sin(a)*.2,{rz:Math.cos(a)*-.55,rx:Math.sin(a)*.45});
+    }
+    cyl(.045,.07,.75,x, .46,z,new T.MeshStandardMaterial({color:0x536b42,roughness:1}));
+  }
+
+  // Architecture : sol, murs, plafond et encadrements.
+  cube(24,.28,24,0,-.16,0,mats.floor);
+  cube(24,8,.28,0,3.85,-12,mats.wall);
+  cube(.28,8,24,-12,3.85,0,mats.wall);
+  cube(.28,8,24,12,3.85,0,mats.wall);
+  cube(24,8,.28,0,3.85,12,mats.wallDark);
+  cube(24,.25,24,0,7.85,0,mats.wallDark);
+  // Sol quadrillé discret et rails lumineux.
+  for(let n=-11;n<=11;n+=2){
+    line([[n,.012,-11],[n,.012,11]],0x557061,.13);
+    line([[-11,.013,n],[11,.013,n]],0x557061,.13);
+  }
+  for(const z of [-10.8,10.8]){
+    cube(21,.045,.055,0,.03,z,mats.green,{cast:false});
+    glow(0,.15,z,0x43f0a5,.8,16);
+  }
+  // Mur de commandement : grand écran cartographique et panneaux latéraux.
+  cube(13,4.7,.18,0,4.05,-11.78,mats.black);
+  cube(12.55,4.25,.04,0,4.05,-11.67,mats.wallDark,{cast:false});
+  makeScreen(9.8,3.25,0,4.18,-11.58,mats.screen);
+  // Schéma cartographique stylisé dessiné en géométrie.
+  const mapPts=[[-4.3,4.0,-11.53],[-3.1,4.7,-11.53],[-1.9,3.9,-11.53],[-.7,4.55,-11.53],[.5,3.85,-11.53],[1.8,4.45,-11.53],[3.3,3.95,-11.53],[4.2,4.6,-11.53]];
+  line(mapPts,0x58f2b1,.9);
+  for(let i=0;i<mapPts.length;i++)addMesh(new T.SphereGeometry(.075,10,8),new T.MeshBasicMaterial({color:i%2?0x45d9f5:0x43f0a5}),...mapPts[i]);
+  for(let i=0;i<5;i++){
+    const yy=2.95+i*.25;
+    cube(1.2,.025,.02,-5.45,yy,-11.54,mats.green,{cast:false});
+    cube(.65,.025,.02,5.25,yy,-11.54,mats.screenBlue,{cast:false});
+  }
+  // Panneaux de statut autour de l'écran.
+  for(const x of [-7.1,7.1]){
+    cube(2.35,3.5,.18,x,4.05,-11.72,mats.metal);
+    for(let i=0;i<5;i++){
+      cube(1.72,.035,.025,x,5.1-i*.42,-11.59,i%2?mats.screenBlue:mats.screen,{cast:false});
+    }
+    for(let i=0;i<3;i++)glow(x-.65+i*.65,2.95,-11.45,i===1?0x43f0a5:0x45d9f5,.12,2);
+  }
+  // Table de briefing centrale, plateau épais et piètement métal.
+  cube(7.6,.22,3.5,0,1.08,-1.25,mats.wood);
+  cube(7.35,.055,3.25,0,1.205,-1.25,mats.gold);
+  cube(7.15,.06,3.05,0,1.26,-1.25,mats.wood);
+  for(const x of [-3.35,3.35])for(const z of [-2.55,.05])cube(.16,1.02,.16,x,.52,z,mats.metal);
+  // Carte holographique sur la table.
+  cube(4.8,.025,2.1,0,1.31,-1.3,mats.screen,{cast:false});
+  for(let i=0;i<7;i++)line([[-2.2+i*.65,1.34,-2.25],[ -1.5+i*.55,1.34,-.35]],0x45d9f5,.35);
+  for(let i=0;i<5;i++)line([[-2.25,1.345,-2.1+i*.42],[2.25,1.345,-2.1+i*.42]],0x43f0a5,.22);
+  for(const p of [[-1.6,1.38,-1.7],[.4,1.38,-.9],[1.5,1.38,-1.9]])addMesh(new T.SphereGeometry(.08,12,8),new T.MeshBasicMaterial({color:0x9affc5}),...p);
+  for(const x of [-2.3,2.3])makeChair(x,1.15,x<0?-.2:.2);
+  makeChair(0,2.2,Math.PI);
+  // Consoles de travail sur les deux côtés, avec écrans et lampes.
+  for(const side of [-1,1]){
+    const x=side*8.15;
+    for(let i=0;i<3;i++){
+      const z=-5.4+i*4.8;
+      cube(2.6,.16,2.1,x,1.02,z,mats.wood);
+      cube(2.45,.05,1.95,x,1.12,z,mats.gold);
+      cube(1.45,1.0,.12,x,1.82,z-.78,mats.black,{rx:-.08});
+      cube(1.28,.82,.025,x,1.83,z-.87,i===1?mats.screenBlue:mats.screen,{rx:-.08,cast:false});
+      cube(.8,.045,.45,x,1.24,z+.15,mats.black);
+      makeChair(x,z+1.5,Math.PI);
+      glow(x,2.65,z-.9,side<0?0x45d9f5:0x43f0a5,.35,5);
+    }
+  }
+  // Bibliothèque, dossiers, plantes et mobilier d'angle.
+  for(let i=0;i<5;i++){
+    cube(2.1,.18,.65,-10.65,1.1+i*1.12,-6.8,mats.wood);
+    for(let j=0;j<4;j++)cube(.28,.78,.42,-11.35+j*.48,1.58+i*1.12,-6.8,mats[i%2?'metal':'green']);
+  }
+  makePlant(-9.7,-9.6);makePlant(9.65,-9.4);makePlant(-9.7,9.3);makePlant(9.7,9.3);
+  // Éclairage plafond et rails suspendus.
+  for(const x of [-7,0,7]){
+    cube(3.2,.08,.28,x,7.35,0,mats.metal);
+    cube(2.6,.035,.1,x,7.29,0,new T.MeshBasicMaterial({color:0xffdfad}));
+    glow(x,6.9,0,0xffd49a,.65,9);
+  }
+  // Portes et plaques signalétiques.
+  cube(2.6,3.6,.12,0,1.8,11.78,mats.black);
+  cube(2.3,3.3,.04,0,1.8,11.69,mats.wall);
+  cube(1.65,.06,.025,0,3.1,11.65,mats.gold);
+  // Lumière générale et ambiance.
+  scene.add(new T.HemisphereLight(0xb9d8d0,0x19150f,1.65));
+  const keyLight=new T.DirectionalLight(0xffdfb4,2.1);
+  keyLight.position.set(-5,9,6);keyLight.castShadow=true;
+  keyLight.shadow.mapSize.set(1024,1024);keyLight.shadow.camera.left=-15;keyLight.shadow.camera.right=15;keyLight.shadow.camera.top=15;keyLight.shadow.camera.bottom=-15;
+  scene.add(keyLight);
+  glow(0,5.8,-7,0x43f0a5,1.2,18);
+  glow(-8,4,0,0x45d9f5,.55,10);glow(8,4,0,0x43f0a5,.55,10);
+
+  desk3d.scene=scene;desk3d.camera=camera;desk3d.renderer=renderer;desk3d.host=host;
+  desk3d.raycaster=new T.Raycaster();desk3d.mouse=new T.Vector2();desk3d.objects=[];
+  updateDesk3DNotes();
   renderer.domElement.addEventListener('click',()=>{if(!desk3d.locked)renderer.domElement.requestPointerLock?.();});
-  desk3d.changeHandler=()=>{desk3d.locked=document.pointerLockElement===renderer.domElement;};document.addEventListener('pointerlockchange',desk3d.changeHandler);
-  desk3d.moveHandler=e=>{if(!desk3d.locked)return;desk3d.yaw-=e.movementX*.0022;desk3d.pitch=Math.max(-1.25,Math.min(1.25,desk3d.pitch-e.movementY*.0022));camera.rotation.order='YXZ';camera.rotation.set(desk3d.pitch,desk3d.yaw,0);};document.addEventListener('mousemove',desk3d.moveHandler);
-  desk3d.keyDown=e=>{desk3d.keys[e.key.toLowerCase()]=true;};desk3d.keyUp=e=>{desk3d.keys[e.key.toLowerCase()]=false;};document.addEventListener('keydown',desk3d.keyDown);document.addEventListener('keyup',desk3d.keyUp);
-  renderer.domElement.addEventListener('dblclick',e=>{const rect=renderer.domElement.getBoundingClientRect();desk3d.mouse.x=((e.clientX-rect.left)/rect.width)*2-1;desk3d.mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;desk3d.raycaster.setFromCamera(desk3d.mouse,camera);const hit=desk3d.raycaster.intersectObjects(desk3d.objects)[0];if(hit?.object.userData.noteId)editDeskNote(hit.object.userData.noteId);});
-  const tick=()=>{if(!desk3d.renderer)return;desk3d.raf=requestAnimationFrame(tick);const k=desk3d.keys,speed=.095,forward=new T.Vector3(-Math.sin(desk3d.yaw),0,-Math.cos(desk3d.yaw)),right=new T.Vector3(Math.cos(desk3d.yaw),0,-Math.sin(desk3d.yaw));if(k.z||k.w)camera.position.addScaledVector(forward,speed);if(k.s)camera.position.addScaledVector(forward,-speed);if(k.q||k.a)camera.position.addScaledVector(right,-speed);if(k.d)camera.position.addScaledVector(right,speed);camera.position.x=Math.max(-9,Math.min(9,camera.position.x));camera.position.z=Math.max(-9,Math.min(9,camera.position.z));camera.position.y=1.65;renderer.render(scene,camera);};tick();deskSetStatus('SALLE 3D PRÊTE');}
-function updateDesk3DNotes(){if(!desk3d.scene||!window.THREE)return;const T=window.THREE;desk3d.objects.forEach(o=>desk3d.scene.remove(o));desk3d.objects=[];deskNotes.forEach((note,i)=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=320;const ctx=canvas.getContext('2d');ctx.fillStyle=note.color||'#e4d19d';ctx.fillRect(0,0,512,320);ctx.fillStyle='#241f17';ctx.font='bold 34px Georgia';ctx.fillText(String(note.title||'NOTE').slice(0,24),24,58);ctx.font='24px Georgia';const words=String(note.body||'').split(/\s+/);let line='',y=105;for(const word of words){const test=line+word+' ';if(ctx.measureText(test).width>460){ctx.fillText(line,24,y);line=word+' ';y+=32;if(y>270)break;}else line=test;}if(line&&y<290)ctx.fillText(line,24,y);const texture=new T.CanvasTexture(canvas);const mesh=new T.Mesh(new T.PlaneGeometry(1.55,.97),new T.MeshStandardMaterial({map:texture,roughness:.9,side:T.DoubleSide}));mesh.position.set(-3.8+(i%4)*2.5,2.8-Math.floor(i/4)*1.45,-9.55);mesh.userData.noteId=note.id;desk3d.scene.add(mesh);desk3d.objects.push(mesh);});}
+  desk3d.changeHandler=()=>{desk3d.locked=document.pointerLockElement===renderer.domElement;};
+  document.addEventListener('pointerlockchange',desk3d.changeHandler);
+  desk3d.moveHandler=e=>{
+    if(!desk3d.locked)return;
+    desk3d.yaw-=e.movementX*.0019;
+    desk3d.pitch=Math.max(-1.05,Math.min(1.05,desk3d.pitch-e.movementY*.0019));
+    camera.rotation.set(desk3d.pitch,desk3d.yaw,0);
+  };
+  document.addEventListener('mousemove',desk3d.moveHandler);
+  desk3d.keyDown=e=>{desk3d.keys[e.key.toLowerCase()]=true;};
+  desk3d.keyUp=e=>{desk3d.keys[e.key.toLowerCase()]=false;};
+  document.addEventListener('keydown',desk3d.keyDown);
+  document.addEventListener('keyup',desk3d.keyUp);
+  renderer.domElement.addEventListener('dblclick',e=>{
+    const rect=renderer.domElement.getBoundingClientRect();
+    desk3d.mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+    desk3d.mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+    desk3d.raycaster.setFromCamera(desk3d.mouse,camera);
+    const hit=desk3d.raycaster.intersectObjects(desk3d.objects)[0];
+    if(hit?.object.userData.noteId)editDeskNote(hit.object.userData.noteId);
+  });
+  const clock=new T.Clock();
+  const tick=()=>{
+    if(!desk3d.renderer)return;
+    desk3d.raf=requestAnimationFrame(tick);
+    const delta=Math.min(clock.getDelta(),.05),k=desk3d.keys;
+    const speed=(k.shift?7:4.2)*delta;
+    const forward=new T.Vector3(-Math.sin(desk3d.yaw),0,-Math.cos(desk3d.yaw));
+    const right=new T.Vector3(Math.cos(desk3d.yaw),0,-Math.sin(desk3d.yaw));
+    if(k.z||k.w||k.arrowup)camera.position.addScaledVector(forward,speed);
+    if(k.s||k.arrowdown)camera.position.addScaledVector(forward,-speed);
+    if(k.q||k.a||k.arrowleft)camera.position.addScaledVector(right,-speed);
+    if(k.d||k.arrowright)camera.position.addScaledVector(right,speed);
+    camera.position.x=Math.max(-10.8,Math.min(10.8,camera.position.x));
+    camera.position.z=Math.max(-10.8,Math.min(10.8,camera.position.z));
+    camera.position.y=1.68;
+    renderer.render(scene,camera);
+  };
+  tick();deskSetStatus('SALLE DE COMMANDEMENT PRÊTE');
+}
+function updateDesk3DNotes(){
+  if(!desk3d.scene||!window.THREE)return;
+  const T=window.THREE;
+  desk3d.objects.forEach(o=>{desk3d.scene.remove(o);o.geometry?.dispose();if(o.material?.map)o.material.map.dispose();o.material?.dispose();});
+  desk3d.objects=[];
+  deskNotes.forEach((note,i)=>{
+    const canvas=document.createElement('canvas');canvas.width=640;canvas.height=420;
+    const ctx=canvas.getContext('2d');
+    const base=note.color||'#e4d19d';
+    ctx.fillStyle='#111b17';ctx.fillRect(0,0,640,420);
+    ctx.fillStyle=base;ctx.fillRect(12,12,616,396);
+    ctx.fillStyle='#273027';ctx.fillRect(12,12,616,64);
+    ctx.fillStyle='#e7f2e9';ctx.font='bold 30px Arial';
+    ctx.fillText(String(note.title||'NOTE').slice(0,34),34,54);
+    ctx.fillStyle='#263026';ctx.font='23px Arial';
+    const words=String(note.body||'').split(/\s+/);let lineText='',y=122;
+    for(const word of words){
+      const test=lineText+word+' ';
+      if(ctx.measureText(test).width>550){ctx.fillText(lineText,34,y);lineText=word+' ';y+=31;if(y>350)break;}
+      else lineText=test;
+    }
+    if(lineText&&y<370)ctx.fillText(lineText,34,y);
+    ctx.fillStyle='#354a3c';ctx.font='bold 15px Arial';
+    ctx.fillText(note.pinned?'ÉPINGLÉ · BUREAU LSF':'NOTE DE TRAVAIL',34,382);
+    const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+    const material=new T.MeshStandardMaterial({map:texture,roughness:.78,side:T.DoubleSide});
+    const mesh=new T.Mesh(new T.PlaneGeometry(1.8,1.18),material);
+    mesh.position.set(-4.4+(i%5)*2.2,5.35-Math.floor(i/5)*1.42,-11.42);
+    mesh.userData.noteId=note.id;
+    desk3d.scene.add(mesh);desk3d.objects.push(mesh);
+  });
+}
+
 function resizeDesk3D(){if(!desk3d.renderer||!desk3d.host)return;const w=desk3d.host.clientWidth,h=desk3d.host.clientHeight;desk3d.camera.aspect=w/h;desk3d.camera.updateProjectionMatrix();desk3d.renderer.setSize(w,h);}
 function stopDesk3D(){if(desk3d.renderer){cancelAnimationFrame(desk3d.raf);if(document.pointerLockElement===desk3d.renderer.domElement)document.exitPointerLock?.();document.removeEventListener('pointerlockchange',desk3d.changeHandler);document.removeEventListener('mousemove',desk3d.moveHandler);document.removeEventListener('keydown',desk3d.keyDown);document.removeEventListener('keyup',desk3d.keyUp);desk3d.renderer.dispose();desk3d.renderer.domElement.remove();desk3d.renderer=null;desk3d.scene=null;desk3d.camera=null;desk3d.objects=[];}}
 window.addEventListener('resize',()=>{if(desk3d.renderer)resizeDesk3D();});
