@@ -527,6 +527,19 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 }
 @media(prefers-reduced-motion:reduce){.nav-btn,.desk-workspaces button,.desk-modes button,.desk-tools button{transition:none}}
 
+
+/* LSF COMMAND CENTER — refonte du bureau personnel */
+.lsf-command-center{--cc-bg:#09110e;--cc-panel:#101b16;--cc-panel2:#14231b;--cc-line:#344b3b;--cc-olive:#82945c;--cc-lime:#b2c879;--cc-text:#e2eadb;--cc-muted:#8fa18d;background:linear-gradient(145deg,#0d1711,#080e0b 70%);border:1px solid #435640;border-radius:18px;overflow:hidden;box-shadow:0 24px 65px #0008;color:var(--cc-text);}
+.cc-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;background:linear-gradient(110deg,#1d2b1d,#101b15 60%,#26321e);border-bottom:1px solid #536443;}
+.cc-brand{display:flex;align-items:center;gap:13px}.cc-insignia{width:48px;height:48px;display:grid;place-items:center;border:2px solid #9aab70;border-radius:8px;color:#d9e8a9;font-weight:1000;letter-spacing:1px;background:linear-gradient(145deg,#38472b,#172218);box-shadow:inset 0 0 14px #b6d27c25}.cc-brand small,.cc-overview small,.cc-workbar small{display:block;color:#a0b18b;font-size:9px;letter-spacing:1.6px;font-weight:800}.cc-brand strong{display:block;margin-top:5px;font-size:14px;letter-spacing:1.2px}.cc-live{display:flex;align-items:center;gap:10px;color:#b5c5a6;font-size:10px;letter-spacing:1px}.cc-live b{padding:7px 9px;border:1px solid #526448;border-radius:6px;color:#e0e9c6;font-variant-numeric:tabular-nums}.cc-live-dot{width:8px;height:8px;border-radius:50%;background:#a6cf69;box-shadow:0 0 12px #a6cf69;animation:ccPulse 2s infinite}@keyframes ccPulse{50%{opacity:.35;box-shadow:0 0 2px #a6cf69}}
+.cc-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#344533;border-bottom:1px solid #344533}.cc-overview>div{padding:13px 17px;background:#101a13}.cc-overview strong{display:block;margin-top:5px;font-size:13px;letter-spacing:.7px;color:#e2eacb;overflow-wrap:anywhere}
+.cc-main{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:690px}.cc-sidebar{padding:14px 10px;background:#0b130e;border-right:1px solid #354636}.cc-side-label{padding:13px 10px 6px;color:#819071;font-size:9px;font-weight:900;letter-spacing:1.5px}.cc-tool{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;margin:2px 0;border:1px solid transparent;border-radius:7px;background:transparent;color:#b8c5b1;text-align:left;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}.cc-tool span{width:18px;text-align:center;color:#a8bd79;font-size:16px}.cc-tool:hover,.cc-tool.active{border-color:#536648;background:linear-gradient(90deg,#2b3a26,#18251a);color:#eff6dc}.cc-tool.active{box-shadow:inset 3px 0 #b5ce78}
+.cc-workspace{min-width:0;padding:16px;background:radial-gradient(ellipse at 75% 0%,#53683b12,transparent 45%),#0c1510}.cc-workbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 14px;border-bottom:1px solid #344433}.cc-workbar strong{display:block;margin-top:5px;font-size:17px;letter-spacing:1.3px}.cc-work-actions{display:flex;gap:6px;flex-wrap:wrap}.cc-work-actions button{padding:8px 10px;border:1px solid #45583c;border-radius:6px;background:#17231a;color:#c5d2b6;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer}.cc-work-actions button:hover{border-color:#b2c879;color:#f0f5dd}.cc-work-actions .cc-briefing{background:#667847;border-color:#a4b777;color:#fff}
+.cc-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:17px 0}.cc-launch-card{position:relative;min-height:145px;padding:15px;text-align:left;border:1px solid #3a4b36;border-radius:10px;background:linear-gradient(145deg,#1a291c,#101a14);color:#e2e9d8;cursor:pointer;overflow:hidden;transition:.2s}.cc-launch-card:after{content:"";position:absolute;right:-20px;bottom:-45px;width:110px;height:110px;border:1px solid #a7c16a25;border-radius:50%;box-shadow:0 0 0 15px #a7c16a08,0 0 0 30px #a7c16a05}.cc-launch-card:hover{transform:translateY(-3px);border-color:#9caf6a;box-shadow:0 12px 25px #0005}.cc-launch-card>span{display:block;margin-bottom:10px;color:#c2d78a;font-size:24px}.cc-launch-card small{display:block;color:#91a17d;font-size:8px;letter-spacing:1.4px}.cc-launch-card strong{display:block;margin:5px 0;font-size:13px;letter-spacing:1px}.cc-launch-card em{font-size:10px;color:#9dad9a;font-style:normal}.cc-card-map{background:linear-gradient(145deg,#263a26,#111d16)}
+.cc-window-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0}.cc-window{min-width:0;border:1px solid #45563d;border-radius:9px;background:#111c15;box-shadow:0 12px 24px #0004;overflow:hidden;resize:both}.cc-window.cc-window-wide{grid-column:1/-1}.cc-window-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:linear-gradient(90deg,#263622,#17231a);border-bottom:1px solid #45563d;cursor:grab;user-select:none}.cc-window-head strong{font-size:10px;letter-spacing:1px}.cc-window-head button{border:0;background:transparent;color:#c9d6b7;font-size:15px;cursor:pointer}.cc-window-body{padding:13px;color:#c7d2c0;font-size:12px;min-height:90px}.cc-window-body input,.cc-window-body textarea,.cc-window-body select{width:100%;padding:9px;margin:4px 0 8px;border:1px solid #46573e;border-radius:6px;background:#09120d;color:#e3eadc}.cc-window-body textarea{min-height:80px;resize:vertical}.cc-action{padding:8px 11px;border:1px solid #81965d;border-radius:6px;background:#40532e;color:#f0f5df;font-size:10px;font-weight:900;cursor:pointer}.cc-list{display:grid;gap:7px}.cc-list-item{padding:9px;border:1px solid #344634;border-radius:6px;background:#0d1710}.cc-list-item strong{display:block;color:#e1e9d6}.cc-list-item small{color:#8fa18a}.cc-muted{color:#8fa18a;font-size:10px}.cc-empty{padding:18px;text-align:center;color:#8fa18a;border:1px dashed #46563e;border-radius:7px}.cc-statusline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 2px 0;border-top:1px solid #344433;color:#81917b;font-size:8px;letter-spacing:1px}.cc-footnote{padding:10px 15px;background:#080e0a;border-top:1px solid #344533;color:#788b70;font-size:8px;letter-spacing:1.1px;text-align:right}.cc-mobile-nav{display:none}.cc-canvas{display:block;width:100%;height:280px;background-color:#0a150e;background-image:linear-gradient(#8ca87518 1px,transparent 1px),linear-gradient(90deg,#8ca87518 1px,transparent 1px);background-size:24px 24px;border:1px solid #43563c;border-radius:7px;touch-action:pan-y}.cc-briefing-on .cc-sidebar,.cc-briefing-on .cc-work-actions,.cc-briefing-on .cc-mobile-nav{display:none!important}.cc-briefing-on .cc-main{grid-template-columns:1fr}.cc-briefing-on .cc-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-legacy-desk{display:none!important}.cc-legacy-desk.cc-legacy-visible{display:block!important;margin-top:16px}.cc-legacy-return{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:12px;border:1px solid #40563b;border-radius:9px;background:#0b1710;color:#dce8c9;font-size:10px;letter-spacing:1px}.cc-legacy-visible .desk-workspaces{display:none!important}
+@media(max-width:900px){.cc-main{grid-template-columns:185px minmax(0,1fr)}.cc-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-workbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){.lsf-command-center{border-radius:12px}.cc-header{align-items:flex-start;flex-direction:column;padding:13px}.cc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-overview>div{padding:10px}.cc-main{display:block;min-height:0}.cc-sidebar{display:none}.cc-workspace{padding:11px}.cc-workbar strong{font-size:14px}.cc-work-actions{width:100%}.cc-work-actions button{flex:1}.cc-overview-grid{gap:8px;padding:12px 0}.cc-launch-card{min-height:120px;padding:11px}.cc-window-area{grid-template-columns:1fr}.cc-window.cc-window-wide{grid-column:auto}.cc-window{resize:none}.cc-mobile-nav{position:sticky;bottom:0;z-index:10;display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#0b130ef2;border-top:1px solid #45563d}.cc-mobile-nav button{display:grid;gap:3px;justify-items:center;border:0;background:transparent;color:#c4d2b2;font-size:17px}.cc-mobile-nav small{font-size:8px}.cc-statusline{font-size:7px}.cc-footnote{text-align:center;line-height:1.5}}
+
 </style>
 </head>
 
@@ -698,9 +711,60 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         <div class="page-head">
           <div class="eyebrow">LSF <span class="slash">/</span> ESPACE PRIVILÉGIÉ</div>
           <h1>Bureau central</h1>
-          <p>Un espace commun pour le commandement et un espace privé strictement personnel pour chaque utilisateur autorisé.</p>
+          <p>Ton poste personnel : outils, fenêtres et dispositions sont organisés selon ton compte LSF.</p>
         </div>
-        <div class="command-desk">
+        <div id="lsfCommandCenter" class="lsf-command-center">
+          <header class="cc-header">
+            <div class="cc-brand"><span class="cc-insignia">LSF</span><div><small>CENTRE DE COMMANDEMENT</small><strong>POSTE DE CONTRÔLE PERSONNEL</strong></div></div>
+            <div class="cc-live"><span class="cc-live-dot"></span><span id="ccConnection">SESSION ACTIVE</span><b id="ccClock">--:--:--</b></div>
+          </header>
+          <div class="cc-overview">
+            <div><small>IDENTIFIANT DU POSTE</small><strong id="ccMemberName">MEMBRE LSF</strong></div>
+            <div><small>PROFIL D'ACCÈS</small><strong id="ccRoleName">MEMBRE</strong></div>
+            <div><small>EFFECTIFS RÉPERTORIÉS</small><strong id="ccMemberCount">—</strong></div>
+            <div><small>ALERTES PERSONNELLES</small><strong id="ccAlertCount">0</strong></div>
+          </div>
+          <div class="cc-main">
+            <aside class="cc-sidebar">
+              <div class="cc-side-label">NAVIGATION</div>
+              <button class="cc-tool active" data-tool="overview" onclick="ccOpenTool('overview')"><span>▦</span>Vue générale</button>
+              <div class="cc-side-label">OPÉRATIONS</div>
+              <button class="cc-tool" data-tool="map" onclick="ccOpenTool('map')"><span>⌖</span>Plan tactique</button>
+              <button class="cc-tool" data-tool="dossiers" onclick="ccOpenTool('dossiers')"><span>▤</span>Dossiers</button>
+              <button class="cc-tool" data-tool="missions" onclick="ccOpenTool('missions')"><span>◈</span>Missions</button>
+              <div class="cc-side-label">PERSONNEL</div>
+              <button class="cc-tool" data-tool="communications" onclick="ccOpenTool('communications')"><span>◉</span>Communications</button>
+              <button class="cc-tool" data-tool="effectifs" onclick="ccOpenTool('effectifs')"><span>♙</span>Effectifs</button>
+              <button class="cc-tool" data-tool="grades" onclick="ccOpenTool('grades')"><span>▥</span>Tableau des grades</button>
+              <button class="cc-tool" data-tool="alerts" onclick="ccOpenTool('alerts')"><span>⚑</span>Centre d'alertes</button>
+              <div class="cc-side-label">OUTILS PERSONNELS</div>
+              <button class="cc-tool" data-tool="whiteboard" onclick="ccOpenTool('whiteboard')"><span>✎</span>Tableau blanc</button>
+              <button class="cc-tool" data-tool="tasks" onclick="ccOpenTool('tasks')"><span>☑</span>Liste de tâches</button><button class="cc-tool" onclick="ccShowLegacyDesk()"><span>▧</span>Notes et bureau 3D</button>
+              <button class="cc-tool" data-tool="calculator" onclick="ccOpenTool('calculator')"><span>＋</span>Calculatrice</button>
+              <button class="cc-tool" data-tool="worldclock" onclick="ccOpenTool('worldclock')"><span>◷</span>Horloge mondiale</button>
+              <div class="cc-side-label">SYSTÈME</div>
+              <button class="cc-tool" data-tool="journal" onclick="ccOpenTool('journal')"><span>≡</span>Journal d'activité</button>
+              <button class="cc-tool" data-tool="system" onclick="ccOpenTool('system')"><span>⌁</span>Surveillance système</button>
+            </aside>
+            <section class="cc-workspace">
+              <div class="cc-workbar"><div><small>ESPACE DE TRAVAIL / <b id="ccWorkspaceLabel">VUE GÉNÉRALE</b></small><strong>TABLE DE CONTRÔLE</strong></div><div class="cc-work-actions"><button onclick="ccOpenTool('overview')">ACCUEIL</button><button onclick="ccSaveLayout()">SAUVEGARDER</button><button onclick="ccResetLayout()">RÉINITIALISER</button><button class="cc-briefing" onclick="ccToggleBriefing()">MODE BRIEFING</button></div></div>
+              <div id="ccOverview" class="cc-overview-grid">
+                <button class="cc-launch-card cc-card-map" onclick="ccOpenTool('map')"><span>⌖</span><small>OPÉRATIONS</small><strong>PLAN TACTIQUE</strong><em>Table de situation libre</em></button>
+                <button class="cc-launch-card" onclick="ccOpenTool('missions')"><span>◈</span><small>OPÉRATIONS</small><strong>MISSIONS</strong><em>Suivi des objectifs personnels</em></button>
+                <button class="cc-launch-card" onclick="ccOpenTool('dossiers')"><span>▤</span><small>DOCUMENTATION</small><strong>DOSSIERS</strong><em>Classer les informations</em></button>
+                <button class="cc-launch-card" onclick="ccOpenTool('alerts')"><span>⚑</span><small>VIGILANCE</small><strong>ALERTES</strong><em>Centre de notifications</em></button>
+                <button class="cc-launch-card" onclick="ccOpenTool('effectifs')"><span>♙</span><small>PERSONNEL</small><strong>EFFECTIFS</strong><em>Annuaire LSF</em></button>
+                <button class="cc-launch-card" onclick="ccOpenTool('whiteboard')"><span>✎</span><small>OUTILS</small><strong>TABLEAU BLANC</strong><em>Zone de dessin personnelle</em></button>
+              </div>
+              <div id="ccWindowArea" class="cc-window-area" aria-live="polite"></div>
+              <div class="cc-statusline"><span>● POSTE PERSONNEL</span><span>DONNÉES LOCALES SUR CET APPAREIL</span><span id="ccSaveState">DISPOSITION NON MODIFIÉE</span></div>
+            </section>
+          </div>
+          <div class="cc-mobile-nav"><button onclick="ccOpenTool('overview')">⌂<small>Accueil</small></button><button onclick="ccOpenTool('map')">⌖<small>Plan</small></button><button onclick="ccOpenTool('missions')">◈<small>Missions</small></button><button onclick="ccOpenTool('alerts')">⚑<small>Alertes</small></button><button onclick="ccOpenTool('tasks')">☑<small>Tâches</small></button></div>
+          <div class="cc-footnote">LSF // ESPACE PERSONNEL — LES OUTILS ADMINISTRATIFS ET TECHNIQUES SONT LIMITÉS PAR LE RÔLE DU COMPTE.</div>
+        </div>
+        <div class="command-desk cc-legacy-desk" id="ccLegacyDesk">
+          <div class="cc-legacy-return"><strong>OUTILS HISTORIQUES CONSERVÉS</strong><button class="cc-action" onclick="ccHideLegacyDesk()">RETOUR AU NOUVEAU BUREAU</button></div>
           <div class="desk-top">
             <div><small>LSF // CENTRE DE TRAVAIL</small><strong id="deskWorkspaceTitle">BUREAU COMMUN</strong></div>
             <div class="desk-status" id="deskSyncStatus">● SYNCHRONISATION</div>
@@ -1126,13 +1190,13 @@ async function initializeApp(){
     isAdmin=currentRole==="admin"||currentRole==="developer";
     isDeveloper=currentRole==="developer";
 
-    // Le bureau est réservé aux développeurs et au titulaire actif du DELTA 1.
+    // Le bureau personnel est accessible aux comptes LSF actifs.
+    // Les outils sensibles restent filtrés selon les rôles member / admin / developer.
     const {data:deskProfile,error:deskProfileError}=await db.from("alsf_members")
-      .select("grade_category,grade_number,is_active")
+      .select("is_active")
       .eq("user_id",currentMemberId).maybeSingle();
-    if(deskProfileError)console.warn("Vérification du DELTA 1 impossible :",deskProfileError.message);
-    isDeltaOne=!!deskProfile&&deskProfile.is_active===true&&deskProfile.grade_category==="DELTA"&&Number(deskProfile.grade_number)===1;
-    canUseCommandDesk=isDeveloper||isDeltaOne;
+    if(deskProfileError)console.warn("Vérification du profil du bureau impossible :",deskProfileError.message);
+    canUseCommandDesk=!!currentMemberId&&!!deskProfile&&deskProfile.is_active===true&&["member","admin","developer"].includes(currentRole);
 
     const application=await loadCurrentApplication();
 
@@ -1170,7 +1234,7 @@ async function initializeApp(){
     updateAccessUI();
     const deskNav=document.getElementById("commandDeskNav");
     if(deskNav)deskNav.classList.toggle("hidden",!canUseCommandDesk);
-    if(canUseCommandDesk){initDeskBoard();loadDeskNotes();}
+    if(canUseCommandDesk){initDeskBoard();loadDeskNotes();ccInit();}
 
     const banner=document.getElementById("applicationStatusBanner");
     if(application&&application.status==="accepted"&&!isAdmin){
@@ -1184,6 +1248,7 @@ async function initializeApp(){
       await loadMembers();
       renderMembers();
       await initializeCommunications();
+      if(canUseCommandDesk)ccInit();
     }catch(error){
       console.error("Chargement des membres impossible :",error);
       document.getElementById("memberList").innerHTML=
@@ -1208,7 +1273,7 @@ function startAccountRealtimeSync(){
   if(!isReady||!currentMemberId)return;
   if(accountRealtimeChannel)db.removeChannel(accountRealtimeChannel);
   accountRealtimeChannel=db.channel("lsf-account-sync-"+currentMemberId)
-    .on("postgres_changes",{event:"*",schema:"public",table:"alsf_members",filter:"user_id=eq."+currentMemberId},async()=>{try{await loadMembers();renderMembers();renderStats();}catch(error){console.warn("Actualisation du profil impossible :",error.message);}})
+    .on("postgres_changes",{event:"*",schema:"public",table:"alsf_members",filter:"user_id=eq."+currentMemberId},async()=>{try{await loadMembers();renderMembers();renderStats();const ccCount=document.getElementById("ccMemberCount");if(ccCount)ccCount.textContent=String(members.length); }catch(error){console.warn("Actualisation du profil impossible :",error.message);}})
     .on("postgres_changes",{event:"*",schema:"public",table:"lsf_directory_members"},async()=>{try{await loadMembers();renderMembers();renderStats();}catch(error){console.warn("Actualisation des effectifs impossible :",error.message);}})
     .on("postgres_changes",{event:"*",schema:"public",table:"lsf_chat_group_members"},()=>initializeCommunications())
     .on("postgres_changes",{event:"*",schema:"public",table:"lsf_chat_groups"},()=>initializeCommunications())
@@ -1468,8 +1533,8 @@ function updateAccessUI(){
 /* NAVIGATION */
 function showPage(page){
   if(!isReady)return;
-  if(page==="commandDesk"&&!canUseCommandDesk)return alert("Accès réservé au DELTA 1 et aux développeurs.");
-  if(page==="commandDesk"){initDeskBoard();loadDeskNotes();}
+  if(page==="commandDesk"&&!canUseCommandDesk)return alert("Le bureau nécessite un compte LSF actif.");
+  if(page==="commandDesk"){initDeskBoard();loadDeskNotes();ccInit();}
   const selected=document.getElementById(page);
   if(!selected)return;
   document.querySelectorAll("main > section").forEach(section=>section.classList.add("hidden"));
@@ -1593,7 +1658,7 @@ function rankClass(category){return category.toLowerCase()}
 function formatRank(member){return CATEGORY_LABELS[member.category]+" "+member.number}
 
 /* BUREAU CENTRAL LSF — stockage Supabase et espaces isolés */
-let deskWorkspace='shared';
+let deskWorkspace='private';
 let deskMode='board';
 let deskView={x:0,y:0,scale:1};
 let deskDragging=null;
@@ -3072,6 +3137,63 @@ async function deleteForumPost(id){
 async function publishForumPost(){if(!isAdmin)return alert("Publication réservée aux administrateurs et développeurs.");const title=document.getElementById("forumTitleInput").value.trim(),body=document.getElementById("forumBodyInput").value.trim();if(title.length<3||body.length<5)return alert("Ajoute un titre et un contenu plus complet.");
   try{const {error}=await db.from("lsf_forum_posts").insert({title,body,author_id:currentMemberId,author_name:commAuthorName,author_role:isDeveloper?"DÉVELOPPEUR":"ADMINISTRATEUR"});if(error)throw error;document.getElementById("forumTitleInput").value="";document.getElementById("forumBodyInput").value="";await loadForumPosts();alert("Publication mise en ligne.");}catch(error){alert("Publication impossible : "+error.message)}
 }
+
+
+/* LSF COMMAND CENTER — outils personnels et dispositions par membre */
+const CC_TOOL_NAMES={overview:'VUE GÉNÉRALE',map:'PLAN TACTIQUE',dossiers:'DOSSIERS',missions:'MISSIONS',communications:'COMMUNICATIONS',effectifs:'EFFECTIFS',grades:'TABLEAU DES GRADES',alerts:'CENTRE D’ALERTES',whiteboard:'TABLEAU BLANC',tasks:'LISTE DE TÂCHES',calculator:'CALCULATRICE',worldclock:'HORLOGE MONDIALE',journal:'JOURNAL D’ACTIVITÉ',system:'SURVEILLANCE SYSTÈME'};
+let ccState={windows:[],layout:{},data:{dossiers:[],missions:[],alerts:[],tasks:[],markers:[],journal:[]},briefing:false,z:10};
+function ccKey(){return 'lsf_command_center_'+String(currentMemberId||'guest');}
+function ccLoad(){try{const saved=JSON.parse(localStorage.getItem(ccKey())||'{}');ccState.data={...ccState.data,...(saved.data||{})};ccState.windows=saved.windows||[];ccState.layout=saved.layout||{};}catch(e){console.warn('Chargement du poste personnel impossible',e);}}
+function ccPersist(){try{localStorage.setItem(ccKey(),JSON.stringify({data:ccState.data,windows:ccState.windows,layout:ccState.layout}));const s=document.getElementById('ccSaveState');if(s)s.textContent='DISPOSITION SAUVEGARDÉE LOCALEMENT';}catch(e){const s=document.getElementById('ccSaveState');if(s)s.textContent='SAUVEGARDE IMPOSSIBLE';}}
+function ccLog(message){ccState.data.journal.unshift({message,at:new Date().toISOString()});ccState.data.journal=ccState.data.journal.slice(0,60);ccPersist();}
+function ccRoleAllowed(tool){if(tool==='system')return isAdmin||isDeveloper;if(tool==='grades')return !!currentMemberId;if(tool==='effectifs')return !!currentMemberId;if(tool==='communications')return !!currentMemberId;return !!currentMemberId;}
+function ccInit(){if(!document.getElementById('lsfCommandCenter')||!currentMemberId)return;if(document.getElementById('lsfCommandCenter').dataset.initialized==='1'){const count=document.getElementById('ccMemberCount');if(count)count.textContent=String(members.length||0);const nm=document.getElementById('ccMemberName');if(nm)nm.textContent=(commAuthorName||currentMemberName||'MEMBRE LSF').toUpperCase();const ml=document.querySelector('[data-cc-window="effectifs"] #ccMembersList');if(ml)ml.innerHTML=ccMembersHTML(document.getElementById('ccMemberSearch')?.value||'');const gr=document.querySelector('[data-cc-window="grades"] .cc-window-body .cc-list');if(gr)gr.innerHTML=ccGradeHTML();return;}document.getElementById('lsfCommandCenter').dataset.initialized='1';ccLoad();const name=document.getElementById('ccMemberName');if(name)name.textContent=(commAuthorName||currentMemberName||'MEMBRE LSF').trim().toUpperCase();const role=document.getElementById('ccRoleName');if(role)role.textContent=(currentRole||'member').toUpperCase();const count=document.getElementById('ccMemberCount');if(count)count.textContent=String(members.length||0);ccUpdateClock();if(!ccState.windows.length)ccOpenTool('overview');else ccRenderSavedWindows();ccRefreshAlertCount();}
+function ccUpdateClock(){const el=document.getElementById('ccClock');if(el)el.textContent=new Date().toLocaleTimeString('fr-FR',{hour12:false});}
+setInterval(ccUpdateClock,1000);
+function ccOpenTool(tool){if(!ccRoleAllowed(tool)){alert('Cet outil n’est pas disponible pour le rôle de ton compte.');return;}if(tool==='overview'){document.getElementById('ccOverview').classList.remove('hidden');document.getElementById('ccWindowArea').innerHTML='';ccState.windows=[];ccPersist();document.getElementById('ccWorkspaceLabel').textContent=CC_TOOL_NAMES.overview;document.querySelectorAll('.cc-tool').forEach(b=>b.classList.toggle('active',b.dataset.tool==='overview'));return;}document.getElementById('ccOverview').classList.add('hidden');const area=document.getElementById('ccWindowArea');let existing=area.querySelector('[data-cc-window="'+tool+'"]');if(existing){existing.style.zIndex=++ccState.z;return;}const win=document.createElement('article');win.className='cc-window'+(['map','whiteboard','effectifs','grades','system'].includes(tool)?' cc-window-wide':'');win.dataset.ccWindow=tool;win.style.zIndex=++ccState.z;win.innerHTML='<div class="cc-window-head"><strong>'+CC_TOOL_NAMES[tool]+'</strong><button type="button" aria-label="Fermer" onclick="ccCloseTool(\''+tool+'\')">×</button></div><div class="cc-window-body">'+ccToolContent(tool)+'</div>';area.appendChild(win);if(ccState.layout[tool]){win.style.transform=ccState.layout[tool].transform||'';if(ccState.layout[tool].width)win.style.width=ccState.layout[tool].width;if(ccState.layout[tool].height)win.style.height=ccState.layout[tool].height;}ccMakeDraggable(win);document.getElementById('ccWorkspaceLabel').textContent=CC_TOOL_NAMES[tool];document.querySelectorAll('.cc-tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));ccLog('Ouverture : '+CC_TOOL_NAMES[tool]);ccAfterOpen(tool,win);}
+function ccCloseTool(tool){document.querySelector('[data-cc-window="'+tool+'"]')?.remove();ccState.windows=ccState.windows.filter(x=>x!==tool);ccPersist();}
+function ccMakeDraggable(win){const bar=win.querySelector('.cc-window-head');bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||window.matchMedia('(max-width:650px)').matches)return;const startX=e.clientX,startY=e.clientY,tool=win.dataset.ccWindow,old=ccState.layout[tool]||{},baseX=Number(old.x)||0,baseY=Number(old.y)||0;const move=ev=>{win.style.position='relative';win.style.transform='translate('+(baseX+ev.clientX-startX)+'px,'+(baseY+ev.clientY-startY)+'px)';};const up=ev=>{window.removeEventListener('pointermove',move);ccState.layout[tool]={x:baseX+((ev?.clientX??startX)-startX),y:baseY+((ev?.clientY??startY)-startY),transform:win.style.transform,width:win.style.width,height:win.style.height};ccPersist();};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});});}
+function ccToolContent(tool){const d=ccState.data;switch(tool){case'map':return '<p class="cc-muted">PLAN LIBRE PERSONNEL — clique dans la zone pour placer un repère. Les repères restent sur cet appareil.</p><canvas id="ccTacticalCanvas" class="cc-canvas" width="1000" height="500"></canvas><p><input id="ccMarkerName" placeholder="Nom du repère"><button class="cc-action" onclick="ccAddMarker()">AJOUTER UN REPÈRE</button> <button class="cc-action" onclick="ccClearMarkers()">EFFACER MES REPÈRES</button></p><div id="ccMarkerList" class="cc-list"></div>';
+case'dossiers':return '<p class="cc-muted">Dossiers personnels, privés à ce poste.</p><input id="ccNewTitle" placeholder="Titre du dossier"><textarea id="ccNewBody" placeholder="Description / informations"></textarea><button class="cc-action" onclick="ccAddRecord(\'dossiers\')">CRÉER LE DOSSIER</button><div class="cc-list" style="margin-top:12px">'+ccRecordList('dossiers')+'</div>';
+case'missions':return '<p class="cc-muted">Suivi personnel des missions et objectifs.</p><input id="ccNewTitle" placeholder="Nom de la mission"><textarea id="ccNewBody" placeholder="Objectif / étapes"></textarea><button class="cc-action" onclick="ccAddRecord(\'missions\')">CRÉER LA MISSION</button><div class="cc-list" style="margin-top:12px">'+ccRecordList('missions')+'</div>';
+case'communications':return '<p>Accès au système de communications LSF existant.</p><button class="cc-action" onclick="showPage(\'chat\')">OUVRIR LES COMMUNICATIONS LSF</button><p class="cc-muted">Les messages restent gérés par le module officiel de messagerie et ses permissions.</p>';
+case'effectifs':return '<p class="cc-muted">Annuaire officiel des membres LSF.</p><input id="ccMemberSearch" placeholder="Rechercher un membre…" oninput="ccFilterMembers()"><div id="ccMembersList" class="cc-list">'+ccMembersHTML('')+'</div>';
+case'grades':return '<p class="cc-muted">Hiérarchie des grades enregistrés dans l’annuaire LSF.</p><div class="cc-list">'+ccGradeHTML()+'</div>';
+case'alerts':return '<p class="cc-muted">Centre d’alertes personnel. Ces alertes ne sont pas diffusées aux autres membres.</p><input id="ccNewTitle" placeholder="Titre de l’alerte"><textarea id="ccNewBody" placeholder="Détails"></textarea><select id="ccAlertLevel"><option>INFORMATION</option><option>ATTENTION</option><option>CRITIQUE</option></select><button class="cc-action" onclick="ccAddRecord(\'alerts\')">CRÉER UNE ALERTE</button><div class="cc-list" style="margin-top:12px">'+ccRecordList('alerts')+'</div>';
+case'whiteboard':return '<p class="cc-muted">Tableau blanc personnel. Dessine au doigt ou à la souris.</p><canvas id="ccWhiteboard" class="cc-canvas" width="1000" height="500" style="background-color:#f0f0e5;background-image:none"></canvas><p><button class="cc-action" onclick="ccClearWhiteboard()">EFFACER LE TABLEAU</button> <span class="cc-muted">Le dessin est temporaire dans cette session.</span></p>';
+case'tasks':return '<p class="cc-muted">Liste de tâches privée.</p><input id="ccTaskInput" placeholder="Nouvelle tâche"><button class="cc-action" onclick="ccAddTask()">AJOUTER</button><div class="cc-list" style="margin-top:12px">'+(d.tasks||[]).map((t,i)=>'<div class="cc-list-item"><label><input type="checkbox" '+(t.done?'checked':'')+' onchange="ccToggleTask('+i+')"> '+escapeHTML(t.title)+'</label></div>').join('')+'</div>';
+case'calculator':return '<input id="ccCalcInput" placeholder="Ex. (125 + 45) * 2" onkeydown="if(event.key===\'Enter\')ccCalculate()"><button class="cc-action" onclick="ccCalculate()">CALCULER</button><p id="ccCalcResult" class="cc-list-item">Résultat : —</p><p class="cc-muted">Calculatrice simple. Les expressions sont limitées aux opérations arithmétiques.</p>';
+case'worldclock':return '<div class="cc-list">'+['Paris','London','New York','Tokyo','Montréal'].map(city=>'<div class="cc-list-item"><strong>'+city+'</strong><span id="ccClock_'+city.replace(/[^a-z]/gi,'')+'">—</span></div>').join('')+'</div>';
+case'journal':return '<p class="cc-muted">Historique local des actions effectuées dans ton bureau personnel.</p><div class="cc-list">'+(d.journal||[]).map(x=>'<div class="cc-list-item"><strong>'+escapeHTML(x.message)+'</strong><small>'+new Date(x.at).toLocaleString('fr-FR')+'</small></div>').join('')+'</div>';
+case'system':return '<p class="cc-muted">Diagnostic de base du poste et des services accessibles depuis cette page.</p><div class="cc-list"><div class="cc-list-item"><strong>Session utilisateur</strong><small>'+(currentUser?'Authentifiée':'Non disponible')+'</small></div><div class="cc-list-item"><strong>Profil LSF</strong><small>'+escapeHTML(currentRole||'inconnu')+'</small></div><div class="cc-list-item"><strong>Connexion Supabase</strong><small>'+(isReady?'Application initialisée':'Initialisation incomplète')+'</small></div><div class="cc-list-item"><strong>Annuaire chargé</strong><small>'+members.length+' membre(s)</small></div><div class="cc-list-item"><strong>Niveau technique</strong><small>'+(isDeveloper?'Développeur':isAdmin?'Administrateur':'Accès membre')+'</small></div></div>';
+default:return '<div class="cc-empty">Outil non disponible.</div>';}}
+function ccRecordList(type){return (ccState.data[type]||[]).map((x,i)=>'<div class="cc-list-item"><strong>'+escapeHTML(x.title)+'</strong><small>'+escapeHTML(x.level||x.status||'ENREGISTRÉ')+'</small><p>'+escapeHTML(x.body||'')+'</p><button class="cc-action" onclick="ccDeleteRecord(\''+type+'\','+i+')">SUPPRIMER</button></div>').join('')||'<div class="cc-empty">Aucun élément enregistré.</div>';}
+function ccAddRecord(type){const title=document.getElementById('ccNewTitle')?.value.trim(),body=document.getElementById('ccNewBody')?.value.trim()||'';if(!title)return alert('Indique un titre.');const item={title,body,at:new Date().toISOString()};if(type==='alerts')item.level=document.getElementById('ccAlertLevel')?.value;ccState.data[type].unshift(item);ccPersist();ccLog('Création '+(type==='missions'?'mission':type==='dossiers'?'dossier':'alerte')+' : '+title);ccRefreshTool(type);ccRefreshAlertCount();}
+function ccDeleteRecord(type,i){ccState.data[type].splice(i,1);ccPersist();ccRefreshTool(type);ccRefreshAlertCount();}
+function ccRefreshTool(type){const old=document.querySelector('[data-cc-window="'+type+'"]');if(old){const body=old.querySelector('.cc-window-body');if(type==='dossiers'||type==='missions'||type==='alerts'){const list=body.querySelector('.cc-list');if(list)list.innerHTML=ccRecordList(type);}}}
+function ccRefreshAlertCount(){const el=document.getElementById('ccAlertCount');if(el)el.textContent=String((ccState.data.alerts||[]).length);}
+function ccAddTask(){const el=document.getElementById('ccTaskInput'),title=el?.value.trim();if(!title)return;ccState.data.tasks.unshift({title,done:false});ccPersist();ccLog('Ajout tâche : '+title);ccReopen('tasks');}
+function ccToggleTask(i){ccState.data.tasks[i].done=!ccState.data.tasks[i].done;ccPersist();}
+function ccCalculate(){const raw=document.getElementById('ccCalcInput').value.trim();const out=document.getElementById('ccCalcResult');if(!/^[0-9+\-*/().%\s]+$/.test(raw)){out.textContent='Expression invalide';return;}try{const result=Function('"use strict";return ('+raw+')')();out.textContent='Résultat : '+(Number.isFinite(result)?result:'Erreur');}catch(e){out.textContent='Expression invalide';}}
+function ccMembersHTML(query){const q=query.toLowerCase();return (members||[]).filter(m=>(m.name||'').toLowerCase().includes(q)||String(m.category||'').toLowerCase().includes(q)).map(m=>'<div class="cc-list-item"><strong>'+escapeHTML(m.name)+'</strong><small>'+escapeHTML((m.category||'')+' '+(m.number||''))+'</small></div>').join('')||'<div class="cc-empty">Aucun membre trouvé.</div>';}
+function ccFilterMembers(){const el=document.getElementById('ccMembersList');if(el)el.innerHTML=ccMembersHTML(document.getElementById('ccMemberSearch').value);}
+function ccGradeHTML(){return ['ALPHA','BETA','GAMMA','DELTA'].map(g=>'<div class="cc-list-item"><strong>'+g+'</strong><small>'+members.filter(m=>m.category===g).sort((a,b)=>Number(a.number)-Number(b.number)).map(m=>escapeHTML(m.name)+' ('+g+' '+m.number+')').join(' · ')+'</small></div>').join('');}
+function ccAfterOpen(tool,win){if(tool==='map')ccDrawMap();if(tool==='whiteboard')ccInitWhiteboard();if(tool==='worldclock')ccUpdateWorldClocks();if(tool==='effectifs')ccFilterMembers();}
+function ccDrawMap(){const canvas=document.getElementById('ccTacticalCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#718a5c55';ctx.lineWidth=1;for(let x=0;x<canvas.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();}for(let y=0;y<canvas.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();}(ccState.data.markers||[]).forEach(m=>{ctx.fillStyle='#c1d47d';ctx.beginPath();ctx.arc(m.x,m.y,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e5ecd8';ctx.font='16px sans-serif';ctx.fillText(m.name,m.x+12,m.y+5);});canvas.onclick=e=>{const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;const name=document.getElementById('ccMarkerName')?.value.trim()||'REPÈRE';ccState.data.markers.push({x,y,name});ccPersist();ccDrawMap();};const list=document.getElementById('ccMarkerList');if(list)list.innerHTML=(ccState.data.markers||[]).map(m=>'<div class="cc-list-item">'+escapeHTML(m.name)+' — '+Math.round(m.x)+', '+Math.round(m.y)+'</div>').join('');}
+function ccAddMarker(){const canvas=document.getElementById('ccTacticalCanvas');if(!canvas)return;const name=document.getElementById('ccMarkerName')?.value.trim()||'REPÈRE';ccState.data.markers.push({x:canvas.width/2,y:canvas.height/2,name});ccPersist();ccDrawMap();}
+function ccClearMarkers(){ccState.data.markers=[];ccPersist();ccDrawMap();}
+function ccInitWhiteboard(){const c=document.getElementById('ccWhiteboard');if(!c||c.dataset.ready)return;c.dataset.ready='1';const ctx=c.getContext('2d');ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle='#283c2b';if(ccState.data.whiteboardData){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0);img.src=ccState.data.whiteboardData;}let down=false;c.addEventListener('pointerdown',e=>{down=true;const r=c.getBoundingClientRect();ctx.beginPath();ctx.moveTo((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height);});c.addEventListener('pointermove',e=>{if(!down)return;const r=c.getBoundingClientRect();ctx.lineTo((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height);ctx.stroke();});const finish=()=>{if(!down)return;down=false;ccState.data.whiteboardData=c.toDataURL('image/png');ccPersist();};['pointerup','pointerleave','pointercancel'].forEach(ev=>c.addEventListener(ev,finish));}
+function ccClearWhiteboard(){const c=document.getElementById('ccWhiteboard');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);ccState.data.whiteboardData='';ccPersist();}
+function ccUpdateWorldClocks(){['Paris','London','New York','Tokyo','Montréal'].forEach(city=>{const zones={Paris:'Europe/Paris',London:'Europe/London','New York':'America/New_York',Tokyo:'Asia/Tokyo','Montréal':'America/Montreal'};const el=document.getElementById('ccClock_'+city.replace(/[^a-z]/gi,''));if(el)el.textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:zones[city],dateStyle:'short',timeStyle:'medium'}).format(new Date());});}
+setInterval(()=>{if(document.querySelector('[data-cc-window="worldclock"]'))ccUpdateWorldClocks();},1000);
+function ccRenderSavedWindows(){const wins=ccState.windows.slice();ccState.windows=[];wins.forEach(item=>ccOpenTool(typeof item==='string'?item:item.tool));ccState.windows=wins.map(item=>typeof item==='string'?item:item.tool);ccPersist();}
+function ccSaveLayout(){const area=document.getElementById('ccWindowArea');ccState.windows=[...area.querySelectorAll('[data-cc-window]')].map(w=>{const t=w.dataset.ccWindow;ccState.layout[t]={...(ccState.layout[t]||{}),transform:w.style.transform||'',width:w.style.width||'',height:w.style.height||''};return t;});ccPersist();ccLog('Disposition sauvegardée');}
+function ccResetLayout(){if(!confirm('Réinitialiser la disposition de ton bureau ? Les données personnelles ne seront pas supprimées.'))return;ccState.windows=[];ccState.layout={};document.getElementById('ccWindowArea').innerHTML='';ccState.data.journal.unshift({message:'Disposition réinitialisée',at:new Date().toISOString()});ccPersist();document.getElementById('ccOverview').classList.remove('hidden');}
+function ccReopen(tool){const area=document.getElementById('ccWindowArea');area.querySelector('[data-cc-window="'+tool+'"]')?.remove();ccOpenTool(tool);}
+function ccShowLegacyDesk(){const old=document.getElementById('ccLegacyDesk');if(!old)return;old.classList.add('cc-legacy-visible');document.getElementById('deskWorkspaceTitle').textContent='MON ESPACE PRIVÉ';initDeskBoard();loadDeskNotes();old.scrollIntoView({behavior:'smooth',block:'start'});}
+function ccHideLegacyDesk(){document.getElementById('ccLegacyDesk')?.classList.remove('cc-legacy-visible');document.getElementById('lsfCommandCenter')?.scrollIntoView({behavior:'smooth',block:'start'});}
+function ccToggleBriefing(){ccState.briefing=!ccState.briefing;document.getElementById('lsfCommandCenter').classList.toggle('cc-briefing-on',ccState.briefing);document.getElementById('ccOverview').classList.remove('hidden');document.getElementById('ccWindowArea').innerHTML='';document.getElementById('ccWorkspaceLabel').textContent=ccState.briefing?'MODE BRIEFING':'VUE GÉNÉRALE';}
+
 
 /* SERVICE WORKER */
 if("serviceWorker" in navigator){
