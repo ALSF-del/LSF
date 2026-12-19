@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>ALSF | Centre de commandement</title>
+<title>LSF | Centre de commandement</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -91,7 +91,7 @@ h3{font-size:13px;margin:0}
 p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,38px);border:1px solid #43f0a54a;border-radius:22px;background:linear-gradient(120deg,#102a22f2 0%,#101e27f5 54%,#102330f2 100%);box-shadow:var(--shadow)}
 .hero:before{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-100px;top:-170px;border:1px solid #45d9f533;border-radius:50%;box-shadow:0 0 0 28px #45d9f508,0 0 0 58px #45d9f506}
-.hero:after{content:"ALSF";position:absolute;right:20px;bottom:-35px;z-index:-1;font-size:clamp(80px,15vw,170px);font-weight:1000;letter-spacing:-12px;color:#ffffff06;pointer-events:none}
+.hero:after{content:"LSF";position:absolute;right:20px;bottom:-35px;z-index:-1;font-size:clamp(80px,15vw,170px);font-weight:1000;letter-spacing:-12px;color:#ffffff06;pointer-events:none}
 .hero-copy{max-width:620px}
 .hero .intro{max-width:510px;margin-bottom:20px;font-size:14px}
 .tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #43f0a540;border-radius:7px;background:#43f0a510;color:#9af3c8;font-size:9px;font-weight:850;letter-spacing:1.4px}
@@ -301,14 +301,14 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 <div id="accessGate" class="access-gate">
   <div class="gate-card">
     <div class="gate-brand">
-      <div class="gate-logo">ALSF</div>
+      <div class="gate-logo">LSF</div>
       <div>
-        <div class="brand-name">ALSF</div>
+        <div class="brand-name">LSF</div>
         <div class="brand-sub">CENTRE DE COMMANDEMENT</div>
       </div>
     </div>
 
-    <div class="eyebrow">ALSF / CONTRÔLE D'ACCÈS</div>
+    <div class="eyebrow">LSF / CONTRÔLE D'ACCÈS</div>
     <h1 class="gate-title">Accès réservé.</h1>
     <p class="gate-description">Pour accéder au quartier général, tu dois déposer une candidature ou utiliser un code d'accès administrateur.</p>
 
@@ -324,7 +324,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       </div>
       <div class="field">
         <label for="applicationMotivation">MOTIVATION</label>
-        <textarea id="applicationMotivation" minlength="10" maxlength="2000" placeholder="Explique pourquoi tu souhaites rejoindre l'ALSF..."></textarea>
+        <textarea id="applicationMotivation" minlength="10" maxlength="2000" placeholder="Explique pourquoi tu souhaites rejoindre l'LSF..."></textarea>
       </div>
       <div class="field">
         <label for="applicationPhoto">PHOTO DE PROFIL (FACULTATIVE)</label>
@@ -376,7 +376,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       <div id="recoveryMessage" class="message" role="status"></div>
     </div>
 
-    <div class="gate-footer">ALSF // ACCÈS SÉCURISÉ</div>
+    <div class="gate-footer">LSF // ACCÈS SÉCURISÉ</div>
   </div>
 </div>
 
@@ -384,18 +384,18 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
-        <img src="./icon.svg" alt="ALSF" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="brand-fallback" style="display:none">ALSF</span>
+        <img src="./icon.svg" alt="LSF" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-fallback" style="display:none">LSF</span>
       </div>
       <div>
-        <div class="brand-name">ALSF</div>
+        <div class="brand-name">LSF</div>
         <div class="brand-sub">CENTRE DE COMMANDEMENT</div>
       </div>
     </div>
     <div class="top-actions">
       <div class="global-search"><input id="globalSearchInput" type="search" placeholder="Rechercher dans LSF…" autocomplete="off" oninput="runGlobalSearch(this.value)" onkeydown="if(event.key==='Escape')closeGlobalSearch()"><div id="globalSearchResults" class="search-results hidden"></div></div>
       <div class="system-state" id="connectionState"><span class="pulse"></span>CONNEXION…</div>
-      <button id="installButton" class="install-btn hidden" type="button">Installer ALSF</button>
+      <button id="installButton" class="install-btn hidden" type="button">Installer LSF</button>
     </div>
   </header>
 
@@ -410,7 +410,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-icon">♙</span>Effectifs</button>
         <button class="nav-btn" data-page="admin" onclick="showPage('admin')"><span class="nav-icon">⚙</span>Administration</button>
       </nav>
-      <div class="side-foot">ALSF // ACCÈS INTERNE<br>INTERFACE DE COMMANDEMENT</div>
+      <div class="side-foot">LSF // ACCÈS INTERNE<br>INTERFACE DE COMMANDEMENT</div>
     </aside>
 
     <main>
@@ -418,7 +418,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
       <section id="home" class="page">
         <div class="page-head">
-          <div class="eyebrow">ALSF <span class="slash">/</span> QG NUMÉRIQUE</div>
+          <div class="eyebrow">LSF <span class="slash">/</span> QG NUMÉRIQUE</div>
           <h1>Centre de commandement</h1>
           <p>Bienvenue dans l'interface centrale de l'Alliance.</p>
         </div>
@@ -426,7 +426,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <div class="hero-copy">
             <span class="tag">QUARTIER GÉNÉRAL EN LIGNE</span>
             <h1>Une Alliance.<br>Une seule direction.</h1>
-            <p class="intro">Retrouve les informations essentielles, consulte les effectifs et accède aux différents modules de l'ALSF depuis un seul espace.</p>
+            <p class="intro">Retrouve les informations essentielles, consulte les effectifs et accède aux différents modules de l'LSF depuis un seul espace.</p>
             <button class="primary-btn" onclick="showPage('members')">Consulter les effectifs ↗</button>
           </div>
         </div>
@@ -449,7 +449,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       <!-- CARTE STRATÉGIQUE -->
       <section id="map" class="page hidden">
         <div class="page-head">
-          <div class="eyebrow">ALSF <span class="slash">/</span> GÉOGRAPHIE</div>
+          <div class="eyebrow">LSF <span class="slash">/</span> GÉOGRAPHIE</div>
           <h1>Carte stratégique</h1>
           <p>Visualisation géographique du territoire, des membres et des zones de l'Alliance.</p>
         </div>
@@ -546,7 +546,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       </section>
 
       <section id="chat" class="page hidden">
-        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> RÉSEAU</div><h1>Communications</h1><p>Groupe général et espace réservé aux administrateurs et développeurs.</p></div>
+        <div class="page-head"><div class="eyebrow">LSF <span class="slash">/</span> RÉSEAU</div><h1>Communications</h1><p>Groupe général et espace réservé aux administrateurs et développeurs.</p></div>
         <div class="comm-tabs"><button id="chatTabButton" class="active" onclick="switchCommTab('chat')">MESSAGERIE</button><button id="forumTabButton" onclick="switchCommTab('forum')">FORUMS & PUBLICATIONS</button></div>
         <div id="chatWorkspace" class="comm-layout">
           <aside class="comm-sidebar"><div class="comm-sidebar-head"><strong>Discussions</strong><button class="comm-small-btn" type="button" onclick="togglePrivateChatForm()">＋ Nouvelle discussion privée</button></div><div id="privateChatForm" class="private-chat-form hidden"><label for="privateChatMember">CHOISIR UN MEMBRE</label><select id="privateChatMember"><option value="">Chargement des membres…</option></select><button class="comm-small-btn" type="button" id="createPrivateChatButton" onclick="createPrivateConversation()">Créer la conversation</button><button class="content-action" type="button" onclick="togglePrivateChatForm(false)">Annuler</button><div id="privateChatStatus" class="comm-muted" role="status"></div></div><div id="chatGroupList"><div class="comm-muted">Chargement des groupes…</div></div></aside>
@@ -567,7 +567,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       </section>
 
       <section id="members" class="page hidden">
-        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> PERSONNEL</div><h1>Gestion des effectifs</h1><p>Annuaire interne et organisation hiérarchique de l'Alliance.</p></div>
+        <div class="page-head"><div class="eyebrow">LSF <span class="slash">/</span> PERSONNEL</div><h1>Gestion des effectifs</h1><p>Annuaire interne et organisation hiérarchique de l'Alliance.</p></div>
         <div class="panel" id="recruitmentPanel">
           <div class="panel-head"><h2>Recrutement</h2><span class="panel-note">ADMINISTRATION</span></div>
           <p>Consulte les candidatures reçues et décide qui peut rejoindre l'Alliance.</p>
@@ -578,13 +578,13 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <div id="memberList"><div class="empty">Chargement des effectifs…</div></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h2>Hiérarchie ALSF</h2><span class="panel-note">DU PLUS ÉLEVÉ AU PLUS BAS</span></div>
+          <div class="panel-head"><h2>Hiérarchie LSF</h2><span class="panel-note">DU PLUS ÉLEVÉ AU PLUS BAS</span></div>
           <div id="rankList"></div>
         </div>
       </section>
 
       <section id="admin" class="page hidden">
-        <div class="page-head"><div class="eyebrow">ALSF <span class="slash">/</span> CONTRÔLE</div><h1>Administration</h1><p>Gestion des candidatures, des accès et des paramètres.</p></div>
+        <div class="page-head"><div class="eyebrow">LSF <span class="slash">/</span> CONTRÔLE</div><h1>Administration</h1><p>Gestion des candidatures, des accès et des paramètres.</p></div>
         <div class="panel"><h2>État de l'application</h2><div class="notice" id="adminStatusNotice">Connexion à Supabase en cours…</div></div>
 
         <div class="panel hidden" id="applicationsAdminPanel">
@@ -631,8 +631,8 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
 <div id="installHelp" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
   <div class="modal">
-    <div class="eyebrow">INSTALLATION ALSF</div>
-    <h2 id="installHelpTitle">Ajouter ALSF à l'écran d'accueil</h2>
+    <div class="eyebrow">INSTALLATION LSF</div>
+    <h2 id="installHelpTitle">Ajouter LSF à l'écran d'accueil</h2>
     <p id="installHelpText">Ouvre le menu de ton navigateur puis choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p>
     <div class="modal-actions"><button class="secondary-btn" onclick="closeInstallHelp()">Fermer</button></div>
   </div>
@@ -776,7 +776,7 @@ async function initializeApp(){
     if(applicationError)throw applicationError;
 
     const hasAccess=isAdmin||(application&&application.status==="accepted");
-    console.log("DIAGNOSTIC ALSF :",{
+    console.log("DIAGNOSTIC LSF :",{
       userId:currentUser.id,role:currentRole,isAdmin,
       applicationStatus:application?application.status:"aucune candidature",
       hasAccess
@@ -1638,7 +1638,7 @@ async function getSharingProfile(){
     .eq("is_active",true)
     .maybeSingle();
   if(error)throw error;
-  if(!data)throw new Error("Ton profil de membre actif est introuvable dans alsf_members. Le partage n'a pas été activé.");
+  if(!data)throw new Error("Ton profil de membre actif est introuvable. Le partage n'a pas été activé.");
   sharingProfile=data;
   return data;
 }
@@ -2190,7 +2190,7 @@ function showInstallHelp(){
   }else if(/android/i.test(ua)){
     text.textContent="Dans Chrome : ouvre le menu ⋮ puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil », selon la version du navigateur.";
   }else{
-    text.textContent="Dans Chrome ou Edge : ouvre le menu du navigateur puis choisis « Installer ALSF » ou « Installer cette application ». Tu peux ensuite l'épingler à la barre des tâches.";
+    text.textContent="Dans Chrome ou Edge : ouvre le menu du navigateur puis choisis « Installer LSF » ou « Installer cette application ». Tu peux ensuite l'épingler à la barre des tâches.";
   }
   document.getElementById("installHelp").classList.remove("hidden");
 }
