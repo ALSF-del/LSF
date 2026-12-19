@@ -132,6 +132,8 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .member-rank{font-size:10px;color:var(--muted);margin-top:4px}
 .rank{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #43f0a544;border-radius:7px;background:#43f0a512;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .rank.alpha{background:#e8c36c12;color:var(--gold);border-color:#e8c36c55}
+.rank.beta{background:#45d9f512;color:#45d9f5;border-color:#45d9f555}
+.rank.gamma{background:#b18cff12;color:#c5a8ff;border-color:#b18cff55}
 .rank.delta{background:#43f0a512;color:var(--green);border-color:#43f0a555}
 .member-actions{display:flex;gap:6px;flex-wrap:wrap}
 .small-action{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#14232d;color:#b8cbd2;font-size:10px}
@@ -582,6 +584,14 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <div class="panel-head"><h2>Hiérarchie LSF</h2><span class="panel-note">DU PLUS ÉLEVÉ AU PLUS BAS</span></div>
           <div id="rankList"></div>
         </div>
+        <div class="panel hidden" id="gradeHistoryPanel">
+          <div class="panel-head"><h2>Historique des grades</h2><span class="panel-note">25 DERNIERS CHANGEMENTS</span></div>
+          <div id="gradeHistoryList"><div class="empty">Chargement…</div></div>
+        </div>
+        <div class="panel hidden" id="roleHistoryPanel">
+          <div class="panel-head"><h2>Historique des rôles</h2><span class="panel-note">DÉVELOPPEURS UNIQUEMENT</span></div>
+          <div id="roleHistoryList"><div class="empty">Chargement…</div></div>
+        </div>
       </section>
 
       <section id="admin" class="page hidden">
@@ -619,7 +629,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
         <div class="panel">
           <h2>Hiérarchie actuelle</h2>
-          <p>DELTA est la catégorie la plus élevée, suivie de ALPHA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre.</p>
+          <p>ALPHA est la catégorie la plus élevée, suivie de BETA, GAMMA puis DELTA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre. Les grades sont indépendants des rôles administrateur et développeur.</p>
         </div>
         <div class="panel">
           <h2>Stockage des données</h2>
@@ -648,8 +658,8 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 const SUPABASE_URL = "https://vmvmvqnhglnthifxkajo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_K1a5f8DU7-HijfRB4UiDSQ_uD_eB230";
 const PHOTO_BUCKET = "lsf-application-photos";
-const CATEGORY_ORDER = ["DELTA", "ALPHA"];
-const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA"};
+const CATEGORY_ORDER = ["ALPHA", "BETA", "GAMMA", "DELTA"];
+const CATEGORY_LABELS = {ALPHA:"ALPHA",BETA:"BETA",GAMMA:"GAMMA",DELTA:"DELTA"};
 
 /* SESSION PERSISTANTE */
 const db = window.supabase.createClient(
@@ -1040,7 +1050,10 @@ function showPage(page){
   selected.style.animation="";
   document.querySelectorAll("[data-page]").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
   window.scrollTo({top:0,behavior:"smooth"});
-  if(page==="members")renderMembers();
+  if(page==="members"){
+    renderMembers();
+    loadMemberHistory();
+  }
   if(page==="armory")loadArmory();
   if(page==="home")renderStats();
   if(page==="admin"&&isAdmin)loadApplications();
@@ -1064,12 +1077,12 @@ function openApplicationsFromMembers(){
 /* CHARGEMENT DES MEMBRES */
 async function loadMembers(){
   const {data,error}=await db.from("lsf_directory_members")
-    .select("id, member_name, grade_category, grade_number")
+    .select("id, user_id, member_name, grade_category, grade_number")
     .order("grade_number",{ascending:true});
   if(error)throw error;
 
   const directory=(data||[])
-    .map(row=>({id:row.id,name:row.member_name,category:row.grade_category,number:Number(row.grade_number),systemRole:null}))
+    .map(row=>({id:row.id,userId:row.user_id||null,name:row.member_name,category:row.grade_category,number:row.grade_number===null?null:Number(row.grade_number),systemRole:null}))
     .filter(isValidMember);
 
   // Récupération des comptes administrateur et développeur.
@@ -1112,12 +1125,14 @@ async function loadMembers(){
     if(!["admin","developer"].includes(row.system_role))continue;
     const role=row.system_role;
     const staffName=String(row.member_name|| (role==="developer"?"Développeur LSF":"Administrateur LSF")).trim();
-    const existing=directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===staffName.toLocaleLowerCase("fr"));
+    const existing=directory.find(member=>member.userId===row.user_id) || directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===staffName.toLocaleLowerCase("fr"));
     if(existing){
+      existing.userId=row.user_id;
       existing.systemRole=role;
     }else{
       directory.push({
         id:"staff-"+row.user_id,
+        userId:row.user_id,
         name:staffName,
         category:null,
         number:null,
@@ -1130,6 +1145,7 @@ async function loadMembers(){
 }
 function isValidMember(member){
   if(!member||typeof member.name!=="string"||!member.name.trim())return false;
+  if(member.userId)return true;
   if(member.systemRole==="admin"||member.systemRole==="developer")return true;
   return CATEGORY_ORDER.includes(member.category)&&Number.isInteger(Number(member.number))&&Number(member.number)>0;
 }
@@ -1168,18 +1184,24 @@ function renderMembers(){
   }else{
     list.innerHTML=sorted.map(member=>{
       const roleLabel=member.systemRole==="developer"?"DÉVELOPPEUR":member.systemRole==="admin"?"ADMINISTRATEUR":null;
+      const rankLabel=member.category?formatRank(member):"AUCUN GRADE";
+      const canManage=!!member.id && !String(member.id).startsWith("staff-");
+      const actions=canManage?`
+        <div class="member-actions">
+          ${isAdmin?`<button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier le grade</button>
+          <button class="small-action" onclick="changeMemberRank('${escapeAttribute(member.id)}','promote')">Promouvoir</button>
+          <button class="small-action" onclick="changeMemberRank('${escapeAttribute(member.id)}','demote')">Rétrograder</button>`:""}
+          ${isDeveloper?`<button class="small-action" onclick="manageMemberRole('${escapeAttribute(member.id)}')">Gérer le rôle</button>`:""}
+          ${isAdmin&&!member.userId&&!member.systemRole?`<button class="small-action" onclick="deleteMember('${escapeAttribute(member.id)}')">Supprimer</button>`:""}
+        </div>`:"";
       return `
       <div class="member">
         <div class="member-info">
           <div class="member-name">${escapeHTML(member.name)}</div>
-          <div class="member-rank">${roleLabel||"Membre de l'Alliance"}</div>
+          <div class="member-rank">${roleLabel||"Membre de l'Alliance"}${member.category?" · "+escapeHTML(rankLabel):""}</div>
         </div>
-        ${member.category?`<span class="rank ${rankClass(member.category)}">${formatRank(member)}</span>`:`<span class="member-role-tag">${roleLabel||"MEMBRE"}</span>`}
-        ${isAdmin&&member.category?`
-          <div class="member-actions">
-            <button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier</button>
-            <button class="small-action" onclick="deleteMember('${escapeAttribute(member.id)}')">Supprimer</button>
-          </div>`:""}
+        ${member.category?`<span class="rank ${rankClass(member.category)}">${escapeHTML(rankLabel)}</span>`:`<span class="member-role-tag">${roleLabel||"MEMBRE"}</span>`}
+        ${actions}
       </div>`;
     }).join("");
   }
@@ -1197,95 +1219,114 @@ function renderMembers(){
   renderStats();
 }
 
-/* AJOUT D'UN MEMBRE */
-async function addMember(){
-  if(!isReady||!isAdmin)return showMessage("Tu n'as pas les droits pour ajouter un membre.","error");
-  const nameInput=document.getElementById("memberName");
-  const category=document.getElementById("memberCategory").value;
-  const number=Number(document.getElementById("memberNumber").value);
-  const name=nameInput.value.trim();
-  if(!name)return showMessage("Entre un pseudo pour le membre.","error");
-  if(!CATEGORY_ORDER.includes(category))return showMessage("Catégorie invalide.","error");
-  if(!Number.isSafeInteger(number)||number<1)return showMessage("Le numéro doit être un entier supérieur ou égal à 1.","error");
-  if(members.some(member=>member.category===category&&Number(member.number)===number))return showMessage("Ce rang est déjà occupé par un autre membre.","error");
-
-  const button=document.getElementById("addMemberButton");
-  if(!button)return;
-  button.disabled=true;
-  button.textContent="Enregistrement…";
-  try{
-    const {error}=await db.from("lsf_directory_members").insert({member_name:name,grade_category:category,grade_number:number});
-    if(error)throw error;
-    nameInput.value="";
-    document.getElementById("memberNumber").value="";
-    await loadMembers();
-    renderMembers();
-    showMessage("Membre ajouté et enregistré dans Supabase.","success");
-  }catch(error){
-    console.error(error);
-    showMessage("Échec de l'enregistrement : "+error.message,"error");
-  }finally{
-    button.disabled=false;
-    button.textContent="+ Ajouter le membre";
+/* HISTORIQUE DES GRADES ET DES RÔLES */
+async function loadMemberHistory(){
+  const gradePanel=document.getElementById("gradeHistoryPanel");
+  const rolePanel=document.getElementById("roleHistoryPanel");
+  if(gradePanel)gradePanel.classList.toggle("hidden",!isAdmin);
+  if(rolePanel)rolePanel.classList.toggle("hidden",!isDeveloper);
+  if(isAdmin){
+    const target=document.getElementById("gradeHistoryList");
+    try{
+      const {data,error}=await db.from("lsf_grade_history").select("member_name,old_grade_category,old_grade_number,new_grade_category,new_grade_number,changed_at").order("changed_at",{ascending:false}).limit(25);
+      if(error)throw error;
+      target.innerHTML=data&&data.length?data.map(row=>{
+        const oldRank=row.old_grade_category?row.old_grade_category+" "+row.old_grade_number:"Aucun grade";
+        const date=new Date(row.changed_at).toLocaleString("fr-FR");
+        return `<div class="member"><div class="member-info"><div class="member-name">${escapeHTML(row.member_name)}</div><div class="member-rank">${escapeHTML(oldRank)} → ${escapeHTML(row.new_grade_category+" "+row.new_grade_number)}</div></div><span class="panel-note">${escapeHTML(date)}</span></div>`;
+      }).join(""):'<div class="empty">Aucun changement de grade enregistré.</div>';
+    }catch(error){target.innerHTML='<div class="empty">Historique indisponible : '+escapeHTML(error.message)+'</div>';}
+  }
+  if(isDeveloper){
+    const target=document.getElementById("roleHistoryList");
+    try{
+      const {data,error}=await db.from("lsf_role_history").select("member_name,old_role,new_role,changed_at").order("changed_at",{ascending:false}).limit(25);
+      if(error)throw error;
+      target.innerHTML=data&&data.length?data.map(row=>{
+        const oldRole=row.old_role||"Aucun rôle";
+        const date=new Date(row.changed_at).toLocaleString("fr-FR");
+        return `<div class="member"><div class="member-info"><div class="member-name">${escapeHTML(row.member_name)}</div><div class="member-rank">${escapeHTML(oldRole)} → ${escapeHTML(row.new_role)}</div></div><span class="panel-note">${escapeHTML(date)}</span></div>`;
+      }).join(""):'<div class="empty">Aucun changement de rôle enregistré.</div>';
+    }catch(error){target.innerHTML='<div class="empty">Historique indisponible : '+escapeHTML(error.message)+'</div>';}
   }
 }
 
-/* MODIFICATION DU GRADE D'UN MEMBRE */
+/* MODIFICATION MANUELLE DU GRADE */
 async function editMember(id){
-  if(!isAdmin)return;
-
+  if(!isAdmin)return alert("Cette action est réservée aux administrateurs et développeurs.");
   const member=members.find(item=>item.id===id);
   if(!member)return;
-
-  const newRank=prompt(
-    "Nouveau grade pour "+member.name+" (DELTA 1 ou ALPHA 1) :",
-    formatRank(member)
-  );
-
+  const current=member.category?formatRank(member):"DELTA 1";
+  const newRank=prompt("Nouveau grade pour "+member.name+". Format : ALPHA 1, BETA 2, GAMMA 1 ou DELTA 3.",current);
   if(newRank===null)return;
-
-  const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
-
-  if(!match)return alert("Format invalide. Exemple : DELTA 2.");
-
+  const match=newRank.trim().toUpperCase().match(/^(ALPHA|BETA|GAMMA|DELTA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : GAMMA 2.");
   const category=match[1];
   const number=Number(match[2]);
-
   if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
-
-  if(members.some(item=>
-    item.id!==id &&
-    item.category===category &&
-    Number(item.number)===number
-  )){
-    return alert("Ce rang est déjà occupé.");
-  }
-
+  if(members.some(item=>item.id!==id&&item.category===category&&Number(item.number)===number))return alert("Ce grade est déjà occupé.");
   try{
-    const {data,error}=await db.rpc("change_lsf_member_rank",{
-      p_member_id:id,
-      p_grade_category:category,
-      p_grade_number:number
-    });
-
+    const {data,error}=await db.rpc("change_lsf_member_rank",{p_member_id:id,p_grade_category:category,p_grade_number:number});
     if(error)throw error;
-
-    await loadMembers();
-    renderMembers();
-
+    await loadMembers();renderMembers();
     alert(data||"Grade modifié avec succès.");
-
-  }catch(error){
-    console.error("Modification du grade impossible :",error);
-    alert("Modification impossible : "+error.message);
-  }
+  }catch(error){console.error("Modification du grade impossible :",error);alert("Modification impossible : "+error.message);}
 }
 
-/* SUPPRESSION D'UN MEMBRE */
+/* PROMOTION ET RÉTROGRADATION : LE RESPONSABLE CHOISIT LE GRADE */
+async function changeMemberRank(id,direction){
+  if(!isAdmin)return;
+  const member=members.find(item=>item.id===id);
+  if(!member)return;
+  const action=direction==="promote"?"promotion":"rétrogradation";
+  const current=member.category?formatRank(member):"aucun grade";
+  const proposed=prompt("Choisis le nouveau grade pour "+member.name+" ("+action+").\nHiérarchie : ALPHA, BETA, GAMMA, DELTA ; le numéro 1 est le plus élevé.",member.category?formatRank(member):"DELTA 1");
+  if(proposed===null)return;
+  const match=proposed.trim().toUpperCase().match(/^(ALPHA|BETA|GAMMA|DELTA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : BETA 2.");
+  const next={category:match[1],number:Number(match[2])};
+  if(!Number.isSafeInteger(next.number))return alert("Numéro trop élevé.");
+  if(member.category){
+    const currentRank={category:member.category,number:Number(member.number)};
+    const comparison=compareMembers(next,currentRank);
+    if(direction==="promote"&&comparison>=0)return alert("Pour une promotion, choisis un grade supérieur à "+current+".");
+    if(direction==="demote"&&comparison<=0)return alert("Pour une rétrogradation, choisis un grade inférieur à "+current+".");
+  }
+  if(members.some(item=>item.id!==id&&item.category===next.category&&Number(item.number)===next.number))return alert("Ce grade est déjà occupé.");
+  try{
+    const {data,error}=await db.rpc("change_lsf_member_rank",{p_member_id:id,p_grade_category:next.category,p_grade_number:next.number});
+    if(error)throw error;
+    await loadMembers();renderMembers();
+    alert(data||(direction==="promote"?"Promotion enregistrée.":"Rétrogradation enregistrée."));
+  }catch(error){console.error(error);alert("Changement de grade impossible : "+error.message);}
+}
+
+/* GESTION DES RÔLES : DÉVELOPPEUR UNIQUEMENT */
+async function manageMemberRole(id){
+  if(!isDeveloper)return alert("Seul un développeur peut modifier les rôles.");
+  const member=members.find(item=>item.id===id);
+  if(!member)return;
+  const current=member.systemRole||"member";
+  const choice=prompt("Rôle de "+member.name+" :\n- member = membre\n- admin = administrateur\n- developer = développeur\n\nRôle actuel : "+current,"admin");
+  if(choice===null)return;
+  const role=choice.trim().toLowerCase();
+  if(!["member","admin","developer"].includes(role))return alert("Rôle invalide. Utilise member, admin ou developer.");
+  const confirmation=role==="member"?"Retirer les privilèges de "+member.name+" ?":role==="admin"?"Nommer "+member.name+" administrateur ?":"Nommer "+member.name+" développeur ?";
+  if(!confirm(confirmation))return;
+  try{
+    const {data,error}=await db.rpc("set_lsf_member_role",{p_member_id:id,p_system_role:role});
+    if(error)throw error;
+    await loadMembers();renderMembers();
+    alert(data||"Rôle mis à jour.");
+  }catch(error){console.error("Modification du rôle impossible :",error);alert("Modification du rôle impossible : "+error.message);}
+}
+
+/* SUPPRESSION D'UN MEMBRE DU CLASSEMENT */
 async function deleteMember(id){
   if(!isAdmin)return;
   const member=members.find(item=>item.id===id);
-  if(!member||!confirm("Supprimer "+member.name+" du classement ?"))return;
+  if(!member||member.userId||member.systemRole)return alert("Ce profil est lié à un compte. Modifie son grade ou son rôle au lieu de le supprimer.");
+  if(!confirm("Supprimer "+member.name+" du classement ?"))return;
   const {error}=await db.from("lsf_directory_members").delete().eq("id",id);
   if(error){console.error(error);return alert("Suppression impossible : "+error.message)}
   try{await loadMembers();renderMembers()}catch(error){alert("Suppression enregistrée, mais actualisation impossible : "+error.message)}
@@ -1336,7 +1377,7 @@ function renderApplications(applications){
         <div class="application-controls">
           <div class="field">
             <label for="application-grade-${id}">GRADE À ATTRIBUER</label>
-            <select id="application-grade-${id}"><option value="DELTA">DELTA</option><option value="ALPHA">ALPHA</option></select>
+            <select id="application-grade-${id}"><option value="ALPHA">ALPHA</option><option value="BETA">BETA</option><option value="GAMMA">GAMMA</option><option value="DELTA">DELTA</option></select>
           </div>
           <div class="field">
             <label for="application-number-${id}">NUMÉRO</label>
