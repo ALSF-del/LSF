@@ -1072,33 +1072,33 @@ async function loadMembers(){
     .map(row=>({id:row.id,name:row.member_name,category:row.grade_category,number:Number(row.grade_number),systemRole:null}))
     .filter(isValidMember);
 
-  // Les comptes administrateur et développeur sont aussi visibles dans l'effectif,
-  // même lorsqu'aucun grade ne leur a été attribué.
+  // Récupération des comptes administrateur et développeur.
   let staff=[];
   const staffResult=await db.from("alsf_members")
     .select("user_id,member_name,system_role,is_active")
     .eq("is_active",true)
     .in("system_role",["admin","developer"]);
-  if(!staffResult.error){
-    staff=staffResult.data||[];
+
+  if(staffResult.error){
+    console.warn("Chargement global des rôles privilégiés impossible :",staffResult.error.message);
   }else{
-    console.warn("Chargement de l'effectif privilégié impossible :",staffResult.error.message);
+    staff=staffResult.data||[];
   }
 
-  // IMPORTANT : une lecture autorisée peut renvoyer [] à cause de la RLS,
-  // sans produire d'erreur. On récupère donc toujours le profil du compte connecté.
+  // La RLS peut renvoyer une liste vide sans erreur. On récupère donc
+  // TOUJOURS le profil du compte connecté lorsqu'il est admin/développeur.
   if(currentUser && (currentRole==="admin" || currentRole==="developer")){
     const own=await db.from("alsf_members")
       .select("user_id,member_name,system_role,is_active")
       .eq("user_id",currentUser.id)
       .eq("is_active",true)
       .maybeSingle();
+
     if(!own.error && own.data && ["admin","developer"].includes(own.data.system_role)){
       staff=staff.filter(row=>row.user_id!==own.data.user_id);
       staff.push(own.data);
     }else if(!staff.some(row=>row.user_id===currentUser.id)){
-      // Dernier recours : le rôle est déjà confirmé par get_lsf_role().
-      // Le nom est récupéré depuis le profil quand il est lisible.
+      // Secours : le rôle est déjà confirmé par get_lsf_role().
       staff.push({
         user_id:currentUser.id,
         member_name:(own.data&&own.data.member_name) || (currentRole==="developer"?"Développeur LSF":"Administrateur LSF"),
@@ -1109,20 +1109,23 @@ async function loadMembers(){
   }
 
   for(const row of staff){
-    const role=row.system_role==="developer"?"developer":"admin";
-    const existing=directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===String(row.member_name||"").trim().toLocaleLowerCase("fr"));
+    if(!["admin","developer"].includes(row.system_role))continue;
+    const role=row.system_role;
+    const staffName=String(row.member_name|| (role==="developer"?"Développeur LSF":"Administrateur LSF")).trim();
+    const existing=directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===staffName.toLocaleLowerCase("fr"));
     if(existing){
       existing.systemRole=role;
     }else{
       directory.push({
         id:"staff-"+row.user_id,
-        name:row.member_name||"Membre LSF",
+        name:staffName,
         category:null,
         number:null,
         systemRole:role
       });
     }
   }
+
   members=directory.filter(isValidMember);
 }
 function isValidMember(member){
