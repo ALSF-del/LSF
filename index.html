@@ -132,6 +132,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .member-rank{font-size:10px;color:var(--muted);margin-top:4px}
 .rank{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #43f0a544;border-radius:7px;background:#43f0a512;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .rank.alpha{background:#e8c36c12;color:var(--gold);border-color:#e8c36c55}
+.rank.lima{background:#b18cff12;color:#c5a8ff;border-color:#b18cff55}
 .rank.delta{background:#43f0a512;color:var(--green);border-color:#43f0a555}
 .member-actions{display:flex;gap:6px;flex-wrap:wrap}
 .small-action{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#14232d;color:#b8cbd2;font-size:10px}
@@ -627,7 +628,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
         <div class="panel">
           <h2>Hiérarchie actuelle</h2>
-          <p>DELTA est la catégorie la plus élevée, suivie de ALPHA. Dans chaque catégorie, le numéro 1 est le rang le plus élevé. Chaque rang précis ne peut être occupé que par un seul membre. Les grades sont indépendants des rôles administrateur et développeur.</p>
+          <p>DELTA est la catégorie la plus élevée. ALPHA et LIMA sont au même niveau. LIMA est réservé aux membres chargés notamment des candidatures et des informations. Chaque catégorie possède sa propre numérotation : le numéro 1 est le plus élevé et chaque rang précis ne peut être occupé que par un seul membre. Les grades sont indépendants des rôles administrateur et développeur.</p>
         </div>
         <div class="panel">
           <h2>Stockage des données</h2>
@@ -656,8 +657,10 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 const SUPABASE_URL = "https://vmvmvqnhglnthifxkajo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_K1a5f8DU7-HijfRB4UiDSQ_uD_eB230";
 const PHOTO_BUCKET = "lsf-application-photos";
-const CATEGORY_ORDER = ["DELTA", "ALPHA"];
-const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA"};
+const CATEGORY_ORDER = ["DELTA", "ALPHA", "LIMA"];
+const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA",LIMA:"LIMA"};
+const APPLICATION_CATEGORIES = ["DELTA", "ALPHA"];
+const RANK_TIER = {DELTA:0,ALPHA:1,LIMA:1};
 
 /* SESSION PERSISTANTE */
 const db = window.supabase.createClient(
@@ -1151,8 +1154,11 @@ function isValidMember(member){
 /* HIÉRARCHIE */
 function getRankNumber(member){return Number(member.number)}
 function compareMembers(a,b){
-  const categoryDifference=CATEGORY_ORDER.indexOf(a.category)-CATEGORY_ORDER.indexOf(b.category);
-  return categoryDifference||getRankNumber(a)-getRankNumber(b);
+  const tierDifference=RANK_TIER[a.category]-RANK_TIER[b.category];
+  if(tierDifference!==0)return tierDifference;
+  // ALPHA et LIMA sont au même niveau : leurs numéros sont indépendants.
+  if(a.category!==b.category)return 0;
+  return getRankNumber(a)-getRankNumber(b);
 }
 function rankClass(category){return category.toLowerCase()}
 function formatRank(member){return CATEGORY_LABELS[member.category]+" "+member.number}
@@ -1187,6 +1193,7 @@ function renderMembers(){
       const actions=canManage?`
         <div class="member-actions">
           ${isAdmin?`<button class="small-action" onclick="editMember('${escapeAttribute(member.id)}')">Modifier le grade</button>
+          ${member.category==="ALPHA"?`<button class="small-action" onclick="makeMemberLima('${escapeAttribute(member.id)}')">Passer en LIMA</button>`:""}
           <button class="small-action" onclick="changeMemberRank('${escapeAttribute(member.id)}','promote')">Promouvoir</button>
           <button class="small-action" onclick="changeMemberRank('${escapeAttribute(member.id)}','demote')">Rétrograder</button>`:""}
           ${isDeveloper?`<button class="small-action" onclick="manageMemberRole('${escapeAttribute(member.id)}')">Gérer le rôle</button>`:""}
@@ -1255,10 +1262,10 @@ async function editMember(id){
   const member=members.find(item=>item.id===id);
   if(!member)return;
   const current=member.category?formatRank(member):"DELTA 1";
-  const newRank=prompt("Nouveau grade pour "+member.name+". Format : DELTA 1 ou ALPHA 1.",current);
+  const newRank=prompt("Nouveau grade pour "+member.name+". Formats : DELTA 1, ALPHA 1 ou LIMA 1.",current);
   if(newRank===null)return;
-  const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
-  if(!match)return alert("Format invalide. Exemple : DELTA 2.");
+  const match=newRank.trim().toUpperCase().match(/^(DELTA|ALPHA|LIMA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : LIMA 1.");
   const category=match[1];
   const number=Number(match[2]);
   if(!Number.isSafeInteger(number))return alert("Numéro trop élevé.");
@@ -1271,6 +1278,31 @@ async function editMember(id){
   }catch(error){console.error("Modification du grade impossible :",error);alert("Modification impossible : "+error.message);}
 }
 
+/* PASSAGE D'UN MEMBRE ALPHA EN LIMA */
+async function makeMemberLima(id){
+  if(!isAdmin)return alert("Cette action est réservée aux administrateurs et développeurs.");
+  const member=members.find(item=>item.id===id);
+  if(!member||member.category!=="ALPHA")return;
+  let suggested=1;
+  while(members.some(item=>item.id!==id&&item.category==="LIMA"&&Number(item.number)===suggested))suggested++;
+  const raw=prompt("Passer "+member.name+" en LIMA. Choisis son numéro LIMA (indépendant des numéros ALPHA).",String(suggested));
+  if(raw===null)return;
+  const number=Number(raw.trim());
+  if(!/^[1-9]\d*$/.test(raw.trim())||!Number.isSafeInteger(number))return alert("Numéro LIMA invalide.");
+  if(members.some(item=>item.id!==id&&item.category==="LIMA"&&Number(item.number)===number))return alert("LIMA "+number+" est déjà occupé.");
+  if(!confirm("Attribuer LIMA "+number+" à "+member.name+" ?"))return;
+  try{
+    const {data,error}=await db.rpc("change_lsf_member_rank",{p_member_id:id,p_grade_category:"LIMA",p_grade_number:number});
+    if(error)throw error;
+    await loadMembers();
+    renderMembers();
+    alert(data||member.name+" est maintenant LIMA "+number+".");
+  }catch(error){
+    console.error("Passage en LIMA impossible :",error);
+    alert("Passage en LIMA impossible : "+error.message+"\\nVérifie aussi que Supabase autorise la catégorie LIMA.");
+  }
+}
+
 /* PROMOTION ET RÉTROGRADATION : LE RESPONSABLE CHOISIT LE GRADE */
 async function changeMemberRank(id,direction){
   if(!isAdmin)return;
@@ -1278,10 +1310,10 @@ async function changeMemberRank(id,direction){
   if(!member)return;
   const action=direction==="promote"?"promotion":"rétrogradation";
   const current=member.category?formatRank(member):"aucun grade";
-  const proposed=prompt("Choisis le nouveau grade pour "+member.name+" ("+action+").\nHiérarchie : DELTA au-dessus de ALPHA ; le numéro 1 est le plus élevé dans chaque catégorie.",member.category?formatRank(member):"DELTA 1");
+  const proposed=prompt("Choisis le nouveau grade pour "+member.name+" ("+action+").\nHiérarchie : DELTA au-dessus de ALPHA et LIMA, qui sont au même niveau. Numérotation indépendante dans chaque catégorie.",member.category?formatRank(member):"DELTA 1");
   if(proposed===null)return;
-  const match=proposed.trim().toUpperCase().match(/^(DELTA|ALPHA)\s+([1-9]\d*)$/);
-  if(!match)return alert("Format invalide. Exemple : ALPHA 2.");
+  const match=proposed.trim().toUpperCase().match(/^(DELTA|ALPHA|LIMA)\s+([1-9]\d*)$/);
+  if(!match)return alert("Format invalide. Exemple : LIMA 1.");
   const next={category:match[1],number:Number(match[2])};
   if(!Number.isSafeInteger(next.number))return alert("Numéro trop élevé.");
   if(member.category){
@@ -1404,7 +1436,7 @@ async function reviewApplication(id,decision){
   if(decision==="accepted"){
     gradeCategory=document.getElementById("application-grade-"+id).value;
     gradeNumber=Number(document.getElementById("application-number-"+id).value);
-    if(!CATEGORY_ORDER.includes(gradeCategory))return alert("Catégorie de grade invalide.");
+    if(!APPLICATION_CATEGORIES.includes(gradeCategory))return alert("Catégorie de grade invalide. Une nouvelle candidature reçoit DELTA ou ALPHA.");
     if(!Number.isSafeInteger(gradeNumber)||gradeNumber<1)return alert("Le numéro de grade doit être supérieur ou égal à 1.");
     if(!confirm("Accepter cette candidature et attribuer "+gradeCategory+" "+gradeNumber+" ?"))return;
   }else if(!confirm("Refuser définitivement cette candidature ?"))return;
