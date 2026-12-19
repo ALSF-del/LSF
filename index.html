@@ -297,18 +297,23 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .content-action:hover,.content-action.liked{border-color:var(--green);color:var(--green);box-shadow:0 0 8px #00ff8830}
 .content-action.danger:hover{border-color:#ff6262;color:#ff7777;box-shadow:none}
 
-/* BUREAU CENTRAL LSF — environnement desktop 2D */
-.command-desk.desk-os{--desk-green:#83d6a0;--desk-amber:#d9ad70;position:relative;min-height:690px;height:min(78vh,850px);overflow:hidden;border:1px solid #53675b;border-radius:17px;background:radial-gradient(ellipse at 75% 15%,#26453555,transparent 38%),radial-gradient(ellipse at 15% 90%,#8c63301c,transparent 40%),linear-gradient(135deg,#101a18,#111916 52%,#0b1212);box-shadow:0 25px 65px #000b,inset 0 1px #ffffff18;color:#e5eee7}
-.desk-page-head{margin-bottom:14px}.desk-os:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#9cc4a00a 1px,transparent 1px),linear-gradient(90deg,#9cc4a00a 1px,transparent 1px);background-size:34px 34px}
-.desk-os-topbar{position:relative;z-index:3;min-height:66px;display:flex;align-items:center;gap:18px;padding:10px 16px;background:linear-gradient(180deg,#1d2b25,#131d19);border-bottom:1px solid #78917a44;box-shadow:0 5px 20px #0005}
-.desk-os-brand{display:flex;align-items:center;gap:10px;min-width:220px}.desk-os-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #8cc9a177;border-radius:9px;color:#b9f1c8;background:#274535;font-size:12px;font-weight:950;letter-spacing:1px;box-shadow:0 0 18px #65bb8030}.desk-os-brand b,.desk-os-brand small{display:block}.desk-os-brand b{font-size:12px;letter-spacing:1.6px}.desk-os-brand small{margin-top:4px;color:#849b8c;font-size:8px;letter-spacing:1.3px}.desk-os-session{display:flex;align-items:center;gap:9px;min-width:0;color:#9aafa0;font-size:9px;letter-spacing:1px}.desk-os-session strong{color:#e0e9df}.desk-live-dot,.desk-dock-state i{width:7px;height:7px;border-radius:50%;background:#75d99b;box-shadow:0 0 10px #75d99b;display:inline-block;flex:none}.desk-os-separator{color:#53685b}.desk-os-actions{display:flex;gap:5px;margin-left:auto}.desk-os-actions button{padding:8px 12px;border:1px solid #60736766;border-radius:7px;background:#17231d;color:#9db0a1;font-size:9px;font-weight:850;letter-spacing:1px}.desk-os-actions button.active{background:#294936;border-color:#83d6a0;color:#d4f4dc}
-.desk-os-body{position:relative;z-index:1;display:grid;grid-template-columns:104px minmax(0,1fr) 230px;gap:18px;height:calc(100% - 122px);min-height:540px;padding:24px 20px 20px}.desk-icons{display:flex;flex-direction:column;align-items:center;gap:17px}.desk-app-icon{width:78px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:7px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:#d9e5dc;cursor:pointer}.desk-app-icon:hover{background:#b4d7bc12;border-color:#b4d7bc35}.desk-app-icon b{font-size:10px;font-weight:650;text-shadow:0 1px 3px #000}.desk-app-glyph,.desk-window-app{width:43px;height:43px;display:grid;place-items:center;border:1px solid #a6c1a944;border-radius:11px;background:linear-gradient(145deg,#334b3c,#1b2c23);color:#c6ebce;font-size:22px;box-shadow:0 7px 15px #0005,inset 0 1px #ffffff22}.desk-app-glyph.documents,.desk-window-app.documents{background:linear-gradient(145deg,#4a4b39,#292e20);color:#e5d6a4}.desk-app-glyph.archives,.desk-window-app.archives{background:linear-gradient(145deg,#59432e,#30251d);color:#e4bd85}.desk-app-glyph.presence,.desk-window-app.presence{background:linear-gradient(145deg,#29495a,#172c39);color:#9edcf0}.desk-app-glyph.activity,.desk-window-app.activity{background:linear-gradient(145deg,#4a3b5d,#292038);color:#d5b9ff}
-.desk-os-welcome{align-self:center;justify-self:center;width:min(560px,100%);padding:28px 30px;border:1px solid #a0b99a24;border-radius:17px;background:linear-gradient(145deg,#17251ed9,#0d1713dd);box-shadow:0 25px 55px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(8px)}.desk-welcome-kicker{color:#a6c6a9;font-size:9px;letter-spacing:2px;font-weight:850}.desk-os-welcome h2{margin:13px 0 7px;color:#f0f4ed;font-size:clamp(25px,3vw,38px);letter-spacing:-1.3px}.desk-os-welcome p{color:#9caea1;font-size:12px}.desk-welcome-stats{display:flex;gap:35px;margin-top:27px;padding-top:18px;border-top:1px solid #ffffff16}.desk-welcome-stats strong,.desk-welcome-stats small{display:block}.desk-welcome-stats strong{color:#c6edce;font-size:23px}.desk-welcome-stats small{margin-top:4px;color:#819587;font-size:8px;letter-spacing:1.3px}
-.desk-os-sidepanel{align-self:start;padding:14px;border:1px solid #829a8240;border-radius:12px;background:#111d18dd;box-shadow:0 15px 35px #0004;backdrop-filter:blur(8px)}.desk-side-head{display:flex;align-items:center;gap:7px;margin-bottom:12px;color:#c7d8ca;font-size:9px;letter-spacing:1px}.desk-side-head button{margin-left:auto;border:0;background:transparent;color:#a8d7b4;font-size:8px;font-weight:850}.desk-side-divider{height:1px;margin:15px 0;border-top:1px solid #ffffff16}.desk-quick-link{display:block;width:100%;padding:9px 8px;text-align:left;border:1px solid transparent;border-radius:7px;background:transparent;color:#aabdaf;font-size:10px}.desk-quick-link:hover{background:#8acb9b12;border-color:#8acb9b33;color:#d8f0dc}.desk-presence-people{display:flex;flex-direction:column;gap:7px}.desk-presence-person{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;background:#ffffff06}.desk-presence-avatar{width:27px;height:27px;display:grid;place-items:center;border:1px solid #8fcba255;border-radius:8px;background:#294536;color:#c8f1d0;font-size:9px;font-weight:900;flex:none}.desk-presence-person b,.desk-presence-person small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.desk-presence-person b{color:#dbe8dd;font-size:10px}.desk-presence-person small{margin-top:3px;color:#8da394;font-size:8px}.desk-presence-empty{padding:10px 5px;color:#819487;font-size:10px;line-height:1.5}
-.desk-os-dock{position:absolute;z-index:4;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:7px;padding:0 15px;background:linear-gradient(180deg,#1a2821f2,#101914f5);border-top:1px solid #7e9b7a44;backdrop-filter:blur(12px)}.desk-dock-label{margin-right:5px;color:#718879;font-size:8px;letter-spacing:1.2px}.desk-os-dock button{padding:8px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#b9cbbd;font-size:10px}.desk-os-dock button:hover{background:#ffffff0c;border-color:#ffffff20}.desk-dock-spacer{flex:1}.desk-dock-state{display:flex;align-items:center;gap:8px;color:#8fa393;font-size:8px;letter-spacing:1px}.desk-os-footer{position:absolute;z-index:2;left:20px;right:20px;bottom:62px;display:flex;justify-content:space-between;color:#617569;font-size:8px;letter-spacing:1.1px;pointer-events:none}
-.desk-windows{position:absolute;z-index:5;inset:75px 14px 65px;pointer-events:none}.desk-window{position:absolute;display:none;flex-direction:column;min-width:300px;min-height:230px;max-width:calc(100% - 10px);max-height:calc(100% - 10px);overflow:hidden;resize:both;pointer-events:auto;border:1px solid #8fa58c88;border-radius:12px;background:#101a16;box-shadow:0 24px 65px #000b,0 0 0 1px #ffffff0a;}.desk-window.open{display:flex}.desk-window.minimized{display:none}.desk-window-head{height:53px;display:flex;align-items:center;gap:10px;padding:7px 10px;background:linear-gradient(180deg,#2b3c30,#1b2921);border-bottom:1px solid #839a8055;cursor:grab;user-select:none;flex:none}.desk-window-head:active{cursor:grabbing}.desk-window-app{width:32px;height:32px;border-radius:8px;font-size:17px}.desk-window-head>div:nth-child(2){min-width:0;flex:1}.desk-window-head b,.desk-window-head small{display:block}.desk-window-head b{color:#e4eee5;font-size:11px}.desk-window-head small{margin-top:3px;color:#9caf9f;font-size:7px;letter-spacing:1px}.desk-window-controls{display:flex;gap:4px}.desk-window-controls button,.desk-editor-head>button{width:27px;height:27px;border:1px solid #ffffff22;border-radius:6px;background:#ffffff0b;color:#d4e2d5;font-size:16px}.desk-window-controls button:hover,.desk-editor-head>button:hover{background:#a44d4d55}.desk-window-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid #ffffff12;background:#121e18;flex:none}.desk-window-toolbar input{width:min(260px,55%);padding:8px 10px;border:1px solid #506454;border-radius:7px;background:#0a120e;color:#e4eee5;font-size:10px;outline:none}.desk-toolbar-caption{color:#9daf9f;font-size:10px}.desk-window-primary{padding:8px 11px;border:1px solid #8ac99a77;border-radius:7px;background:linear-gradient(180deg,#315d3d,#21432d);color:#e0f6e5;font-size:9px;font-weight:850;white-space:nowrap}.desk-window-content{flex:1;min-height:0;overflow:auto;padding:13px;background:radial-gradient(ellipse at 100% 0%,#23382b33,transparent 55%),#0e1712}.desk-record-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;align-content:start}.desk-record{position:relative;min-height:130px;padding:13px;border:1px solid #a6b69b35;border-radius:9px;background:linear-gradient(145deg,#d9d4b8,#b9b79d);color:#25271e;box-shadow:0 7px 16px #0005;cursor:default}.desk-record.document{background:linear-gradient(145deg,#e5e9e4,#c4d0c8);border-color:#aabbb0}.desk-record.archive{background:linear-gradient(145deg,#c9ad84,#9c7951);border-color:#c5a77b}.desk-record.pinned{outline:2px solid #e6bd65;outline-offset:2px}.desk-record-type{display:flex;align-items:center;justify-content:space-between;color:#4e594d;font-size:8px;font-weight:900;letter-spacing:1px}.desk-record h3{margin:10px 0 7px;color:#20251f;font-family:Georgia,serif;font-size:15px;overflow-wrap:anywhere}.desk-record p{margin:0;color:#42483e;font-family:Georgia,serif;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}.desk-record-meta{margin-top:10px;color:#626b5c;font-size:8px}.desk-record-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:10px}.desk-record-actions button{padding:5px 7px;border:1px solid #3b473b55;border-radius:5px;background:#ffffff55;color:#283027;font-size:9px;font-weight:800}.desk-empty-state{grid-column:1/-1;padding:35px 15px;text-align:center;border:1px dashed #506456;border-radius:9px;color:#8da192;font-size:11px;line-height:1.7}.desk-activity-row{display:flex;align-items:flex-start;gap:10px;padding:11px 6px;border-bottom:1px solid #ffffff12}.desk-activity-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#294434;color:#c2edcb;flex:none}.desk-activity-row b,.desk-activity-row small{display:block}.desk-activity-row b{color:#d7e5d9;font-size:10px}.desk-activity-row small{margin-top:4px;color:#829687;font-size:9px}.desk-editor-backdrop{position:absolute;z-index:20;inset:0;display:grid;place-items:center;padding:15px;background:#020704bd;backdrop-filter:blur(7px)}.desk-hidden{display:none!important}.desk-editor{width:min(480px,100%);max-height:95%;overflow:auto;padding:19px;border:1px solid #8eaa8a88;border-radius:13px;background:#142019;box-shadow:0 25px 70px #000c}.desk-editor-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:15px}.desk-editor-head small{color:#9fcca7;font-size:8px;letter-spacing:1.5px}.desk-editor-head h2{margin:5px 0;color:#e8f1e8;font-size:20px}.desk-editor label{display:block;margin:11px 0;color:#aebfb0;font-size:10px;font-weight:750}.desk-editor input:not([type=checkbox]),.desk-editor select,.desk-editor textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #536957;border-radius:7px;background:#0a130e;color:#e5eee6;font:inherit;font-size:11px;outline:none}.desk-editor textarea{resize:vertical;line-height:1.5}.desk-editor-pin{display:flex!important;align-items:center;gap:8px}.desk-editor-pin input{accent-color:#83d6a0}.desk-editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.desk-editor-cancel{padding:8px 12px;border:1px solid #657568;border-radius:7px;background:#1a2a20;color:#b8c8ba;font-size:10px}
-@media(max-width:900px){.desk-os-body{grid-template-columns:82px minmax(0,1fr);}.desk-os-sidepanel{display:none}.desk-os-brand{min-width:175px}.desk-os-session{font-size:8px}.desk-windows{inset:75px 8px 65px}.desk-window{max-width:calc(100% - 5px)}}
-@media(max-width:620px){.command-desk.desk-os{height:auto;min-height:780px}.desk-os-topbar{flex-wrap:wrap;gap:8px}.desk-os-brand{min-width:0;flex:1}.desk-os-session{order:3;width:100%}.desk-os-actions{margin-left:0}.desk-os-body{height:auto;min-height:680px;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:14px 8px}.desk-app-icon{width:60px}.desk-app-glyph{width:37px;height:37px}.desk-os-welcome{padding:18px 14px}.desk-welcome-stats{gap:15px}.desk-welcome-stats strong{font-size:18px}.desk-os-dock{position:absolute;overflow:auto}.desk-dock-label,.desk-dock-state{display:none}.desk-windows{inset:10px 5px 62px}.desk-window{left:2%!important;top:3%!important;width:96%!important;height:70%!important;min-width:0;resize:none}.desk-os-footer{display:none}.desk-record-grid{grid-template-columns:1fr}}
+/* BUREAU CENTRAL LSF — espaces partagés/privés, tableau infini et salle 3D */
+.command-desk{position:relative;padding:clamp(12px,2vw,24px);border:1px solid #80613d;border-radius:18px;background:radial-gradient(ellipse at 12% 0%,#8d63302b,transparent 45%),linear-gradient(145deg,#241d18,#151411 62%,#101411);box-shadow:0 24px 60px #0009,inset 0 1px #ffffff18}
+.desk-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;margin-bottom:14px;border:1px solid #80613d;border-radius:12px;background:linear-gradient(180deg,#403022,#211a14);box-shadow:0 7px 0 #100d0a,0 13px 22px #0008,inset 0 1px #ffffff22}
+.desk-top small{display:block;color:#d0aa73;font-size:9px;letter-spacing:2px;font-weight:900}.desk-top strong{display:block;margin-top:5px;font-size:18px;letter-spacing:1px;color:#f1dfbd;text-shadow:0 2px #000}
+.desk-status{font-size:9px;letter-spacing:1.5px;color:#8ef0ad;border:1px solid #4d9a6255;border-radius:7px;padding:8px 10px;background:#15301e;white-space:nowrap}
+.desk-workspaces,.desk-modes,.desk-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.desk-workspaces button,.desk-modes button,.desk-tools button{border:1px solid #80613d;border-radius:9px;padding:9px 12px;color:#d9c7a8;background:#211b15;font-size:11px;font-weight:800;cursor:pointer}
+.desk-workspaces button.active,.desk-modes button.active{background:#294432;border-color:#76c68d;color:#b8f5c8;box-shadow:inset 0 0 15px #42f08016}
+.desk-workspaces button:disabled{opacity:.35;cursor:not-allowed}
+.desk-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}.desk-toolbar p{font-size:11px;color:#b5a58f;margin:0}.desk-add{border:1px solid #a87d45!important;border-radius:9px;padding:10px 14px!important;color:#f4d7a4!important;font-weight:900;background:linear-gradient(180deg,#78552f,#49311d)!important;box-shadow:0 4px 0 #21170f,0 8px 16px #0008}
+.desk-board-shell{position:relative;height:min(68vh,690px);min-height:430px;overflow:hidden;border:1px solid #52614c;border-radius:12px;background-color:#101912;background-image:linear-gradient(#8ba77b1c 1px,transparent 1px),linear-gradient(90deg,#8ba77b1c 1px,transparent 1px);background-size:40px 40px;box-shadow:inset 0 12px 30px #0008,0 5px 0 #090e0b;cursor:grab;touch-action:none}
+.desk-board-shell.dragging{cursor:grabbing}.desk-board-world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;background-image:linear-gradient(#8ba77b1c 1px,transparent 1px),linear-gradient(90deg,#8ba77b1c 1px,transparent 1px);background-size:40px 40px}
+.desk-board-hint{position:absolute;left:14px;bottom:12px;z-index:4;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#050a08c9;color:#9bad99;font-size:10px;pointer-events:none}
+.desk-note{position:absolute;width:220px;min-height:150px;padding:15px 14px 12px;border:1px solid #c9a96d66;border-radius:4px;color:#261f16;background:linear-gradient(145deg,#f0d99f,#c7a86c);box-shadow:4px 10px 20px #0009,inset 0 1px #fff9;overflow-wrap:anywhere;cursor:move;user-select:none}
+.desk-note:nth-child(4n+2){background:linear-gradient(145deg,#d9e3b2,#a8b77c)}.desk-note:nth-child(4n+3){background:linear-gradient(145deg,#d7dce0,#aeb9c1)}.desk-note:nth-child(4n){background:linear-gradient(145deg,#e7b5a6,#bf8278)}.desk-note.pinned{outline:2px solid #e6bd65;outline-offset:3px}.desk-note h3{margin:0;padding:4px 0 9px;color:#292016;font-family:Georgia,serif;font-size:16px;border-bottom:1px solid #3b2d1d35;overflow-wrap:anywhere}.desk-note-body{padding-top:10px;color:#33291d;font-family:Georgia,serif;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;cursor:text}.desk-note-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}.desk-note-actions button{border:1px solid #45351f55;border-radius:5px;padding:5px 8px;background:#ffffff55;color:#332719;font-size:10px;font-weight:800;cursor:pointer}.desk-note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#bd4c35 42%,#581d18 75%);box-shadow:0 2px 4px #0009}
+.desk-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,85%);text-align:center;color:#9eb19a;font-size:12px;line-height:1.8;pointer-events:none}.desk-foot{margin-top:12px;color:#887b68;font-size:9px;letter-spacing:1px;text-align:right}.desk-3d-wrap{position:relative;height:min(70vh,720px);min-height:430px;overflow:hidden;border:1px solid #80613d;border-radius:12px;background:#080b0c}.desk-3d-wrap canvas{display:block;width:100%;height:100%}.desk-3d-overlay{position:absolute;left:12px;top:12px;z-index:3;max-width:calc(100% - 24px);padding:10px 12px;border:1px solid #a87d4566;border-radius:9px;background:#080d0bd9;color:#d9c7a8;font-size:11px;pointer-events:none}.desk-3d-overlay strong{display:block;color:#a8e7b9;margin-bottom:4px}.desk-3d-crosshair{position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:1px solid #b5f6c6;border-radius:50%;pointer-events:none}.desk-hidden{display:none!important}
+@media(max-width:650px){.desk-top{align-items:flex-start;flex-direction:column}.desk-board-shell{height:60vh;min-height:380px}.desk-note{width:190px}}
 
 </style>
 </head>
@@ -375,6 +380,16 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
       <div id="codeMessage" class="message" role="status"></div>
     </div>
 
+    <div class="gate-divider"></div>
+    <div id="gateDevicePairingArea">
+      <h2>Déjà membre ? Associer cet appareil</h2>
+      <p>Entre le code à 6 caractères généré depuis ton appareil déjà connecté. Cela ne déconnectera pas cet appareil.</p>
+      <div class="field"><label for="gateDevicePairingCodeInput">CODE D'ASSOCIATION</label><input id="gateDevicePairingCodeInput" type="text" maxlength="6" autocomplete="one-time-code" placeholder="6 caractères" autocapitalize="characters"></div>
+      <div class="field"><label for="gateDevicePairingLabelInput">NOM DE CET APPAREIL (FACULTATIF)</label><input id="gateDevicePairingLabelInput" type="text" maxlength="80" placeholder="Ex. Téléphone"></div>
+      <button class="primary-btn" id="gateRedeemPairingCodeButton" type="button" onclick="redeemDevicePairingCode(true)">Associer cet appareil</button>
+      <div id="gatePairingRedeemMessage" class="message" role="status"></div>
+    </div>
+
     <div id="recoveryAccessArea">
       <div class="gate-divider"></div>
       <button class="access-btn" type="button" onclick="openRecoveryForm()">Récupérer mon compte développeur</button>
@@ -427,6 +442,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-icon">♙</span>Effectifs</button>
         <button class="nav-btn" data-page="admin" onclick="showPage('admin')"><span class="nav-icon">⚙</span>Administration</button>
         <button id="commandDeskNav" class="nav-btn hidden" data-page="commandDesk" onclick="showPage('commandDesk')"><span class="nav-icon">▣</span>Bureau de commandement</button>
+        <button class="nav-btn" data-page="devices" onclick="showPage('devices')"><span class="nav-icon">▧</span>Mes appareils</button>
       </nav>
       <div class="side-foot">LSF // ACCÈS INTERNE<br>INTERFACE DE COMMANDEMENT</div>
     </aside>
@@ -465,55 +481,42 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         </div>
       </section>
 
-      <!-- BUREAU CENTRAL LSF — BUREAU 2D -->
+      <!-- BUREAU CENTRAL LSF -->
       <section id="commandDesk" class="page hidden">
-        <div class="page-head desk-page-head">
+        <div class="page-head">
           <div class="eyebrow">LSF <span class="slash">/</span> ESPACE PRIVILÉGIÉ</div>
           <h1>Bureau central</h1>
-          <p>Un poste de commandement numérique. Ouvre tes outils, organise tes documents et retrouve les membres présents.</p>
+          <p>Un espace commun pour le commandement et un espace privé strictement personnel pour chaque utilisateur autorisé.</p>
         </div>
-        <div class="command-desk desk-os">
-          <div class="desk-os-topbar">
-            <div class="desk-os-brand"><span class="desk-os-mark">LSF</span><span><b>COMMAND DESK</b><small>POSTE DE COMMANDEMENT NUMÉRIQUE</small></span></div>
-            <div class="desk-os-session"><span class="desk-live-dot"></span><span id="deskSyncStatus">SYNCHRONISATION</span><span class="desk-os-separator">/</span><strong id="deskWorkspaceTitle">BUREAU COMMUN</strong></div>
-            <div class="desk-os-actions"><button id="deskSharedButton" class="active" onclick="switchDeskWorkspace('shared')">COMMUN</button><button id="deskPrivateButton" onclick="switchDeskWorkspace('private')">PRIVÉ</button></div>
+        <div class="command-desk">
+          <div class="desk-top">
+            <div><small>LSF // CENTRE DE TRAVAIL</small><strong id="deskWorkspaceTitle">BUREAU COMMUN</strong></div>
+            <div class="desk-status" id="deskSyncStatus">● SYNCHRONISATION</div>
           </div>
-          <div class="desk-os-body">
-            <div class="desk-icons" aria-label="Applications du bureau">
-              <button class="desk-app-icon" onclick="openDeskWindow('notes')"><span class="desk-app-glyph notes">▤</span><b>Notes</b></button>
-              <button class="desk-app-icon" onclick="openDeskWindow('documents')"><span class="desk-app-glyph documents">▧</span><b>Documents</b></button>
-              <button class="desk-app-icon" onclick="openDeskWindow('archives')"><span class="desk-app-glyph archives">▣</span><b>Archives</b></button>
-              <button class="desk-app-icon" onclick="openDeskWindow('presence')"><span class="desk-app-glyph presence">♙</span><b>Présence</b></button>
-              <button class="desk-app-icon" onclick="openDeskWindow('activity')"><span class="desk-app-glyph activity">⌁</span><b>Activité</b></button>
+          <div class="desk-workspaces">
+            <button id="deskSharedButton" class="active" onclick="switchDeskWorkspace('shared')">▣ ESPACE COMMUN</button>
+            <button id="deskPrivateButton" onclick="switchDeskWorkspace('private')">▤ MON ESPACE PRIVÉ</button>
+          </div>
+          <div class="desk-modes">
+            <button id="deskBoardMode" class="active" onclick="switchDeskMode('board')">TABLEAU LIBRE 2D</button>
+            <button id="desk3dMode" onclick="switchDeskMode('3d')">BUREAU IMMERSIF 3D</button>
+            <span class="comm-muted" id="deskModeHelp">Déplace le fond pour naviguer, utilise la molette pour zoomer.</span>
+          </div>
+          <div id="deskBoardView">
+            <div class="desk-toolbar">
+              <p>Pose tes notes où tu veux. Déplace-les librement, agrandis ou réduis le tableau.</p>
+              <div class="desk-tools"><button onclick="deskZoom(1.2)">＋ Zoom</button><button onclick="deskZoom(.83)">－ Zoom</button><button onclick="deskResetView()">Recentrer</button><button class="desk-add" onclick="addDeskNote()">＋ NOUVELLE NOTE</button></div>
             </div>
-            <div class="desk-os-welcome"><div class="desk-welcome-kicker">ALLIANCE LSF · CENTRE DE COMMANDEMENT</div><h2>Bienvenue au poste.</h2><p>Un espace de travail organisé, sécurisé et synchronisé.</p><div class="desk-welcome-stats"><div><strong id="deskNoteCount">0</strong><small>ÉLÉMENTS</small></div><div><strong id="deskOnlineCount">0</strong><small>MEMBRES EN LIGNE</small></div><div><strong id="deskPinnedCount">0</strong><small>ÉPINGLÉS</small></div></div></div>
-            <aside class="desk-os-sidepanel"><div class="desk-side-head"><span class="desk-live-dot"></span><b>PRÉSENCE COMMUNE</b><button onclick="openDeskWindow('presence')">VOIR</button></div><div id="deskPresencePeople" class="desk-presence-people"><div class="desk-presence-empty">Connexion aux présences…</div></div><div class="desk-side-divider"></div><div class="desk-side-head"><b>ACCÈS RAPIDES</b></div><button class="desk-quick-link" onclick="addDeskNote('note')">＋ Nouvelle note</button><button class="desk-quick-link" onclick="addDeskNote('document')">＋ Nouveau document</button><button class="desk-quick-link" onclick="openDeskWindow('activity')">⌁ Activité récente</button></aside>
+            <div id="deskBoard" class="desk-board-shell" aria-label="Tableau de travail infini">
+              <div id="deskBoardWorld" class="desk-board-world"></div>
+              <div class="desk-board-hint">CLIC + GLISSER : déplacer le tableau · Glisser une note : la déplacer · Molette : zoom</div>
+            </div>
           </div>
-          <div class="desk-os-dock"><span class="desk-dock-label">APPLICATIONS</span><button onclick="openDeskWindow('notes')">▤ Notes</button><button onclick="openDeskWindow('documents')">▧ Documents</button><button onclick="openDeskWindow('archives')">▣ Archives</button><button onclick="openDeskWindow('presence')">♙ Membres</button><span class="desk-dock-spacer"></span><span class="desk-dock-state"><i></i> SYSTÈME OPÉRATIONNEL</span></div>
-          <div id="deskWindows" class="desk-windows">
-            <section class="desk-window" id="deskWindow-notes" data-window="notes" style="left:7%;top:7%;width:min(650px,78%);height:430px">
-              <header class="desk-window-head"><span class="desk-window-app notes">▤</span><div><b>Notes de travail</b><small>INFORMATIONS RAPIDES ET MÉMOS</small></div><div class="desk-window-controls"><button title="Réduire" onclick="minimizeDeskWindow('notes')">—</button><button title="Fermer" onclick="closeDeskWindow('notes')">×</button></div></header>
-              <div class="desk-window-toolbar"><input id="deskNotesSearch" type="search" placeholder="Rechercher une note…" oninput="renderDeskNotes()"><button class="desk-window-primary" onclick="addDeskNote('note')">＋ Nouvelle note</button></div><div class="desk-window-content" id="deskNotesList"></div>
-            </section>
-            <section class="desk-window" id="deskWindow-documents" data-window="documents" style="left:17%;top:12%;width:min(690px,78%);height:460px">
-              <header class="desk-window-head"><span class="desk-window-app documents">▧</span><div><b>Documents officiels</b><small>RAPPORTS · COMPTES RENDUS · DOSSIERS</small></div><div class="desk-window-controls"><button title="Réduire" onclick="minimizeDeskWindow('documents')">—</button><button title="Fermer" onclick="closeDeskWindow('documents')">×</button></div></header>
-              <div class="desk-window-toolbar"><span class="desk-toolbar-caption">Bibliothèque documentaire du bureau</span><button class="desk-window-primary" onclick="addDeskNote('document')">＋ Nouveau document</button></div><div class="desk-window-content" id="deskDocumentsList"></div>
-            </section>
-            <section class="desk-window" id="deskWindow-archives" data-window="archives" style="left:24%;top:9%;width:min(690px,78%);height:450px">
-              <header class="desk-window-head"><span class="desk-window-app archives">▣</span><div><b>Archives</b><small>DOCUMENTS CONSERVÉS ET HISTORIQUE</small></div><div class="desk-window-controls"><button title="Réduire" onclick="minimizeDeskWindow('archives')">—</button><button title="Fermer" onclick="closeDeskWindow('archives')">×</button></div></header>
-              <div class="desk-window-toolbar"><span class="desk-toolbar-caption">Éléments archivés du bureau</span><button class="desk-window-primary" onclick="addDeskNote('archive')">＋ Ajouter aux archives</button></div><div class="desk-window-content" id="deskArchivesList"></div>
-            </section>
-            <section class="desk-window" id="deskWindow-presence" data-window="presence" style="left:31%;top:10%;width:min(540px,76%);height:430px">
-              <header class="desk-window-head"><span class="desk-window-app presence">♙</span><div><b>Membres présents</b><small>ESPACE COMMUN · PRÉSENCE EN DIRECT</small></div><div class="desk-window-controls"><button title="Réduire" onclick="minimizeDeskWindow('presence')">—</button><button title="Fermer" onclick="closeDeskWindow('presence')">×</button></div></header>
-              <div class="desk-window-content" id="deskPresenceWindow"><div class="desk-presence-empty">Connexion aux présences…</div></div>
-            </section>
-            <section class="desk-window" id="deskWindow-activity" data-window="activity" style="left:38%;top:13%;width:min(590px,76%);height:420px">
-              <header class="desk-window-head"><span class="desk-window-app activity">⌁</span><div><b>Activité récente</b><small>DERNIÈRES MODIFICATIONS DU BUREAU</small></div><div class="desk-window-controls"><button title="Réduire" onclick="minimizeDeskWindow('activity')">—</button><button title="Fermer" onclick="closeDeskWindow('activity')">×</button></div></header>
-              <div class="desk-window-content" id="deskActivityList"></div>
-            </section>
+          <div id="desk3dView" class="desk-3d-wrap desk-hidden">
+            <div class="desk-3d-overlay"><strong>BUREAU IMMERSIF // MODE EXPLORATION</strong>Clique dans la pièce pour prendre le contrôle · ZQSD / WASD : se déplacer · Souris : regarder · Échap : libérer la souris · Double-clique un objet-note pour l'ouvrir.</div>
+            <div class="desk-3d-crosshair"></div>
           </div>
-          <div id="deskNoteEditor" class="desk-editor-backdrop desk-hidden" role="dialog" aria-modal="true" aria-labelledby="deskEditorTitle"><form class="desk-editor" onsubmit="submitDeskNote(event)"><div class="desk-editor-head"><div><small>LSF // ÉDITEUR</small><h2 id="deskEditorTitle">Nouvel élément</h2></div><button type="button" onclick="closeDeskEditor()">×</button></div><label>Titre<input id="deskEditTitle" maxlength="120" required placeholder="Titre de l'élément"></label><label>Type<select id="deskEditType"><option value="note">Note rapide</option><option value="document">Document officiel</option><option value="archive">Archive</option></select></label><label>Contenu<textarea id="deskEditBody" rows="8" placeholder="Écris ton contenu…"></textarea></label><label class="desk-editor-pin"><input id="deskEditPinned" type="checkbox"> Épingler cet élément</label><input id="deskEditId" type="hidden"><div class="desk-editor-actions"><button type="button" class="desk-editor-cancel" onclick="closeDeskEditor()">Annuler</button><button type="submit" class="desk-window-primary">Enregistrer</button></div></form></div>
-          <div class="desk-os-footer"><span>LSF / BUREAU CENTRAL</span><span>LES DONNÉES SONT SYNCHRONISÉES AVEC SUPABASE</span></div>
+          <div class="desk-foot">ESPACE COMMUN SYNCHRONISÉ · ESPACES PRIVÉS ISOLÉS PAR UTILISATEUR</div>
         </div>
       </section>
 
@@ -704,6 +707,29 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <p>Les effectifs et les candidatures sont enregistrés dans Supabase et synchronisés en ligne. Les droits de modification sont contrôlés par les règles de sécurité de la base de données.</p>
         </div>
       </section>
+      <section id="devices" class="page hidden">
+        <div class="page-head">
+          <div class="eyebrow">LSF / COMPTE</div>
+          <h1>Mes appareils</h1>
+          <p>Associe ton téléphone et ton ordinateur au même compte LSF sans partager leurs sessions de connexion.</p>
+        </div>
+        <div class="panel">
+          <h2>Associer un nouvel appareil</h2>
+          <p>Sur l'appareil déjà connecté, génère un code. Il est valable 5 minutes et ne peut être utilisé qu'une seule fois.</p>
+          <button class="primary-btn" id="generatePairingCodeButton" type="button" onclick="generateDevicePairingCode()">Générer un code d'association</button>
+          <div id="pairingGeneratedArea" class="hidden"><div class="code-display" id="pairingGeneratedCode"></div><p id="pairingExpiryText" class="message">Code valable 5 minutes.</p><button class="secondary-btn" type="button" onclick="copyDevicePairingCode()">Copier le code</button></div>
+          <div id="pairingGenerateMessage" class="message" role="status"></div>
+        </div>
+        <div class="panel">
+          <h2>Associer cet appareil à un compte existant</h2>
+          <p>Sur le nouvel appareil, entre le code affiché par ton appareil déjà connecté. L'autre appareil reste connecté.</p>
+          <div class="field"><label for="devicePairingCodeInput">CODE D'ASSOCIATION</label><input id="devicePairingCodeInput" type="text" maxlength="6" autocomplete="one-time-code" placeholder="6 caractères" autocapitalize="characters"></div>
+          <div class="field"><label for="devicePairingLabelInput">NOM DE CET APPAREIL (FACULTATIF)</label><input id="devicePairingLabelInput" type="text" maxlength="80" placeholder="Ex. Téléphone"></div>
+          <button class="primary-btn" id="redeemPairingCodeButton" type="button" onclick="redeemDevicePairingCode()">Associer cet appareil</button>
+          <div id="pairingRedeemMessage" class="message" role="status"></div>
+        </div>
+        <div class="notice">Chaque appareil conserve sa propre session sécurisée. Seules les données du compte LSF sont partagées.</div>
+      </section>
     </main>
   </div>
 </div>
@@ -745,6 +771,7 @@ const db = window.supabase.createClient(
 );
 
 let currentUser=null;
+let currentMemberId=null;
 let currentRole=null;
 let members=[];
 let isAdmin=false;
@@ -837,6 +864,28 @@ async function getOrCreateSession(){
     currentUser=data.user;
   }
   if(!currentUser)throw new Error("Impossible de récupérer l'identité de cette session.");
+  const {data:memberId,error:memberIdError}=await db.rpc("lsf_account_user_id");
+  if(memberIdError)throw new Error("Impossible de récupérer le compte LSF associé : "+memberIdError.message);
+  currentMemberId=memberId||null;
+}
+
+async function loadCurrentApplication(){
+  if(!currentUser)return null;
+  if(currentMemberId){
+    const {data,error}=await db.from("lsf_applications")
+      .select("id, applicant_id, applicant_name, status, admin_note, created_at")
+      .eq("applicant_id",currentMemberId).maybeSingle();
+    if(error)throw error;
+    if(data)return data;
+  }
+  if(!currentMemberId||currentMemberId!==currentUser.id){
+    const {data,error}=await db.from("lsf_applications")
+      .select("id, applicant_id, applicant_name, status, admin_note, created_at")
+      .eq("applicant_id",currentUser.id).maybeSingle();
+    if(error)throw error;
+    return data;
+  }
+  return null;
 }
 
 async function initializeApp(){
@@ -855,17 +904,12 @@ async function initializeApp(){
     // Le bureau est réservé aux développeurs et au titulaire actif du DELTA 1.
     const {data:deskProfile,error:deskProfileError}=await db.from("alsf_members")
       .select("grade_category,grade_number,is_active")
-      .eq("user_id",currentUser.id).maybeSingle();
+      .eq("user_id",currentMemberId).maybeSingle();
     if(deskProfileError)console.warn("Vérification du DELTA 1 impossible :",deskProfileError.message);
     isDeltaOne=!!deskProfile&&deskProfile.is_active===true&&deskProfile.grade_category==="DELTA"&&Number(deskProfile.grade_number)===1;
     canUseCommandDesk=isDeveloper||isDeltaOne;
 
-    const {data:application,error:applicationError}=await db
-      .from("lsf_applications")
-      .select("id, applicant_id, applicant_name, status, admin_note, created_at")
-      .eq("applicant_id",currentUser.id)
-      .maybeSingle();
-    if(applicationError)throw applicationError;
+    const application=await loadCurrentApplication();
 
     const hasAccess=isAdmin||(application&&application.status==="accepted");
     console.log("DIAGNOSTIC LSF :",{
@@ -923,6 +967,7 @@ async function initializeApp(){
 
     if(isAdmin)loadApplications();
     renderStats();
+    startAccountRealtimeSync();
 
   }catch(error){
     console.error("Initialisation impossible :",error);
@@ -930,6 +975,78 @@ async function initializeApp(){
     showGate();
     setGateStatus("Connexion impossible : "+(error.message||"erreur inconnue")+". Recharge la page ou vérifie la configuration Supabase.",true);
   }
+}
+
+/* SYNCHRONISATION DES DONNÉES DU COMPTE ENTRE APPAREILS */
+let accountRealtimeChannel=null;
+function startAccountRealtimeSync(){
+  if(!isReady||!currentMemberId)return;
+  if(accountRealtimeChannel)db.removeChannel(accountRealtimeChannel);
+  accountRealtimeChannel=db.channel("lsf-account-sync-"+currentMemberId)
+    .on("postgres_changes",{event:"*",schema:"public",table:"alsf_members",filter:"user_id=eq."+currentMemberId},async()=>{try{await loadMembers();renderMembers();renderStats();}catch(error){console.warn("Actualisation du profil impossible :",error.message);}})
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_directory_members"},async()=>{try{await loadMembers();renderMembers();renderStats();}catch(error){console.warn("Actualisation des effectifs impossible :",error.message);}})
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_chat_group_members"},()=>initializeCommunications())
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_chat_groups"},()=>initializeCommunications())
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_armory_items"},()=>{if(document.getElementById("armory")&&!document.getElementById("armory").classList.contains("hidden"))loadArmory();})
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_armory_requests"},()=>{if(document.getElementById("armory")&&!document.getElementById("armory").classList.contains("hidden"))loadArmory();})
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_command_desk_items"},()=>{if(canUseCommandDesk)loadDeskNotes();})
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_chat_message_likes"},()=>{if(activeChatGroup)loadChatMessages();})
+    .on("postgres_changes",{event:"*",schema:"public",table:"lsf_forum_post_likes"},()=>{if(forumPosts.length)renderForumPosts();})
+    .subscribe(status=>{if(status==="SUBSCRIBED")console.log("Synchronisation du compte LSF active.");else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")console.warn("Synchronisation temps réel partielle :",status);});
+}
+
+/* ASSOCIATION SÉCURISÉE DES APPAREILS */
+let lastGeneratedPairingCode=null;
+async function generateDevicePairingCode(){
+  const button=document.getElementById("generatePairingCodeButton");
+  const message=document.getElementById("pairingGenerateMessage");
+  const area=document.getElementById("pairingGeneratedArea");
+  if(!currentMemberId){message.textContent="Aucun compte LSF actif n'est associé à cet appareil.";return;}
+  button.disabled=true;button.textContent="Génération…";message.textContent="";area.classList.add("hidden");
+  try{
+    const {data,error}=await db.rpc("generate_lsf_device_pairing_code");
+    if(error)throw error;
+    const code=typeof data==="string"?data:(data?.code||data?.generate_lsf_device_pairing_code);
+    if(!code||!/^[A-HJ-NP-Z2-9]{6}$/.test(String(code)))throw new Error("La base n'a pas renvoyé un code d'association valide.");
+    lastGeneratedPairingCode=String(code);
+    document.getElementById("pairingGeneratedCode").textContent=lastGeneratedPairingCode;
+    document.getElementById("pairingExpiryText").textContent="Code valable 5 minutes à partir de maintenant. Un nouveau code invalidera le précédent.";
+    area.classList.remove("hidden");
+  }catch(error){message.textContent="Impossible de générer le code : "+error.message;}
+  finally{button.disabled=false;button.textContent="Générer un code d'association";}
+}
+async function copyDevicePairingCode(){
+  if(!lastGeneratedPairingCode)return;
+  try{await navigator.clipboard.writeText(lastGeneratedPairingCode);document.getElementById("pairingGenerateMessage").textContent="Code copié.";}
+  catch(error){document.getElementById("pairingGenerateMessage").textContent="Copie impossible. Sélectionne le code pour le copier manuellement.";}
+}
+async function redeemDevicePairingCode(fromGate=false){
+  const button=document.getElementById(fromGate?"gateRedeemPairingCodeButton":"redeemPairingCodeButton");
+  const message=document.getElementById(fromGate?"gatePairingRedeemMessage":"pairingRedeemMessage");
+  const code=document.getElementById(fromGate?"gateDevicePairingCodeInput":"devicePairingCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const label=document.getElementById(fromGate?"gateDevicePairingLabelInput":"devicePairingLabelInput").value.trim();
+  if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){message.textContent="Entre les 6 caractères du code affiché sur l'autre appareil.";return;}
+  button.disabled=true;button.textContent="Association…";message.textContent="Vérification du code…";
+  try{
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError)throw sessionError;
+    const session=sessionData.session;
+    if(!session?.access_token)throw new Error("Session de cet appareil introuvable. Recharge la page.");
+    const response=await fetch(SUPABASE_URL+"/functions/v1/pair-lsf-device",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},
+      body:JSON.stringify({code,device_label:label||((navigator.userAgent||"Appareil").slice(0,70))})
+    });
+    let result={};try{result=await response.json();}catch(_){ }
+    if(!response.ok)throw new Error(result.error||result.message||("Association refusée (HTTP "+response.status+")."));
+    const {data:memberId,error:memberError}=await db.rpc("lsf_account_user_id");
+    if(memberError)throw memberError;
+    if(!memberId)throw new Error("Le code a été accepté, mais le compte LSF associé n'a pas pu être relu. Recharge la page.");
+    message.textContent="Appareil associé. Actualisation du compte…";
+    currentMemberId=memberId;
+    window.location.reload();
+  }catch(error){message.textContent="Association impossible : "+error.message;}
+  finally{button.disabled=false;button.textContent="Associer cet appareil";}
 }
 
 /* GÉNÉRER UN CODE DE RÉCUPÉRATION */
@@ -1190,17 +1307,17 @@ async function loadMembers(){
   if(currentUser && (currentRole==="admin" || currentRole==="developer")){
     const own=await db.from("alsf_members")
       .select("user_id,member_name,system_role,is_active")
-      .eq("user_id",currentUser.id)
+      .eq("user_id",currentMemberId)
       .eq("is_active",true)
       .maybeSingle();
 
     if(!own.error && own.data && ["admin","developer"].includes(own.data.system_role)){
       staff=staff.filter(row=>row.user_id!==own.data.user_id);
       staff.push(own.data);
-    }else if(!staff.some(row=>row.user_id===currentUser.id)){
+    }else if(!staff.some(row=>row.user_id===currentMemberId)){
       // Secours : le rôle est déjà confirmé par get_lsf_role().
       staff.push({
-        user_id:currentUser.id,
+        user_id:currentMemberId,
         member_name:(own.data&&own.data.member_name) || (currentRole==="developer"?"Développeur LSF":"Administrateur LSF"),
         system_role:currentRole,
         is_active:true
@@ -1249,69 +1366,83 @@ function compareMembers(a,b){
 function rankClass(category){return category.toLowerCase()}
 function formatRank(member){return CATEGORY_LABELS[member.category]+" "+member.number}
 
-/* BUREAU CENTRAL LSF — bureau 2D, Supabase et présence en direct */
+/* BUREAU CENTRAL LSF — stockage Supabase et espaces isolés */
 let deskWorkspace='shared';
-let deskWindowsZ=20;
-let deskEditorMode='create';
-let deskPresenceChannel=null;
-let deskPresenceProfile=null;
-let deskPresenceReady=false;
+let deskMode='board';
+let deskView={x:0,y:0,scale:1};
+let deskDragging=null;
+let desk3d={renderer:null,scene:null,camera:null,raf:0,keys:{},yaw:0,pitch:0,objects:[],raycaster:null,mouse:null,locked:false,clickHandler:null,changeHandler:null,moveHandler:null,keyDown:null,keyUp:null};
 const DESK_COLORS=['#f0d99f','#d9e3b2','#d7dce0','#e7b5a6'];
-function deskSetStatus(message,good=true){const el=document.getElementById('deskSyncStatus');if(el){el.textContent=message;el.style.color=good?'#9ce5ad':'#f0ad8e';}}
-function deskWorkspacePayload(){return deskWorkspace==='shared'?{workspace_type:'shared',owner_id:null}:{workspace_type:'private',owner_id:currentUser.id};}
-function initDeskBoard(){initDeskDesktop();}
-function initDeskDesktop(){if(!canUseCommandDesk||!currentUser)return;deskSetStatus('INITIALISATION…');deskStartPresence();}
+function deskSetStatus(message,good=true){const el=document.getElementById('deskSyncStatus');if(el){el.textContent=(good?'● ':'! ')+message;el.style.color=good?'#8ef0ad':'#f0ad8e';}}
+function deskWorkspacePayload(){return deskWorkspace==='shared'?{workspace_type:'shared',owner_id:null}:{workspace_type:'private',owner_id:currentMemberId};}
 async function loadDeskNotes(){
   if(!canUseCommandDesk||!currentUser)return;
   deskSetStatus('CHARGEMENT…');
   try{
-    const base=db.from('lsf_command_desk_items').select('id,workspace_type,owner_id,created_by,title,body,x,y,color,pinned,document_type,created_at,updated_at');
-    const q=deskWorkspace==='shared'?base.eq('workspace_type','shared').is('owner_id',null):base.eq('workspace_type','private').eq('owner_id',currentUser.id);
-    const {data,error}=await q.order('created_at',{ascending:false});
+    const base=db.from('lsf_command_desk_items').select('id,workspace_type,owner_id,created_by,title,body,x,y,color,pinned,created_at,updated_at');
+    const q=deskWorkspace==='shared'?base.eq('workspace_type','shared').is('owner_id',null):base.eq('workspace_type','private').eq('owner_id',currentMemberId);
+    const {data,error}=await q.order('created_at',{ascending:true});
     if(error)throw error;
-    deskNotes=(data||[]).map(n=>({...n,x:Number(n.x)||0,y:Number(n.y)||0,document_type:n.document_type||'note'}));
+    deskNotes=(data||[]).map(n=>({...n,x:Number(n.x)||0,y:Number(n.y)||0}));
     renderDeskNotes();deskSetStatus('SYNCHRONISÉ');
-  }catch(error){deskSetStatus('ERREUR DE SYNCHRONISATION',false);console.error('Lecture du bureau impossible :',error);['deskNotesList','deskDocumentsList','deskArchivesList'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="desk-empty-state">Impossible de charger les éléments.<br>Vérifie la colonne document_type dans Supabase et les règles RLS.</div>';});}
+  }catch(error){deskSetStatus('SQL À CONFIGURER',false);console.error('Lecture du bureau impossible :',error);const w=document.getElementById('deskBoardWorld');if(w)w.innerHTML='<div class="desk-empty">La base du Bureau central doit encore être créée dans Supabase.<br>Exécute le SQL fourni avec cette version, puis recharge la page.</div>';}
 }
-function deskFormatDate(value){if(!value)return 'Date inconnue';const d=new Date(value);return Number.isNaN(d.getTime())?'Date inconnue':d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});}
-function deskTypeLabel(type){return type==='document'?'DOCUMENT OFFICIEL':type==='archive'?'ARCHIVE':'NOTE RAPIDE';}
-function deskRenderRecord(note){const type=note.document_type||'note';return `<article class="desk-record ${type} ${note.pinned?'pinned':''}" data-id="${escapeAttribute(note.id)}"><div class="desk-record-type"><span>${deskTypeLabel(type)}</span><span>${note.pinned?'★ ÉPINGLÉ':''}</span></div><h3>${escapeHTML(note.title||'Sans titre')}</h3><p>${escapeHTML(note.body||'Aucun contenu.')}</p><div class="desk-record-meta">${deskFormatDate(note.updated_at||note.created_at)}</div><div class="desk-record-actions"><button data-action="pin">${note.pinned?'Désépingler':'Épingler'}</button><button data-action="edit">Ouvrir / modifier</button><button data-action="delete">Supprimer</button></div></article>`;}
-function deskRenderCollection(id,rows,emptyText){const el=document.getElementById(id);if(!el)return;el.innerHTML=rows.length?`<div class="desk-record-grid">${rows.map(deskRenderRecord).join('')}</div>`:`<div class="desk-empty-state">${emptyText}</div>`;}
 function renderDeskNotes(){
-  const query=(document.getElementById('deskNotesSearch')?.value||'').trim().toLowerCase();
-  const notes=deskNotes.filter(n=>(n.document_type||'note')==='note'&&(!query||`${n.title} ${n.body}`.toLowerCase().includes(query)));
-  const docs=deskNotes.filter(n=>n.document_type==='document');
-  const archives=deskNotes.filter(n=>n.document_type==='archive');
-  deskRenderCollection('deskNotesList',notes,'Aucune note pour le moment. Crée une note pour commencer.');
-  deskRenderCollection('deskDocumentsList',docs,'Aucun document officiel. Crée ton premier document.');
-  deskRenderCollection('deskArchivesList',archives,'Les archives sont vides. Tu peux y conserver les éléments importants.');
-  const count=document.getElementById('deskNoteCount');if(count)count.textContent=deskNotes.length;
-  const pinned=document.getElementById('deskPinnedCount');if(pinned)pinned.textContent=deskNotes.filter(n=>n.pinned).length;
-  const activity=document.getElementById('deskActivityList');if(activity){const rows=[...deskNotes].sort((a,b)=>new Date(b.updated_at||b.created_at||0)-new Date(a.updated_at||a.created_at||0)).slice(0,15);activity.innerHTML=rows.length?rows.map(n=>`<div class="desk-activity-row"><span class="desk-activity-icon">${n.document_type==='archive'?'▣':n.document_type==='document'?'▧':'▤'}</span><div><b>${escapeHTML(n.title||'Sans titre')}</b><small>${deskTypeLabel(n.document_type||'note')} · ${deskFormatDate(n.updated_at||n.created_at)}</small></div></div>`).join(''):'<div class="desk-empty-state">Aucune activité enregistrée.</div>';}
-  document.querySelectorAll('.desk-record').forEach(card=>card.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(!action)return;const id=card.dataset.id;if(action==='pin')toggleDeskPin(id);if(action==='edit')editDeskNote(id);if(action==='delete')deleteDeskNote(id);}));
+  const world=document.getElementById('deskBoardWorld');if(!world)return;
+  world.innerHTML='';world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;
+  if(!deskNotes.length){const empty=document.createElement('div');empty.className='desk-empty';empty.textContent='LE TABLEAU EST VIDE. Ajoute une première note pour commencer.';world.appendChild(empty);}
+  deskNotes.forEach(note=>{
+    const card=document.createElement('article');card.className='desk-note'+(note.pinned?' pinned':'');card.dataset.id=note.id;card.style.left=(Number(note.x)||0)+'px';card.style.top=(Number(note.y)||0)+'px';card.style.background=`linear-gradient(145deg,${note.color||DESK_COLORS[0]},${note.color||DESK_COLORS[0]}dd)`;
+    card.innerHTML=`<span class="desk-note-pin"></span><h3>${escapeHTML(note.title)}</h3><div class="desk-note-body">${escapeHTML(note.body)}</div><div class="desk-note-actions"><button data-action="pin">${note.pinned?'Désépingler':'Épingler'}</button><button data-action="edit">Modifier</button><button data-action="delete">Supprimer</button></div>`;
+    card.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('.desk-note-body'))return;e.stopPropagation();deskDragging={type:'note',id:note.id,startX:e.clientX,startY:e.clientY,origX:Number(note.x)||0,origY:Number(note.y)||0};card.setPointerCapture(e.pointerId);});
+    card.addEventListener('pointermove',e=>{if(!deskDragging||deskDragging.id!==note.id)return;const dx=(e.clientX-deskDragging.startX)/deskView.scale,dy=(e.clientY-deskDragging.startY)/deskView.scale;note.x=deskDragging.origX+dx;note.y=deskDragging.origY+dy;card.style.left=note.x+'px';card.style.top=note.y+'px';});
+    card.addEventListener('pointerup',()=>{if(deskDragging?.id===note.id){deskDragging=null;saveDeskNote(note,{positionOnly:true});}});
+    card.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(action==='pin')toggleDeskPin(note.id);if(action==='edit')editDeskNote(note.id);if(action==='delete')deleteDeskNote(note.id);});
+    world.appendChild(card);
+  });
+  updateDesk3DNotes();
 }
-async function saveDeskNote(note){
-  if(!canUseCommandDesk||!currentUser)return false;
-  const payload={workspace_type:deskWorkspace,owner_id:deskWorkspace==='shared'?null:currentUser.id,created_by:note.created_by||currentUser.id,title:note.title,body:note.body,x:Number(note.x)||0,y:Number(note.y)||0,color:note.color||DESK_COLORS[0],pinned:!!note.pinned,document_type:note.document_type||'note',updated_at:new Date().toISOString()};
-  try{let result;if(note.id)result=await db.from('lsf_command_desk_items').update(payload).eq('id',note.id).select('id').single();else result=await db.from('lsf_command_desk_items').insert(payload).select('id').single();if(result.error)throw result.error;deskSetStatus('ENREGISTRÉ');return true;}
-  catch(error){deskSetStatus('ÉCHEC ENREGISTREMENT',false);console.error(error);alert('Impossible d’enregistrer dans Supabase : '+error.message);return false;}
+async function saveDeskNote(note,{positionOnly=false}={}){
+  if(!canUseCommandDesk||!currentUser)return;
+  const payload={workspace_type:deskWorkspace,owner_id:deskWorkspace==='shared'?null:currentMemberId,created_by:note.created_by||currentMemberId,title:note.title,body:note.body,x:note.x||0,y:note.y||0,color:note.color||DESK_COLORS[0],pinned:!!note.pinned,updated_at:new Date().toISOString()};
+  try{const {error}=await db.from('lsf_command_desk_items').upsert(note.id?{...payload,id:note.id}:payload);if(error)throw error;deskSetStatus('ENREGISTRÉ');}
+  catch(error){deskSetStatus('ÉCHEC ENREGISTREMENT',false);console.error(error);alert('Impossible d’enregistrer la note dans Supabase : '+error.message);}
 }
-function openDeskEditor(type='note',note=null){if(!canUseCommandDesk)return;deskEditorMode=note?'edit':'create';document.getElementById('deskEditorTitle').textContent=note?'Modifier l’élément':'Nouvel élément';document.getElementById('deskEditId').value=note?.id||'';document.getElementById('deskEditTitle').value=note?.title||'';document.getElementById('deskEditType').value=note?.document_type||type;document.getElementById('deskEditBody').value=note?.body||'';document.getElementById('deskEditPinned').checked=!!note?.pinned;document.getElementById('deskNoteEditor').classList.remove('desk-hidden');setTimeout(()=>document.getElementById('deskEditTitle')?.focus(),30);}
-function closeDeskEditor(){document.getElementById('deskNoteEditor')?.classList.add('desk-hidden');}
-async function submitDeskNote(event){event.preventDefault();const id=document.getElementById('deskEditId').value;const old=deskNotes.find(n=>n.id===id);const title=document.getElementById('deskEditTitle').value.trim();if(!title)return;const note={...(old||{}),id:id||undefined,title:title.slice(0,120),body:document.getElementById('deskEditBody').value.trim(),document_type:document.getElementById('deskEditType').value,pinned:document.getElementById('deskEditPinned').checked,x:old?.x||0,y:old?.y||0,color:old?.color||DESK_COLORS[deskNotes.length%DESK_COLORS.length],created_by:old?.created_by||currentUser.id,created_at:old?.created_at||new Date().toISOString()};if(await saveDeskNote(note)){closeDeskEditor();await loadDeskNotes();}}
-async function addDeskNote(type='note'){openDeskEditor(type);}
-async function editDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(note)openDeskEditor(note.document_type||'note',note);}
-async function toggleDeskPin(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;const old=note.pinned;note.pinned=!old;if(!await saveDeskNote(note))note.pinned=old;renderDeskNotes();}
-async function deleteDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note||!confirm('Supprimer définitivement cet élément ?'))return;try{const {error}=await db.from('lsf_command_desk_items').delete().eq('id',id);if(error)throw error;deskNotes=deskNotes.filter(n=>n.id!==id);renderDeskNotes();deskSetStatus('ÉLÉMENT SUPPRIMÉ');}catch(error){alert('Suppression impossible : '+error.message);}}
-function switchDeskWorkspace(workspace){if(!canUseCommandDesk||!['shared','private'].includes(workspace))return;deskWorkspace=workspace;document.getElementById('deskSharedButton').classList.toggle('active',workspace==='shared');document.getElementById('deskPrivateButton').classList.toggle('active',workspace==='private');document.getElementById('deskWorkspaceTitle').textContent=workspace==='shared'?'BUREAU COMMUN':'MON ESPACE PRIVÉ';deskUpdatePresenceWorkspace();loadDeskNotes();}
-function openDeskWindow(name){const win=document.getElementById('deskWindow-'+name);if(!win)return;win.classList.remove('minimized');win.classList.add('open');win.style.zIndex=++deskWindowsZ;deskMakeWindowDraggable(win);if(name==='presence')deskRenderPresence();}
-function closeDeskWindow(name){document.getElementById('deskWindow-'+name)?.classList.remove('open','minimized');}
-function minimizeDeskWindow(name){document.getElementById('deskWindow-'+name)?.classList.remove('open');}
-function deskMakeWindowDraggable(win){if(win.dataset.dragReady)return;win.dataset.dragReady='1';const head=win.querySelector('.desk-window-head');head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;win.style.zIndex=++deskWindowsZ;const parent=document.getElementById('deskWindows').getBoundingClientRect(),rect=win.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,left=rect.left-parent.left,top=rect.top-parent.top;head.setPointerCapture(e.pointerId);const move=ev=>{win.style.left=Math.max(0,Math.min(parent.width-win.offsetWidth,left+ev.clientX-sx))+'px';win.style.top=Math.max(0,Math.min(parent.height-75,top+ev.clientY-sy))+'px';};const up=()=>{head.removeEventListener('pointermove',move);head.removeEventListener('pointerup',up);head.removeEventListener('pointercancel',up);};head.addEventListener('pointermove',move);head.addEventListener('pointerup',up);head.addEventListener('pointercancel',up);});win.addEventListener('pointerdown',()=>win.style.zIndex=++deskWindowsZ);}
-async function deskStartPresence(){if(!currentUser||deskPresenceChannel)return;try{const {data:profile,error}=await db.from('alsf_members').select('member_name,grade_category,grade_number,system_role').eq('user_id',currentUser.id).eq('is_active',true).maybeSingle();if(error)throw error;deskPresenceProfile={user_id:currentUser.id,name:profile?.member_name||'Membre LSF',grade:profile?.grade_category&&profile?.grade_number?`${profile.grade_category} ${profile.grade_number}`:(profile?.system_role||'Membre').toUpperCase(),workspace:deskWorkspace};const channel=db.channel('lsf-command-desk-presence',{config:{private:true,presence:{key:currentUser.id}}});deskPresenceChannel=channel;channel.on('presence',{event:'sync'},deskRenderPresence).on('presence',{event:'join'},deskRenderPresence).on('presence',{event:'leave'},deskRenderPresence).subscribe(async status=>{if(status==='SUBSCRIBED'){deskPresenceReady=true;await channel.track({...deskPresenceProfile,online_at:new Date().toISOString()});deskSetStatus('CONNECTÉ · EN DIRECT');deskRenderPresence();}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){deskSetStatus('PRÉSENCE INDISPONIBLE',false);}});}catch(error){console.warn('Présence du bureau indisponible :',error);deskSetStatus('NOTES SYNCHRONISÉES',true);}}
-async function deskUpdatePresenceWorkspace(){if(!deskPresenceChannel||!deskPresenceProfile)return;deskPresenceProfile.workspace=deskWorkspace;try{await deskPresenceChannel.track({...deskPresenceProfile,online_at:new Date().toISOString()});}catch(error){console.warn('Mise à jour de présence impossible',error);}}
-function deskRenderPresence(){const channel=deskPresenceChannel;let people=[];if(channel){const state=channel.presenceState();people=Object.values(state).flat().filter(p=>p&&p.workspace==='shared');}const unique=[...new Map(people.map(p=>[p.user_id,p])).values()];const count=document.getElementById('deskOnlineCount');if(count)count.textContent=unique.length;const markup=unique.length?unique.map(p=>`<div class="desk-presence-person"><span class="desk-presence-avatar">${escapeHTML(String(p.name||'LS').trim().slice(0,2).toUpperCase())}</span><span><b>${escapeHTML(p.name||'Membre LSF')}</b><small>${escapeHTML(p.grade||'Membre')} · EN LIGNE</small></span></div>`).join(''):'<div class="desk-presence-empty">Aucun autre membre dans le bureau commun pour le moment.</div>';const side=document.getElementById('deskPresencePeople');if(side)side.innerHTML=markup;const panel=document.getElementById('deskPresenceWindow');if(panel)panel.innerHTML=unique.length?`<div class="desk-record-grid">${unique.map(p=>`<article class="desk-record document"><div class="desk-record-type"><span>MEMBRE CONNECTÉ</span><span>● EN LIGNE</span></div><h3>${escapeHTML(p.name||'Membre LSF')}</h3><p>${escapeHTML(p.grade||'Membre')}</p><div class="desk-record-meta">Présence active dans le bureau commun</div></article>`).join('')}</div>`:'<div class="desk-empty-state">Aucun autre membre présent dans le bureau commun. Laisse cette fenêtre ouverte pour apparaître en ligne.</div>';}
-window.addEventListener('beforeunload',()=>{if(deskPresenceChannel)db.removeChannel(deskPresenceChannel);});
+async function addDeskNote(){
+  if(!canUseCommandDesk)return;
+  const title=prompt('Titre de la note :');if(title===null||!title.trim())return;
+  const body=prompt('Contenu de la note :');if(body===null)return;
+  const note={title:title.trim().slice(0,120),body:body.trim(),x:Math.round((180-deskView.x)/deskView.scale+Math.random()*90),y:Math.round((120-deskView.y)/deskView.scale+Math.random()*90),color:DESK_COLORS[deskNotes.length%DESK_COLORS.length],pinned:false};
+  await saveDeskNote(note);await loadDeskNotes();
+}
+async function editDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;const title=prompt('Modifier le titre :',note.title);if(title===null||!title.trim())return;const body=prompt('Modifier le contenu :',note.body);if(body===null)return;note.title=title.trim().slice(0,120);note.body=body.trim();await saveDeskNote(note);renderDeskNotes();}
+async function toggleDeskPin(id){const note=deskNotes.find(n=>n.id===id);if(!note)return;note.pinned=!note.pinned;await saveDeskNote(note);renderDeskNotes();}
+async function deleteDeskNote(id){const note=deskNotes.find(n=>n.id===id);if(!note||!confirm('Supprimer cette note ?'))return;try{const {error}=await db.from('lsf_command_desk_items').delete().eq('id',id);if(error)throw error;deskNotes=deskNotes.filter(n=>n.id!==id);renderDeskNotes();deskSetStatus('NOTE SUPPRIMÉE');}catch(error){alert('Suppression impossible : '+error.message);}}
+async function switchDeskWorkspace(workspace){if(!canUseCommandDesk)return;deskWorkspace=workspace;document.getElementById('deskSharedButton').classList.toggle('active',workspace==='shared');document.getElementById('deskPrivateButton').classList.toggle('active',workspace==='private');document.getElementById('deskWorkspaceTitle').textContent=workspace==='shared'?'BUREAU COMMUN':'MON ESPACE PRIVÉ';deskView={x:0,y:0,scale:1};await loadDeskNotes();}
+function switchDeskMode(mode){deskMode=mode;document.getElementById('deskBoardView').classList.toggle('desk-hidden',mode!=='board');document.getElementById('desk3dView').classList.toggle('desk-hidden',mode!=='3d');document.getElementById('deskBoardMode').classList.toggle('active',mode==='board');document.getElementById('desk3dMode').classList.toggle('active',mode==='3d');document.getElementById('deskModeHelp').textContent=mode==='board'?'Déplace le fond pour naviguer, utilise la molette pour zoomer.':'ZQSD / WASD pour marcher · Souris pour regarder · Échap pour libérer la souris.';if(mode==='3d')startDesk3D();else stopDesk3D();}
+function deskZoom(factor){const board=document.getElementById('deskBoard');if(!board)return;const rect=board.getBoundingClientRect(),cx=rect.width/2,cy=rect.height/2,old=deskView.scale;deskView.scale=Math.max(.35,Math.min(2.5,old*factor));deskView.x=cx-(cx-deskView.x)*deskView.scale/old;deskView.y=cy-(cy-deskView.y)*deskView.scale/old;renderDeskNotes();}
+function deskResetView(){deskView={x:0,y:0,scale:1};renderDeskNotes();}
+function initDeskBoard(){const board=document.getElementById('deskBoard');if(!board||board.dataset.ready)return;board.dataset.ready='1';board.addEventListener('pointerdown',e=>{if(e.target.closest('.desk-note'))return;deskDragging={type:'board',startX:e.clientX,startY:e.clientY,origX:deskView.x,origY:deskView.y};board.classList.add('dragging');board.setPointerCapture(e.pointerId);});board.addEventListener('pointermove',e=>{if(deskDragging?.type!=='board')return;deskView.x=deskDragging.origX+e.clientX-deskDragging.startX;deskView.y=deskDragging.origY+e.clientY-deskDragging.startY;const world=document.getElementById('deskBoardWorld');world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;});board.addEventListener('pointerup',()=>{deskDragging=null;board.classList.remove('dragging');});board.addEventListener('wheel',e=>{e.preventDefault();const factor=e.deltaY<0?1.08:.92;const rect=board.getBoundingClientRect(),cx=e.clientX-rect.left,cy=e.clientY-rect.top,old=deskView.scale;deskView.scale=Math.max(.35,Math.min(2.5,old*factor));deskView.x=cx-(cx-deskView.x)*deskView.scale/old;deskView.y=cy-(cy-deskView.y)*deskView.scale/old;const world=document.getElementById('deskBoardWorld');world.style.transform=`translate(${deskView.x}px,${deskView.y}px) scale(${deskView.scale})`;},{passive:false});}
+
+/* Salle 3D : pièce explorable à la première personne, avec notes interactives */
+function startDesk3D(){if(desk3d.renderer){resizeDesk3D();return;}const host=document.getElementById('desk3dView');if(!host||!window.THREE){deskSetStatus('MOTEUR 3D INDISPONIBLE',false);return;}const T=window.THREE;const scene=new T.Scene();scene.background=new T.Color(0x101414);scene.fog=new T.Fog(0x101414,12,35);const camera=new T.PerspectiveCamera(72,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,1.65,7);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.appendChild(renderer.domElement);scene.add(new T.HemisphereLight(0x9eb7bd,0x21180f,1.4));const lamp=new T.PointLight(0xffd49a,35,22);lamp.position.set(0,4,0);lamp.castShadow=true;scene.add(lamp);
+  function mat(color,rough=.8,metal=0){return new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});}function box(w,h,d,x,y,z,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
+  box(20,.25,20,0,-.15,0,mat(0x30271e));box(20,8,.25,0,3.8,-10,mat(0x242a28));box(.25,8,20,-10,3.8,0,mat(0x1d2524));box(.25,8,20,10,3.8,0,mat(0x1d2524));box(20,8,.25,0,3.8,10,mat(0x202725));
+  // Panneaux muraux et mobilier à l'esthétique atelier de commandement.
+  box(7,2.7,.16,0,3.2,-9.78,mat(0x101a16));box(4.6,.12,2.2,0,1.1,-2,mat(0x503820));box(4.5,.16,2.1,0,2.25,-2,mat(0x30251b));box(.12,1.1,.12,-1.8,1.65,-2.8,mat(0x6a4b2b));box(.12,1.1,.12,1.8,1.65,-2.8,mat(0x6a4b2b));
+  for(let i=0;i<5;i++){box(.5,2.5,.65,-7,1.25,-6+i*2,mat(0x46301f));for(let j=0;j<4;j++)box(.36,.07,.5,-7,0.35+j*.55,-6+i*2,mat([0x657d65,0x92734d,0x596c7a][(i+j)%3]));}
+  for(let i=0;i<4;i++){const c=box(.7,1.1,.7,6,0.55,-6+i*2,mat(0x59402a));c.rotation.y=.04*i;}
+  const desk3dState={scene,camera,renderer,host};desk3d.scene=scene;desk3d.camera=camera;desk3d.renderer=renderer;desk3d.host=host;desk3d.raycaster=new T.Raycaster();desk3d.mouse=new T.Vector2();desk3d.objects=[];updateDesk3DNotes();
+  renderer.domElement.addEventListener('click',()=>{if(!desk3d.locked)renderer.domElement.requestPointerLock?.();});
+  desk3d.changeHandler=()=>{desk3d.locked=document.pointerLockElement===renderer.domElement;};document.addEventListener('pointerlockchange',desk3d.changeHandler);
+  desk3d.moveHandler=e=>{if(!desk3d.locked)return;desk3d.yaw-=e.movementX*.0022;desk3d.pitch=Math.max(-1.25,Math.min(1.25,desk3d.pitch-e.movementY*.0022));camera.rotation.order='YXZ';camera.rotation.set(desk3d.pitch,desk3d.yaw,0);};document.addEventListener('mousemove',desk3d.moveHandler);
+  desk3d.keyDown=e=>{desk3d.keys[e.key.toLowerCase()]=true;};desk3d.keyUp=e=>{desk3d.keys[e.key.toLowerCase()]=false;};document.addEventListener('keydown',desk3d.keyDown);document.addEventListener('keyup',desk3d.keyUp);
+  renderer.domElement.addEventListener('dblclick',e=>{const rect=renderer.domElement.getBoundingClientRect();desk3d.mouse.x=((e.clientX-rect.left)/rect.width)*2-1;desk3d.mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;desk3d.raycaster.setFromCamera(desk3d.mouse,camera);const hit=desk3d.raycaster.intersectObjects(desk3d.objects)[0];if(hit?.object.userData.noteId)editDeskNote(hit.object.userData.noteId);});
+  const tick=()=>{if(!desk3d.renderer)return;desk3d.raf=requestAnimationFrame(tick);const k=desk3d.keys,speed=.095,forward=new T.Vector3(-Math.sin(desk3d.yaw),0,-Math.cos(desk3d.yaw)),right=new T.Vector3(Math.cos(desk3d.yaw),0,-Math.sin(desk3d.yaw));if(k.z||k.w)camera.position.addScaledVector(forward,speed);if(k.s)camera.position.addScaledVector(forward,-speed);if(k.q||k.a)camera.position.addScaledVector(right,-speed);if(k.d)camera.position.addScaledVector(right,speed);camera.position.x=Math.max(-9,Math.min(9,camera.position.x));camera.position.z=Math.max(-9,Math.min(9,camera.position.z));camera.position.y=1.65;renderer.render(scene,camera);};tick();deskSetStatus('SALLE 3D PRÊTE');}
+function updateDesk3DNotes(){if(!desk3d.scene||!window.THREE)return;const T=window.THREE;desk3d.objects.forEach(o=>desk3d.scene.remove(o));desk3d.objects=[];deskNotes.forEach((note,i)=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=320;const ctx=canvas.getContext('2d');ctx.fillStyle=note.color||'#e4d19d';ctx.fillRect(0,0,512,320);ctx.fillStyle='#241f17';ctx.font='bold 34px Georgia';ctx.fillText(String(note.title||'NOTE').slice(0,24),24,58);ctx.font='24px Georgia';const words=String(note.body||'').split(/\s+/);let line='',y=105;for(const word of words){const test=line+word+' ';if(ctx.measureText(test).width>460){ctx.fillText(line,24,y);line=word+' ';y+=32;if(y>270)break;}else line=test;}if(line&&y<290)ctx.fillText(line,24,y);const texture=new T.CanvasTexture(canvas);const mesh=new T.Mesh(new T.PlaneGeometry(1.55,.97),new T.MeshStandardMaterial({map:texture,roughness:.9,side:T.DoubleSide}));mesh.position.set(-3.8+(i%4)*2.5,2.8-Math.floor(i/4)*1.45,-9.55);mesh.userData.noteId=note.id;desk3d.scene.add(mesh);desk3d.objects.push(mesh);});}
+function resizeDesk3D(){if(!desk3d.renderer||!desk3d.host)return;const w=desk3d.host.clientWidth,h=desk3d.host.clientHeight;desk3d.camera.aspect=w/h;desk3d.camera.updateProjectionMatrix();desk3d.renderer.setSize(w,h);}
+function stopDesk3D(){if(desk3d.renderer){cancelAnimationFrame(desk3d.raf);if(document.pointerLockElement===desk3d.renderer.domElement)document.exitPointerLock?.();document.removeEventListener('pointerlockchange',desk3d.changeHandler);document.removeEventListener('mousemove',desk3d.moveHandler);document.removeEventListener('keydown',desk3d.keyDown);document.removeEventListener('keyup',desk3d.keyUp);desk3d.renderer.dispose();desk3d.renderer.domElement.remove();desk3d.renderer=null;desk3d.scene=null;desk3d.camera=null;desk3d.objects=[];}}
+window.addEventListener('resize',()=>{if(desk3d.renderer)resizeDesk3D();});
 
 /* STATISTIQUES */
 function renderStats(){
@@ -1951,7 +2082,7 @@ async function getSharingProfile(){
   if(!currentUser)throw new Error("Session utilisateur introuvable.");
   const {data,error}=await db.from("alsf_members")
     .select("user_id,member_name,grade_category,grade_number,is_active")
-    .eq("user_id",currentUser.id)
+    .eq("user_id",currentMemberId)
     .eq("is_active",true)
     .maybeSingle();
   if(error)throw error;
@@ -1971,7 +2102,7 @@ async function startSharing(){
   try{
     const profile=await getSharingProfile();
     const row={
-      user_id:currentUser.id,
+      user_id:currentMemberId,
       member_name:profile.member_name,
       grade_category:profile.grade_category,
       grade_number:profile.grade_number,
@@ -2019,7 +2150,7 @@ async function startSharing(){
       try{
         await db.from("lsf_member_locations")
           .update({sharing_enabled:false,updated_at:new Date().toISOString()})
-          .eq("user_id",currentUser.id);
+          .eq("user_id",currentMemberId);
       }catch(cleanupError){
         console.warn("Nettoyage du partage après erreur impossible :",cleanupError);
       }
@@ -2042,7 +2173,7 @@ async function saveSharedPosition(position){
   if(lastSharedCoordinates&&elapsed<10000&&moved<15)return;
 
   const row={
-    user_id:currentUser.id,
+    user_id:currentMemberId,
     member_name:sharingProfile.member_name,
     grade_category:sharingProfile.grade_category,
     grade_number:sharingProfile.grade_number,
@@ -2085,7 +2216,7 @@ async function stopSharing(){
   try{
     const {error}=await db.from("lsf_member_locations")
       .update({sharing_enabled:false,updated_at:new Date().toISOString()})
-      .eq("user_id",currentUser.id);
+      .eq("user_id",currentMemberId);
     if(error)throw error;
     sharingEnabled=false;
     activeSharingMode=null;
@@ -2094,7 +2225,7 @@ async function stopSharing(){
     button.classList.add("hidden");
     button.disabled=false;
     document.getElementById("startShareButton").classList.remove("hidden");
-    removeSharedLocationMarker(currentUser.id);
+    removeSharedLocationMarker(currentMemberId);
     setSharingStatus("Partage arrêté. Ta position n'est plus visible par les autres membres.");
     await refreshSharedLocations();
   }catch(error){
@@ -2269,7 +2400,7 @@ function renderMapFeatureLists(){
 function mapFeatureItemHTML(row,type){
   const id=escapeAttribute(row.id);
   const title=escapeHTML(row.name|| (type==="zone"?"Zone sans nom":"Itinéraire sans nom"));
-  const canDelete=!!currentUser&&row.created_by===currentUser.id;
+  const canDelete=!!currentUser&&row.created_by===currentMemberId;
   return '<div class="map-feature-item"><div class="member-info"><div class="member-name">'+title+'</div>'+
     '<div class="member-rank">'+(type==="zone"?"Zone":"Itinéraire")+'</div></div>'+
     '<div class="map-feature-actions"><button class="small-action" onclick="focusMapFeature(&quot;'+id+'&quot;,&quot;'+type+'&quot;)">Voir</button>'+
@@ -2300,7 +2431,7 @@ async function deleteMapFeature(id,type){
   if(!currentUser)return alert("Session introuvable.");
   if(!confirm("Supprimer définitivement cet élément de la carte ?"))return;
   const table=type==="zone"?"lsf_map_zones":"lsf_map_routes";
-  const {error}=await db.from(table).delete().eq("id",id).eq("created_by",currentUser.id);
+  const {error}=await db.from(table).delete().eq("id",id).eq("created_by",currentMemberId);
   if(error){
     console.error("Suppression impossible :",error);
     setMapStatus("Impossible de supprimer cet élément : "+error.message);
@@ -2363,7 +2494,7 @@ function handleStrategicMapClick(event){
 async function saveManualSharedPosition(coordinates){
   if(!sharingEnabled||activeSharingMode!=="manual"||!sharingProfile)return;
   const row={
-    user_id:currentUser.id,
+    user_id:currentMemberId,
     member_name:sharingProfile.member_name,
     grade_category:sharingProfile.grade_category,
     grade_number:sharingProfile.grade_number,
@@ -2400,14 +2531,14 @@ async function finishDrawing(){
   if(mode==="zone"){
     const ring=[...drawingPoints,drawingPoints[0]];
     payload={
-      created_by:currentUser.id,
+      created_by:currentMemberId,
       name:cleanName,
       description:"",
       color:"#43f0a5",
       geometry:{type:"Polygon",coordinates:[ring]}
     };
   }else{
-    payload={created_by:currentUser.id,name:cleanName,description:"",coordinates:drawingPoints};
+    payload={created_by:currentMemberId,name:cleanName,description:"",coordinates:drawingPoints};
   }
   try{
     const {error}=await db.from(table).insert(payload);
@@ -2540,9 +2671,9 @@ async function createArmoryItem(){
   if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024))return status.textContent="Photo invalide : JPG, PNG ou WEBP de 5 Mo maximum.";
   button.disabled=true;button.textContent="Publication…";status.textContent="Enregistrement de l’équipement…";
   try{
-    const {data:profile,error:profileError}=await db.from("alsf_members").select("member_name").eq("user_id",currentUser.id).eq("is_active",true).maybeSingle();if(profileError)throw profileError;if(!profile)throw new Error("Ton profil de membre actif est introuvable.");currentMemberName=profile.member_name;
-    let imagePath=null;if(file){const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";imagePath=currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error:uploadError}=await db.storage.from("lsf-armory-photos").upload(imagePath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;}
-    const {error}=await db.from("lsf_armory_items").insert({name,category,description,owner_id:currentUser.id,owner_name:currentMemberName,image_path:imagePath,status:"available"});if(error){if(imagePath)await db.storage.from("lsf-armory-photos").remove([imagePath]);throw error;}
+    const {data:profile,error:profileError}=await db.from("alsf_members").select("member_name") .eq("user_id",currentMemberId).eq("is_active",true).maybeSingle();if(profileError)throw profileError;if(!profile)throw new Error("Ton profil de membre actif est introuvable.");currentMemberName=profile.member_name;
+    let imagePath=null;if(file){const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";imagePath=currentMemberId+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error:uploadError}=await db.storage.from("lsf-armory-photos").upload(imagePath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;}
+    const {error}=await db.from("lsf_armory_items").insert({name,category,description,owner_id:currentMemberId,owner_name:currentMemberName,image_path:imagePath,status:"available"});if(error){if(imagePath)await db.storage.from("lsf-armory-photos").remove([imagePath]);throw error;}
     document.getElementById("armoryName").value="";document.getElementById("armoryDescription").value="";document.getElementById("armoryPhoto").value="";status.textContent="Équipement ajouté au catalogue.";await loadArmory();toggleArmoryForm(false);
   }catch(error){status.textContent="Ajout impossible : "+error.message;}
   finally{button.disabled=false;button.textContent="Publier l’équipement";}
@@ -2552,17 +2683,17 @@ async function renderArmoryItems(){
   const el=document.getElementById("armoryCatalog");if(!el)return;const q=(document.getElementById("armorySearch")?.value||"").trim().toLocaleLowerCase("fr"),cat=document.getElementById("armoryFilter")?.value||"all",availability=document.getElementById("armoryAvailability")?.value||"all";
   const rows=armoryItems.filter(x=>(cat==="all"||x.category===cat)&&(availability==="all"||x.status===availability)&&(!q||(x.name+" "+x.description+" "+x.owner_name).toLocaleLowerCase("fr").includes(q)));
   if(!rows.length){el.innerHTML='<div class="comm-muted">Aucun équipement ne correspond à cette recherche. Tu peux être le premier à en ajouter un.</div>';return;}
-  el.innerHTML=rows.map(x=>`<article class="armory-card" id="armory-item-${x.id}"><div class="armory-card-photo" id="armory-photo-${x.id}">${x.image_path?'<span class="comm-muted">Chargement de la photo…</span>':'<div class="armory-no-photo">⬡</div>'}</div><div class="armory-card-body"><div class="armory-meta"><span class="armory-chip">${escapeHTML(x.category)}</span><span class="armory-chip ${x.status==='available'?'':'busy'}">${armoryStatusLabel(x.status)}</span></div><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.description||"Aucune description.")}</p><div class="comm-muted">Propriétaire : ${escapeHTML(x.owner_name||"Membre LSF")}</div>${x.status==='loaned'?`<div class="comm-muted">Retour prévu : ${armoryDate(x.due_at)}</div>`:''}<div class="armory-card-actions">${x.owner_id!==currentUser.id&&x.status==='available'?`<button class="comm-small-btn" onclick="requestArmoryItem('${x.id}')">Demander le prêt</button>`:''}${x.owner_id===currentUser.id?`<button class="content-action" onclick="editArmoryItem('${x.id}')">Modifier</button>${x.status==='available'?`<button class="content-action danger" onclick="deleteArmoryItem('${x.id}')">Retirer</button>`:''}`:''}</div></div></article>`).join("");
+  el.innerHTML=rows.map(x=>`<article class="armory-card" id="armory-item-${x.id}"><div class="armory-card-photo" id="armory-photo-${x.id}">${x.image_path?'<span class="comm-muted">Chargement de la photo…</span>':'<div class="armory-no-photo">⬡</div>'}</div><div class="armory-card-body"><div class="armory-meta"><span class="armory-chip">${escapeHTML(x.category)}</span><span class="armory-chip ${x.status==='available'?'':'busy'}">${armoryStatusLabel(x.status)}</span></div><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.description||"Aucune description.")}</p><div class="comm-muted">Propriétaire : ${escapeHTML(x.owner_name||"Membre LSF")}</div>${x.status==='loaned'?`<div class="comm-muted">Retour prévu : ${armoryDate(x.due_at)}</div>`:''}<div class="armory-card-actions">${x.owner_id!==currentMemberId&&x.status==='available'?`<button class="comm-small-btn" onclick="requestArmoryItem('${x.id}')">Demander le prêt</button>`:''}${x.owner_id===currentMemberId?`<button class="content-action" onclick="editArmoryItem('${x.id}')">Modifier</button>${x.status==='available'?`<button class="content-action danger" onclick="deleteArmoryItem('${x.id}')">Retirer</button>`:''}`:''}</div></div></article>`).join("");
   for(const x of rows){if(!x.image_path)continue;const url=await getArmoryPhotoUrl(x.image_path);const box=document.getElementById("armory-photo-"+x.id);if(box&&url)box.innerHTML=`<img src="${escapeAttribute(url)}" alt="${escapeAttribute(x.name)}">`;else if(box)box.innerHTML='<div class="armory-no-photo">⬡</div>';}
 }
 async function requestArmoryItem(id){const item=armoryItems.find(x=>x.id===id);if(!item)return;const days=prompt("Combien de jours souhaites-tu emprunter ce matériel ? (1 à 30)","3");if(days===null)return;const count=Number(days);if(!Number.isInteger(count)||count<1||count>30)return alert("Choisis une durée entre 1 et 30 jours.");const message=prompt("Petit message au propriétaire (facultatif) :","");if(message===null)return;try{const {data,error}=await db.rpc("request_lsf_armory_item",{p_item_id:id,p_days:count,p_message:message.trim()});if(error)throw error;alert("Demande envoyée au propriétaire. Tu seras informé de sa décision dans l’armurerie.");await loadArmory();}catch(error){alert("Demande impossible : "+error.message);}}
-function renderArmoryRequests(){const mine=armoryRequests.filter(r=>r.requester_id===currentUser.id),incoming=armoryRequests.filter(r=>r.owner_id===currentUser.id);const itemName=id=>armoryItems.find(x=>x.id===id)?.name||"Équipement";const statusLabel={pending:"En attente",accepted:"Acceptée",refused:"Refusée",returned:"Terminée",cancelled:"Annulée"};document.getElementById("armoryMyRequests").innerHTML=mine.length?mine.map(r=>`<div class="armory-request"><strong>${escapeHTML(itemName(r.item_id))}</strong><small>${escapeHTML(statusLabel[r.status]||r.status)} · ${r.requested_days} jour(s) · ${armoryDate(r.created_at)}</small>${r.message?`<p>${escapeHTML(r.message)}</p>`:''}${r.status==='pending'?`<button class="content-action danger" onclick="cancelArmoryRequest('${r.id}')">Annuler ma demande</button>`:''}</div>`).join(""):'<div class="comm-muted">Tu n’as envoyé aucune demande.</div>';document.getElementById("armoryIncomingRequests").innerHTML=incoming.length?incoming.map(r=>`<div class="armory-request"><strong>${escapeHTML(itemName(r.item_id))}</strong><small>${escapeHTML(r.requester_name||"Membre LSF")} · ${r.requested_days} jour(s) · ${armoryDate(r.created_at)}</small>${r.message?`<p>${escapeHTML(r.message)}</p>`:''}<div class="armory-card-actions">${r.status==='pending'?`<button class="comm-small-btn" onclick="decideArmoryRequest('${r.id}',true)">Accepter</button><button class="content-action danger" onclick="decideArmoryRequest('${r.id}',false)">Refuser</button>`:''}${r.status==='accepted'?'<span class="armory-chip">Prêt en cours</span>':''}<span class="comm-muted">${escapeHTML(statusLabel[r.status]||r.status)}</span></div></div>`).join(""):'<div class="comm-muted">Aucune demande reçue.</div>';}
-function renderArmoryOwned(){const rows=armoryItems.filter(x=>x.owner_id===currentUser.id);document.getElementById("armoryOwnedItems").innerHTML=rows.length?rows.map(x=>`<div class="armory-owned-row"><div><strong>${escapeHTML(x.name)}</strong><small>${armoryStatusLabel(x.status)}${x.borrower_id?' · Retour prévu le '+armoryDate(x.due_at):''}</small></div>${x.status==='loaned'?`<button class="comm-small-btn" onclick="confirmArmoryReturn('${x.id}')">Confirmer le retour</button>`:''}</div>`).join(""):'<div class="comm-muted">Tu n’as pas encore ajouté de matériel.</div>';}
+function renderArmoryRequests(){const mine=armoryRequests.filter(r=>r.requester_id===currentMemberId),incoming=armoryRequests.filter(r=>r.owner_id===currentMemberId);const itemName=id=>armoryItems.find(x=>x.id===id)?.name||"Équipement";const statusLabel={pending:"En attente",accepted:"Acceptée",refused:"Refusée",returned:"Terminée",cancelled:"Annulée"};document.getElementById("armoryMyRequests").innerHTML=mine.length?mine.map(r=>`<div class="armory-request"><strong>${escapeHTML(itemName(r.item_id))}</strong><small>${escapeHTML(statusLabel[r.status]||r.status)} · ${r.requested_days} jour(s) · ${armoryDate(r.created_at)}</small>${r.message?`<p>${escapeHTML(r.message)}</p>`:''}${r.status==='pending'?`<button class="content-action danger" onclick="cancelArmoryRequest('${r.id}')">Annuler ma demande</button>`:''}</div>`).join(""):'<div class="comm-muted">Tu n’as envoyé aucune demande.</div>';document.getElementById("armoryIncomingRequests").innerHTML=incoming.length?incoming.map(r=>`<div class="armory-request"><strong>${escapeHTML(itemName(r.item_id))}</strong><small>${escapeHTML(r.requester_name||"Membre LSF")} · ${r.requested_days} jour(s) · ${armoryDate(r.created_at)}</small>${r.message?`<p>${escapeHTML(r.message)}</p>`:''}<div class="armory-card-actions">${r.status==='pending'?`<button class="comm-small-btn" onclick="decideArmoryRequest('${r.id}',true)">Accepter</button><button class="content-action danger" onclick="decideArmoryRequest('${r.id}',false)">Refuser</button>`:''}${r.status==='accepted'?'<span class="armory-chip">Prêt en cours</span>':''}<span class="comm-muted">${escapeHTML(statusLabel[r.status]||r.status)}</span></div></div>`).join(""):'<div class="comm-muted">Aucune demande reçue.</div>';}
+function renderArmoryOwned(){const rows=armoryItems.filter(x=>x.owner_id===currentMemberId);document.getElementById("armoryOwnedItems").innerHTML=rows.length?rows.map(x=>`<div class="armory-owned-row"><div><strong>${escapeHTML(x.name)}</strong><small>${armoryStatusLabel(x.status)}${x.borrower_id?' · Retour prévu le '+armoryDate(x.due_at):''}</small></div>${x.status==='loaned'?`<button class="comm-small-btn" onclick="confirmArmoryReturn('${x.id}')">Confirmer le retour</button>`:''}</div>`).join(""):'<div class="comm-muted">Tu n’as pas encore ajouté de matériel.</div>';}
 async function decideArmoryRequest(id,accept){if(!confirm(accept?"Accepter cette demande et enregistrer le prêt ?":"Refuser cette demande ?"))return;try{const {error}=await db.rpc("decide_lsf_armory_request",{p_request_id:id,p_accept:accept});if(error)throw error;await loadArmory();}catch(error){alert("Décision impossible : "+error.message);}}
 async function confirmArmoryReturn(id){if(!confirm("Confirmer que le matériel a bien été rendu ?"))return;try{const {error}=await db.rpc("confirm_lsf_armory_return",{p_item_id:id});if(error)throw error;await loadArmory();}catch(error){alert("Retour impossible : "+error.message);}}
-async function cancelArmoryRequest(id){if(!confirm("Annuler cette demande de prêt ?"))return;try{const {error}=await db.from("lsf_armory_requests").update({status:"cancelled"}).eq("id",id).eq("requester_id",currentUser.id).eq("status","pending");if(error)throw error;await loadArmory();}catch(error){alert("Annulation impossible : "+error.message);}}
-async function deleteArmoryItem(id){if(!confirm("Retirer cet équipement du catalogue ?"))return;const item=armoryItems.find(x=>x.id===id);try{const {error}=await db.from("lsf_armory_items").delete().eq("id",id).eq("owner_id",currentUser.id);if(error)throw error;if(item?.image_path)await db.storage.from("lsf-armory-photos").remove([item.image_path]);await loadArmory();}catch(error){alert("Suppression impossible : "+error.message);}}
-async function editArmoryItem(id){const item=armoryItems.find(x=>x.id===id);if(!item||item.owner_id!==currentUser.id)return;const name=prompt("Nom de l’équipement :",item.name);if(name===null||!name.trim())return;const description=prompt("Description :",item.description||"");if(description===null)return;try{const {error}=await db.from("lsf_armory_items").update({name:name.trim(),description:description.trim()}).eq("id",id).eq("owner_id",currentUser.id);if(error)throw error;await loadArmory();}catch(error){alert("Modification impossible : "+error.message);}}
+async function cancelArmoryRequest(id){if(!confirm("Annuler cette demande de prêt ?"))return;try{const {error}=await db.from("lsf_armory_requests").update({status:"cancelled"}).eq("id",id) .eq("requester_id",currentMemberId).eq("status","pending");if(error)throw error;await loadArmory();}catch(error){alert("Annulation impossible : "+error.message);}}
+async function deleteArmoryItem(id){if(!confirm("Retirer cet équipement du catalogue ?"))return;const item=armoryItems.find(x=>x.id===id);try{const {error}=await db.from("lsf_armory_items").delete().eq("id",id) .eq("owner_id",currentMemberId);if(error)throw error;if(item?.image_path)await db.storage.from("lsf-armory-photos").remove([item.image_path]);await loadArmory();}catch(error){alert("Suppression impossible : "+error.message);}}
+async function editArmoryItem(id){const item=armoryItems.find(x=>x.id===id);if(!item||item.owner_id!==currentMemberId)return;const name=prompt("Nom de l’équipement :",item.name);if(name===null||!name.trim())return;const description=prompt("Description :",item.description||"");if(description===null)return;try{const {error}=await db.from("lsf_armory_items").update({name:name.trim(),description:description.trim()}).eq("id",id) .eq("owner_id",currentMemberId);if(error)throw error;await loadArmory();}catch(error){alert("Modification impossible : "+error.message);}}
 
 let commGroups=[],activeChatGroup=null,chatChannel=null,chatRealtimeChannel=null,forumPosts=[],commAuthorName="Membre LSF";
 function closeGlobalSearch(){const box=document.getElementById("globalSearchResults");if(box)box.classList.add("hidden")}
@@ -2583,10 +2714,10 @@ document.addEventListener("click",e=>{if(!e.target.closest(".global-search"))clo
 /* MESSAGERIE LSF */
 async function initializeCommunications(){
   try{
-    const {data:ownProfile}=await db.from("alsf_members").select("member_name").eq("user_id",currentUser.id).maybeSingle();
+    const {data:ownProfile}=await db.from("alsf_members").select("member_name").eq("user_id",currentMemberId).maybeSingle();
     commAuthorName=ownProfile?.member_name||"Membre LSF";
 
-    const {data:memberships,error:membershipError}=await db.from("lsf_chat_group_members").select("group_id").eq("user_id",currentUser.id);
+    const {data:memberships,error:membershipError}=await db.from("lsf_chat_group_members").select("group_id") .eq("user_id",currentMemberId);
     if(membershipError)throw membershipError;
     const privateGroupIds=(memberships||[]).map(row=>row.group_id);
 
@@ -2599,7 +2730,7 @@ async function initializeCommunications(){
     if(privateIds.length){
       const {data:participants,error:participantsError}=await db.from("lsf_chat_group_members").select("group_id,user_id").in("group_id",privateIds);
       if(participantsError)throw participantsError;
-      const otherIds=[...new Set((participants||[]).filter(row=>row.user_id!==currentUser.id).map(row=>row.user_id))];
+      const otherIds=[...new Set((participants||[]).filter(row=>row.user_id!==currentMemberId).map(row=>row.user_id))];
       let namesById={};
       if(otherIds.length){
         const {data:profiles,error:profilesError}=await db.from("alsf_members").select("user_id,member_name").in("user_id",otherIds);
@@ -2608,7 +2739,7 @@ async function initializeCommunications(){
       }
       commGroups.forEach(group=>{
         if(group.description==="LSF:PRIVATE"){
-          const other=(participants||[]).find(row=>row.group_id===group.id&&row.user_id!==currentUser.id);
+          const other=(participants||[]).find(row=>row.group_id===group.id&&row.user_id!==currentMemberId);
           group.privateLabel=other?(namesById[other.user_id]||"Membre LSF"):"Conversation privée";
           group.displayName=group.privateLabel;
         }
@@ -2637,7 +2768,7 @@ async function loadPrivateChatMembers(){
   select.innerHTML='<option value="">Chargement des membres…</option>';
   const {data,error}=await db.from("alsf_members").select("user_id,member_name,grade_category,grade_number").eq("is_active",true).order("member_name",{ascending:true});
   if(error){select.innerHTML='<option value="">Impossible de charger les membres</option>';document.getElementById("privateChatStatus").textContent=error.message;return;}
-  const active=(data||[]).filter(member=>member.user_id!==currentUser.id);
+  const active=(data||[]).filter(member=>member.user_id!==currentMemberId);
   select.innerHTML='<option value="">Sélectionner un membre…</option>'+active.map(member=>`<option value="${member.user_id}">${escapeHTML(member.member_name)} · ${escapeHTML(member.grade_category||"")} ${escapeHTML(member.grade_number||"")}</option>`).join("");
   if(!active.length)select.innerHTML='<option value="">Aucun autre membre actif</option>';
 }
@@ -2678,11 +2809,11 @@ async function loadChatMessages(){if(!activeChatGroup)return;const el=document.g
   if(error){el.innerHTML='<div class="comm-muted">'+escapeHTML(error.message)+'</div>';return;}
   const rows=data||[];const ids=rows.map(m=>m.id);let likes=[];
   if(ids.length){const result=await db.from("lsf_chat_message_likes").select("message_id,user_id").in("message_id",ids);if(!result.error)likes=result.data||[];}
-  el.innerHTML=rows.length?rows.map(m=>{const mine=m.user_id===currentUser.id,canDelete=mine||isAdmin,count=likes.filter(l=>l.message_id===m.id).length,liked=likes.some(l=>l.message_id===m.id&&l.user_id===currentUser.id);return `<div class="comm-bubble ${mine?'mine':''}"><strong>${escapeHTML(m.author_name||'Membre LSF')}</strong><span>${escapeHTML(m.body).replace(/\n/g,'<br>')}</span><time>${new Date(m.created_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}${m.updated_at?' · modifié':''}</time><div class="content-actions"><button onclick="toggleMessageLike('${m.id}')" class="content-action ${liked?'liked':''}">${liked?'♥':'♡'} ${count}</button>${mine?`<button class="content-action" onclick="editChatMessage('${m.id}')">Modifier</button>`:''}${canDelete?`<button class="content-action danger" onclick="deleteChatMessage('${m.id}')">Supprimer</button>`:''}</div></div>`}).join(""):'<div class="comm-muted">Aucun message. Lance la conversation !</div>';
+  el.innerHTML=rows.length?rows.map(m=>{const mine=m.user_id===currentMemberId,canDelete=mine||isAdmin,count=likes.filter(l=>l.message_id===m.id).length,liked=likes.some(l=>l.message_id===m.id&&l.user_id===currentMemberId);return `<div class="comm-bubble ${mine?'mine':''}"><strong>${escapeHTML(m.author_name||'Membre LSF')}</strong><span>${escapeHTML(m.body).replace(/\n/g,'<br>')}</span><time>${new Date(m.created_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}${m.updated_at?' · modifié':''}</time><div class="content-actions"><button onclick="toggleMessageLike('${m.id}')" class="content-action ${liked?'liked':''}">${liked?'♥':'♡'} ${count}</button>${mine?`<button class="content-action" onclick="editChatMessage('${m.id}')">Modifier</button>`:''}${canDelete?`<button class="content-action danger" onclick="deleteChatMessage('${m.id}')">Supprimer</button>`:''}</div></div>`}).join(""):'<div class="comm-muted">Aucun message. Lance la conversation !</div>';
   el.scrollTop=el.scrollHeight;
 }
-async function toggleMessageLike(id){const {data,error}=await db.from("lsf_chat_message_likes").select("message_id").eq("message_id",id).eq("user_id",currentUser.id).maybeSingle();if(error)return alert(error.message);const result=data?await db.from("lsf_chat_message_likes").delete().eq("message_id",id).eq("user_id",currentUser.id):await db.from("lsf_chat_message_likes").insert({message_id:id,user_id:currentUser.id});if(result.error)alert("Like impossible : "+result.error.message);await loadChatMessages()}
-async function editChatMessage(id){const m=(await db.from("lsf_chat_messages").select("body,user_id").eq("id",id).single()).data;if(!m||m.user_id!==currentUser.id)return alert("Tu peux modifier uniquement tes messages.");const body=prompt("Modifier le message :",m.body);if(body===null||!body.trim())return;const {error}=await db.from("lsf_chat_messages").update({body:body.trim(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert("Modification impossible : "+error.message);else await loadChatMessages()}
+async function toggleMessageLike(id){const {data,error}=await db.from("lsf_chat_message_likes").select("message_id").eq("message_id",id).eq("user_id",currentMemberId).maybeSingle();if(error)return alert(error.message);const result=data?await db.from("lsf_chat_message_likes").delete().eq("message_id",id).eq("user_id",currentMemberId):await db.from("lsf_chat_message_likes").insert({message_id:id,user_id:currentMemberId});if(result.error)alert("Like impossible : "+result.error.message);await loadChatMessages()}
+async function editChatMessage(id){const m=(await db.from("lsf_chat_messages").select("body,user_id").eq("id",id).single()).data;if(!m||m.user_id!==currentMemberId)return alert("Tu peux modifier uniquement tes messages.");const body=prompt("Modifier le message :",m.body);if(body===null||!body.trim())return;const {error}=await db.from("lsf_chat_messages").update({body:body.trim(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert("Modification impossible : "+error.message);else await loadChatMessages()}
 async function deleteChatMessage(id){
   if(!confirm("Supprimer définitivement ce message ?"))return;
   try{
@@ -2694,15 +2825,15 @@ async function deleteChatMessage(id){
 }
 async function sendChatMessage(event){event.preventDefault();const input=document.getElementById("chatMessageInput"),body=input.value.trim();if(!body||!activeChatGroup)return;
   input.disabled=true;
-  try{const {error}=await db.from("lsf_chat_messages").insert({group_id:activeChatGroup,user_id:currentUser.id,author_name:commAuthorName,body});if(error)throw error;input.value="";await loadChatMessages();}
+  try{const {error}=await db.from("lsf_chat_messages").insert({group_id:activeChatGroup,user_id:currentMemberId,author_name:commAuthorName,body});if(error)throw error;input.value="";await loadChatMessages();}
   catch(error){alert("Message non envoyé : "+error.message)}finally{input.disabled=false;input.focus()}
 }
 function insertChatEmoji(emoji){const input=document.getElementById("chatMessageInput");input.value+=emoji;input.focus()}
 function switchCommTab(tab){const chat=tab==="chat";document.getElementById("chatWorkspace").classList.toggle("hidden",!chat);document.getElementById("forumWorkspace").classList.toggle("hidden",chat);document.getElementById("chatTabButton").classList.toggle("active",chat);document.getElementById("forumTabButton").classList.toggle("active",!chat);if(!chat)loadForumPosts()}
 async function loadForumPosts(){const {data,error}=await db.from("lsf_forum_posts").select("id,title,body,author_id,author_name,author_role,created_at,updated_at").order("created_at",{ascending:false}).limit(100);if(error){document.getElementById("forumPosts").innerHTML='<div class="comm-muted">'+escapeHTML(error.message)+'</div>';return;}forumPosts=data||[];renderForumPosts()}
-async function renderForumPosts(){const el=document.getElementById("forumPosts");if(!el)return;const ids=forumPosts.map(p=>p.id);let likes=[];if(ids.length){const result=await db.from("lsf_forum_post_likes").select("post_id,user_id").in("post_id",ids);if(!result.error)likes=result.data||[];}el.innerHTML=forumPosts.length?forumPosts.map(p=>{const mine=p.author_id===currentUser.id,canDelete=mine||isAdmin,count=likes.filter(l=>l.post_id===p.id).length,liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser.id);return `<article class="forum-card"><div class="comm-muted">${escapeHTML(p.author_name||p.author_role||'Équipe LSF')} · ${new Date(p.created_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}${p.updated_at?' · modifié':''}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.body)}</p><div class="content-actions"><button onclick="toggleForumLike('${p.id}')" class="content-action ${liked?'liked':''}">${liked?'♥':'♡'} ${count}</button>${mine?`<button class="content-action" onclick="editForumPost('${p.id}')">Modifier</button>`:''}${canDelete?`<button class="content-action danger" onclick="deleteForumPost('${p.id}')">Supprimer</button>`:''}</div></article>`}).join(""):'<div class="comm-muted" style="padding:16px 0">Aucune publication pour le moment.</div>'}
-async function toggleForumLike(id){const {data,error}=await db.from("lsf_forum_post_likes").select("post_id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(error)return alert(error.message);const result=data?await db.from("lsf_forum_post_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("lsf_forum_post_likes").insert({post_id:id,user_id:currentUser.id});if(result.error)alert("Like impossible : "+result.error.message);await loadForumPosts()}
-async function editForumPost(id){const p=forumPosts.find(x=>x.id===id);if(!p||p.author_id!==currentUser.id)return alert("Tu peux modifier uniquement tes publications.");const title=prompt("Modifier le titre :",p.title);if(title===null||!title.trim())return;const body=prompt("Modifier le contenu :",p.body);if(body===null||!body.trim())return;const {error}=await db.from("lsf_forum_posts").update({title:title.trim(),body:body.trim(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert("Modification impossible : "+error.message);else await loadForumPosts()}
+async function renderForumPosts(){const el=document.getElementById("forumPosts");if(!el)return;const ids=forumPosts.map(p=>p.id);let likes=[];if(ids.length){const result=await db.from("lsf_forum_post_likes").select("post_id,user_id").in("post_id",ids);if(!result.error)likes=result.data||[];}el.innerHTML=forumPosts.length?forumPosts.map(p=>{const mine=p.author_id===currentMemberId,canDelete=mine||isAdmin,count=likes.filter(l=>l.post_id===p.id).length,liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentMemberId);return `<article class="forum-card"><div class="comm-muted">${escapeHTML(p.author_name||p.author_role||'Équipe LSF')} · ${new Date(p.created_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}${p.updated_at?' · modifié':''}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.body)}</p><div class="content-actions"><button onclick="toggleForumLike('${p.id}')" class="content-action ${liked?'liked':''}">${liked?'♥':'♡'} ${count}</button>${mine?`<button class="content-action" onclick="editForumPost('${p.id}')">Modifier</button>`:''}${canDelete?`<button class="content-action danger" onclick="deleteForumPost('${p.id}')">Supprimer</button>`:''}</div></article>`}).join(""):'<div class="comm-muted" style="padding:16px 0">Aucune publication pour le moment.</div>'}
+async function toggleForumLike(id){const {data,error}=await db.from("lsf_forum_post_likes").select("post_id").eq("post_id",id).eq("user_id",currentMemberId).maybeSingle();if(error)return alert(error.message);const result=data?await db.from("lsf_forum_post_likes").delete().eq("post_id",id).eq("user_id",currentMemberId):await db.from("lsf_forum_post_likes").insert({post_id:id,user_id:currentMemberId});if(result.error)alert("Like impossible : "+result.error.message);await loadForumPosts()}
+async function editForumPost(id){const p=forumPosts.find(x=>x.id===id);if(!p||p.author_id!==currentMemberId)return alert("Tu peux modifier uniquement tes publications.");const title=prompt("Modifier le titre :",p.title);if(title===null||!title.trim())return;const body=prompt("Modifier le contenu :",p.body);if(body===null||!body.trim())return;const {error}=await db.from("lsf_forum_posts").update({title:title.trim(),body:body.trim(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert("Modification impossible : "+error.message);else await loadForumPosts()}
 async function deleteForumPost(id){
   if(!confirm("Supprimer définitivement cette publication ?"))return;
   try{
@@ -2713,7 +2844,7 @@ async function deleteForumPost(id){
   }catch(error){alert("Suppression de la publication refusée par Supabase : "+(error.message||error));}
 }
 async function publishForumPost(){if(!isAdmin)return alert("Publication réservée aux administrateurs et développeurs.");const title=document.getElementById("forumTitleInput").value.trim(),body=document.getElementById("forumBodyInput").value.trim();if(title.length<3||body.length<5)return alert("Ajoute un titre et un contenu plus complet.");
-  try{const {error}=await db.from("lsf_forum_posts").insert({title,body,author_id:currentUser.id,author_name:commAuthorName,author_role:isDeveloper?"DÉVELOPPEUR":"ADMINISTRATEUR"});if(error)throw error;document.getElementById("forumTitleInput").value="";document.getElementById("forumBodyInput").value="";await loadForumPosts();alert("Publication mise en ligne.");}catch(error){alert("Publication impossible : "+error.message)}
+  try{const {error}=await db.from("lsf_forum_posts").insert({title,body,author_id:currentMemberId,author_name:commAuthorName,author_role:isDeveloper?"DÉVELOPPEUR":"ADMINISTRATEUR"});if(error)throw error;document.getElementById("forumTitleInput").value="";document.getElementById("forumBodyInput").value="";await loadForumPosts();alert("Publication mise en ligne.");}catch(error){alert("Publication impossible : "+error.message)}
 }
 
 /* SERVICE WORKER */
@@ -2729,11 +2860,20 @@ if("serviceWorker" in navigator){
 setInterval(async()=>{
   if(isReady||!currentUser)return;
   try{
-    const {data,error}=await db.from("lsf_applications").select("status").eq("applicant_id",currentUser.id).maybeSingle();
-    if(error)throw error;
+    let application=null;
+    if(currentMemberId){
+      const result=await db.from("lsf_applications").select("status").eq("applicant_id",currentMemberId).maybeSingle();
+      if(result.error)throw result.error;
+      application=result.data;
+    }
+    if(!application&&(!currentMemberId||currentMemberId!==currentUser.id)){
+      const result=await db.from("lsf_applications").select("status").eq("applicant_id",currentUser.id).maybeSingle();
+      if(result.error)throw result.error;
+      application=result.data;
+    }
     const {data:role,error:roleError}=await db.rpc("get_lsf_role");
     if(roleError)throw roleError;
-    if(role==="admin"||role==="developer"||(data&&data.status==="accepted"))await initializeApp();
+    if(role==="admin"||role==="developer"||(application&&application.status==="accepted"))await initializeApp();
   }catch(error){
     console.error("Vérification automatique de l'accès :",error);
   }
