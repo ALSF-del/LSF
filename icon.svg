@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="100" fill="#080d12"/>
-  <rect x="18" y="18" width="476" height="476" rx="88" fill="none" stroke="#35e69a" stroke-width="8"/>
-  <path d="M256 75 L410 155 L380 340 L256 435 L132 340 L102 155 Z" fill="#12342b" stroke="#35e69a" stroke-width="12"/>
-  <path d="M256 135 L355 185 L335 315 L256 375 L177 315 L157 185 Z" fill="none" stroke="#39c9ed" stroke-width="5"/>
-  <text x="256" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="900" letter-spacing="1" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#35e69a">ALSF</text>
+  <rect width="476" height="476" x="18" y="18" rx="88"
+        fill="none" stroke="#35e69a" stroke-width="8"/>
+
+  <path d="M256 75 L410 155 L380 340 L256 435 L132 340 L102 155 Z"
+        fill="#12342b" stroke="#35e69a" stroke-width="12"/>
+
+  <path d="M256 135 L355 185 L335 315 L256 375 L177 315 L157 185 Z"
+        fill="none" stroke="#39c9ed" stroke-width="5"/>
+
+  <text x="256" y="256"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        font-family="Arial,sans-serif"
+        font-size="68"
+        font-weight="900"
+        letter-spacing="2"
+        fill="#35e69a">LSF</text>
+
   <circle cx="256" cy="100" r="8" fill="#39c9ed"/>
 </svg>
