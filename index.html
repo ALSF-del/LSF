@@ -659,7 +659,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_K1a5f8DU7-HijfRB4UiDSQ_uD_eB230";
 const PHOTO_BUCKET = "lsf-application-photos";
 const CATEGORY_ORDER = ["DELTA", "ALPHA", "LIMA"];
 const CATEGORY_LABELS = {DELTA:"DELTA",ALPHA:"ALPHA",LIMA:"LIMA"};
-const APPLICATION_CATEGORIES = ["DELTA", "ALPHA"];
+const APPLICATION_CATEGORIES = ["DELTA", "ALPHA", "LIMA"];
 const RANK_TIER = {DELTA:0,ALPHA:1,LIMA:1};
 
 /* SESSION PERSISTANTE */
@@ -1407,7 +1407,7 @@ function renderApplications(applications){
         <div class="application-controls">
           <div class="field">
             <label for="application-grade-${id}">GRADE À ATTRIBUER</label>
-            <select id="application-grade-${id}"><option value="DELTA">DELTA</option><option value="ALPHA">ALPHA</option></select>
+            <select id="application-grade-${id}"><option value="DELTA">DELTA</option><option value="ALPHA">ALPHA</option><option value="LIMA">LIMA</option></select>
           </div>
           <div class="field">
             <label for="application-number-${id}">NUMÉRO</label>
