@@ -295,6 +295,23 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .content-action{border:1px solid var(--line);background:#09151a;color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
 .content-action:hover,.content-action.liked{border-color:var(--green);color:var(--green);box-shadow:0 0 8px #00ff8830}
 .content-action.danger:hover{border-color:#ff6262;color:#ff7777;box-shadow:none}
+
+/* BUREAU DE COMMANDEMENT — tableau personnel du chef suprême et des développeurs */
+.command-desk{position:relative;overflow:hidden;padding:clamp(16px,3vw,28px);border:1px solid #765b3b;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#8d63302b,transparent 45%),linear-gradient(145deg,#241d18,#151411 62%,#101411);box-shadow:0 24px 60px #0009,inset 0 1px #ffffff18}
+.command-desk:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.19;background:repeating-linear-gradient(3deg,transparent 0 22px,#c18b4c12 23px,#0000 25px),linear-gradient(90deg,#0004,transparent 18%,transparent 82%,#0005)}
+.desk-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;margin-bottom:18px;border:1px solid #80613d;border-radius:12px;background:linear-gradient(180deg,#403022,#211a14);box-shadow:0 7px 0 #100d0a,0 13px 22px #0008,inset 0 1px #ffffff22}
+.desk-top small{display:block;color:#d0aa73;font-size:9px;letter-spacing:2px;font-weight:900}.desk-top strong{display:block;margin-top:5px;font-size:18px;letter-spacing:1px;color:#f1dfbd;text-shadow:0 2px #000}
+.desk-status{font-size:9px;letter-spacing:1.5px;color:#8ef0ad;border:1px solid #4d9a6255;border-radius:7px;padding:8px 10px;background:#15301e;white-space:nowrap;box-shadow:inset 0 0 12px #42f08018}
+.desk-toolbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}
+.desk-toolbar p{font-size:11px;color:#b5a58f}.desk-add{border:1px solid #a87d45;border-radius:9px;padding:11px 15px;color:#f4d7a4;font-weight:900;font-size:11px;letter-spacing:1px;background:linear-gradient(180deg,#78552f,#49311d);box-shadow:0 4px 0 #21170f,0 8px 16px #0008,inset 0 1px #ffffff30;transition:.15s}.desk-add:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.desk-board{position:relative;min-height:320px;padding:16px;border:1px solid #52614c;border-radius:12px;background-color:#172019;background-image:linear-gradient(#8ba77b12 1px,transparent 1px),linear-gradient(90deg,#8ba77b12 1px,transparent 1px),radial-gradient(ellipse at center,#263328,#121a15 85%);background-size:28px 28px,28px 28px,auto;box-shadow:inset 0 12px 30px #0008,0 5px 0 #090e0b;}
+.desk-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid #a6c29b35;color:#b5c7aa;font-size:9px;letter-spacing:2px;font-weight:900}.desk-count{color:#7ee3a1}
+.desk-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:15px;align-items:start}
+.desk-note{position:relative;min-height:155px;padding:16px 15px 13px;border:1px solid #c9a96d66;border-radius:3px;color:#261f16;background:linear-gradient(145deg,#f0d99f,#c7a86c);box-shadow:3px 8px 13px #0009, inset 0 1px #fff9;transform:rotate(var(--tilt,0deg));transition:transform .2s,box-shadow .2s;overflow-wrap:anywhere}
+.desk-note:nth-child(4n+2){--tilt:1.1deg;background:linear-gradient(145deg,#d9e3b2,#a8b77c);border-color:#d6e5a477}.desk-note:nth-child(4n+3){--tilt:-.8deg;background:linear-gradient(145deg,#d7dce0,#aeb9c1);border-color:#e4edf477}.desk-note:nth-child(4n){--tilt:.6deg;background:linear-gradient(145deg,#e7b5a6,#bf8278);border-color:#f0c2b677}.desk-note:hover{transform:translateY(-5px) rotate(0deg);box-shadow:5px 14px 22px #000b;z-index:2}
+.desk-note.pinned{outline:2px solid #e6bd65;outline-offset:3px}.desk-note-pin{position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#bd4c35 42%,#581d18 75%);box-shadow:0 2px 4px #0009}.desk-note h3{padding:4px 22px 9px 0;color:#292016;font-family:Georgia,serif;font-size:16px;border-bottom:1px solid #3b2d1d35}.desk-note-body{padding-top:10px;color:#33291d;font-family:Georgia,serif;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.desk-note-date{margin-top:13px;color:#4d402d;font-size:9px;opacity:.8}.desk-note-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}.desk-note-actions button{border:1px solid #45351f55;border-radius:5px;padding:5px 8px;background:#ffffff45;color:#332719;font-size:10px;font-weight:800}.desk-note-actions button:hover{background:#ffffff9c}.desk-empty{grid-column:1/-1;padding:45px 15px;text-align:center;color:#9eb19a;font-size:12px;line-height:1.8}.desk-foot{position:relative;margin-top:16px;color:#887b68;font-size:9px;letter-spacing:1px;text-align:right}
+@media(max-width:650px){.desk-top{align-items:flex-start;flex-direction:column}.desk-board{padding:11px}.desk-notes{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -411,6 +428,7 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
         <button class="nav-btn" data-page="armory" onclick="showPage('armory')"><span class="nav-icon">⬡</span>Armurerie</button>
         <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-icon">♙</span>Effectifs</button>
         <button class="nav-btn" data-page="admin" onclick="showPage('admin')"><span class="nav-icon">⚙</span>Administration</button>
+        <button id="commandDeskNav" class="nav-btn hidden" data-page="commandDesk" onclick="showPage('commandDesk')"><span class="nav-icon">▣</span>Bureau de commandement</button>
       </nav>
       <div class="side-foot">LSF // ACCÈS INTERNE<br>INTERFACE DE COMMANDEMENT</div>
     </aside>
@@ -446,6 +464,30 @@ p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
           <button class="module-card" onclick="showPage('armory')"><div class="module-icon">⬡</div><div class="module-title">Armurerie</div><div class="module-desc">Catalogue de matériel, prêts entre membres et suivi des équipements.</div></button>
           <button class="module-card" onclick="showPage('members')"><div class="module-icon">♙</div><div class="module-title">Gestion des effectifs</div><div class="module-desc">Consulter et gérer les grades des membres.</div></button>
           <button class="module-card" onclick="showPage('admin')"><div class="module-icon">⚙</div><div class="module-title">Administration</div><div class="module-desc">Informations et paramètres de l'interface.</div></button>
+        </div>
+      </section>
+
+      <!-- BUREAU DE COMMANDEMENT PRIVÉ -->
+      <section id="commandDesk" class="page hidden">
+        <div class="page-head">
+          <div class="eyebrow">LSF <span class="slash">/</span> ACCÈS RESTREINT</div>
+          <h1>Bureau de commandement</h1>
+          <p>Espace de travail réservé au DELTA 1 et aux développeurs.</p>
+        </div>
+        <div class="command-desk">
+          <div class="desk-top">
+            <div><small>LSF // SALLE DE DIRECTION</small><strong>TABLEAU DE PLANIFICATION</strong></div>
+            <div class="desk-status">● SESSION PRIVILÉGIÉE</div>
+          </div>
+          <div class="desk-toolbar">
+            <p>Consigne, rappel, idée ou plan d'action : garde tout sous la main.</p>
+            <button class="desk-add" onclick="addDeskNote()">＋ NOUVELLE NOTE</button>
+          </div>
+          <div class="desk-board">
+            <div class="desk-board-head"><span>TABLEAU CENTRAL // NOTES ET RAPPELS</span><span class="desk-count" id="deskNoteCount">0 NOTE</span></div>
+            <div class="desk-notes" id="deskNotes"></div>
+          </div>
+          <div class="desk-foot">ARCHIVES LOCALES · NOTES CONSERVÉES SUR CET APPAREIL</div>
         </div>
       </section>
 
@@ -681,6 +723,9 @@ let currentRole=null;
 let members=[];
 let isAdmin=false;
 let isDeveloper=false;
+let isDeltaOne=false;
+let canUseCommandDesk=false;
+let deskNotes=[];
 let isReady=false;
 let deferredInstallPrompt=null;
 
@@ -781,6 +826,14 @@ async function initializeApp(){
     isAdmin=currentRole==="admin"||currentRole==="developer";
     isDeveloper=currentRole==="developer";
 
+    // Le bureau est réservé aux développeurs et au titulaire actif du DELTA 1.
+    const {data:deskProfile,error:deskProfileError}=await db.from("alsf_members")
+      .select("grade_category,grade_number,is_active")
+      .eq("user_id",currentUser.id).maybeSingle();
+    if(deskProfileError)console.warn("Vérification du DELTA 1 impossible :",deskProfileError.message);
+    isDeltaOne=!!deskProfile&&deskProfile.is_active===true&&deskProfile.grade_category==="DELTA"&&Number(deskProfile.grade_number)===1;
+    canUseCommandDesk=isDeveloper||isDeltaOne;
+
     const {data:application,error:applicationError}=await db
       .from("lsf_applications")
       .select("id, applicant_id, applicant_name, status, admin_note, created_at")
@@ -820,6 +873,9 @@ async function initializeApp(){
     isReady=true;
     setConnectionState("SUPABASE CONNECTÉ",true);
     updateAccessUI();
+    const deskNav=document.getElementById("commandDeskNav");
+    if(deskNav)deskNav.classList.toggle("hidden",!canUseCommandDesk);
+    if(canUseCommandDesk)loadDeskNotes();
 
     const banner=document.getElementById("applicationStatusBanner");
     if(application&&application.status==="accepted"&&!isAdmin){
@@ -1043,6 +1099,7 @@ function updateAccessUI(){
 /* NAVIGATION */
 function showPage(page){
   if(!isReady)return;
+  if(page==="commandDesk"&&!canUseCommandDesk)return alert("Accès réservé au DELTA 1 et aux développeurs.");
   const selected=document.getElementById(page);
   if(!selected)return;
   document.querySelectorAll("main > section").forEach(section=>section.classList.add("hidden"));
@@ -1059,6 +1116,7 @@ function showPage(page){
   if(page==="armory")loadArmory();
   if(page==="home")renderStats();
   if(page==="admin"&&isAdmin)loadApplications();
+  if(page==="commandDesk")renderDeskNotes();
 
   if(page==="map"){
     initializeStrategicMap();
@@ -1163,6 +1221,39 @@ function compareMembers(a,b){
 }
 function rankClass(category){return category.toLowerCase()}
 function formatRank(member){return CATEGORY_LABELS[member.category]+" "+member.number}
+
+/* BUREAU DE COMMANDEMENT — notes privées, sans limite pratique */
+function deskStorageKey(){return "lsf_command_desk_notes_"+(currentUser?.id||"unknown")}
+function loadDeskNotes(){
+  if(!canUseCommandDesk||!currentUser)return;
+  try{const parsed=JSON.parse(localStorage.getItem(deskStorageKey())||"[]");deskNotes=Array.isArray(parsed)?parsed.filter(n=>n&&typeof n.id==="string"&&typeof n.title==="string"&&typeof n.body==="string"):[];}
+  catch(error){console.warn("Lecture des notes du bureau impossible :",error);deskNotes=[];}
+  renderDeskNotes();
+}
+function saveDeskNotes(){
+  try{localStorage.setItem(deskStorageKey(),JSON.stringify(deskNotes));renderDeskNotes();}
+  catch(error){alert("Enregistrement impossible. Le stockage de ce navigateur est peut-être plein.");console.error(error);}
+}
+function renderDeskNotes(){
+  const container=document.getElementById("deskNotes");if(!container)return;
+  const count=document.getElementById("deskNoteCount");if(count)count.textContent=deskNotes.length+" NOTE"+(deskNotes.length>1?"S":"");
+  const sorted=[...deskNotes].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||(b.createdAt||0)-(a.createdAt||0));
+  container.innerHTML=sorted.length?sorted.map(note=>`<article class="desk-note ${note.pinned?"pinned":""}"><span class="desk-note-pin"></span><h3>${escapeHTML(note.title)}</h3><div class="desk-note-body">${escapeHTML(note.body)}</div><div class="desk-note-date">${note.updatedAt?"MODIFIÉE":"CRÉÉE"} · ${new Date(note.updatedAt||note.createdAt||Date.now()).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</div><div class="desk-note-actions"><button onclick="toggleDeskPin('${escapeAttribute(note.id)}')">${note.pinned?"Désépingler":"Épingler"}</button><button onclick="editDeskNote('${escapeAttribute(note.id)}')">Modifier</button><button onclick="deleteDeskNote('${escapeAttribute(note.id)}')">Supprimer</button></div></article>`).join(""):'<div class="desk-empty">LE TABLEAU EST VIDE.<br>Ajoute une première note pour commencer à organiser le QG.</div>';
+}
+function addDeskNote(){
+  if(!canUseCommandDesk)return;
+  const title=prompt("Titre de la note :");if(title===null||!title.trim())return;
+  const body=prompt("Contenu de la note :");if(body===null)return;
+  const now=Date.now();deskNotes.unshift({id:now.toString(36)+Math.random().toString(36).slice(2,7),title:title.trim().slice(0,100),body:body.trim(),createdAt:now,pinned:false});saveDeskNotes();
+}
+function editDeskNote(id){
+  if(!canUseCommandDesk)return;const note=deskNotes.find(n=>n.id===id);if(!note)return;
+  const title=prompt("Modifier le titre :",note.title);if(title===null||!title.trim())return;
+  const body=prompt("Modifier le contenu :",note.body);if(body===null)return;
+  note.title=title.trim().slice(0,100);note.body=body.trim();note.updatedAt=Date.now();saveDeskNotes();
+}
+function toggleDeskPin(id){if(!canUseCommandDesk)return;const note=deskNotes.find(n=>n.id===id);if(!note)return;note.pinned=!note.pinned;saveDeskNotes();}
+function deleteDeskNote(id){if(!canUseCommandDesk)return;const note=deskNotes.find(n=>n.id===id);if(!note)return;if(!confirm("Supprimer définitivement cette note ?"))return;deskNotes=deskNotes.filter(n=>n.id!==id);saveDeskNotes();}
 
 /* STATISTIQUES */
 function renderStats(){
