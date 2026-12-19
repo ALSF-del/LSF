@@ -1,11 +1,13 @@
 
-const CACHE_NAME = "alsf-shell-v3";
+const CACHE_NAME = "lsf-shell-v4";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -21,7 +23,8 @@ self.addEventListener("activate", event => {
     caches.keys()
       .then(keys => Promise.all(
         keys.filter(key =>
-          key.startsWith("alsf-shell-") &&
+          (key.startsWith("alsf-shell-") ||
+           key.startsWith("lsf-shell-")) &&
           key !== CACHE_NAME
         ).map(key => caches.delete(key))
       ))
@@ -53,7 +56,6 @@ self.addEventListener("fetch", event => {
         })
         .catch(async () => {
           const cachedPage = await caches.match("./index.html");
-
           return cachedPage || Response.error();
         })
     );
