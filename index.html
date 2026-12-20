@@ -1791,19 +1791,75 @@ function renderMembers(){
 
 /* HISTORIQUE DES GRADES ET DES RÔLES */
 
+  
+/* HISTORIQUE DES GRADES ET DES RÔLES */
+async function loadMemberHistory(){
+  const gradePanel=document.getElementById("gradeHistoryPanel");
+  const rolePanel=document.getElementById("roleHistoryPanel");
+
+  if(gradePanel)gradePanel.classList.toggle("hidden",!isAdmin);
+  if(rolePanel)rolePanel.classList.toggle("hidden",!isDeveloper);
+
+  if(isAdmin){
+    const target=document.getElementById("gradeHistoryList");
+    try{
+      const {data,error}=await db.from("lsf_grade_history")
+        .select("member_name,old_grade_category,old_grade_number,new_grade_category,new_grade_number,changed_at")
+        .order("changed_at",{ascending:false})
+        .limit(25);
+
+      if(error)throw error;
+
+      target.innerHTML=data&&data.length?data.map(row=>{
+        const oldRank=row.old_grade_category
+          ?row.old_grade_category+" "+row.old_grade_number
+          :"Aucun grade";
+        const date=new Date(row.changed_at).toLocaleString("fr-FR");
+
+        return `<div class="member">
+          <div class="member-info">
+            <div class="member-name">${escapeHTML(row.member_name)}</div>
+            <div class="member-rank">${escapeHTML(oldRank)} → ${escapeHTML(row.new_grade_category+" "+row.new_grade_number)}</div>
+          </div>
+          <span class="panel-note">${escapeHTML(date)}</span>
+        </div>`;
+      }).join(""):'<div class="empty">Aucun changement de grade enregistré.</div>';
+
+    }catch(error){
+      target.innerHTML='<div class="empty">Historique indisponible : '+escapeHTML(error.message)+'</div>';
+    }
+  }
+
   if(isDeveloper){
     const target=document.getElementById("roleHistoryList");
     try{
-      const {data,error}=await db.from("lsf_role_history").select("member_name,old_role,new_role,changed_at").order("changed_at",{ascending:false}).limit(25);
+      const {data,error}=await db.from("lsf_role_history")
+        .select("member_name,old_role,new_role,changed_at")
+        .order("changed_at",{ascending:false})
+        .limit(25);
+
       if(error)throw error;
+
       target.innerHTML=data&&data.length?data.map(row=>{
         const oldRole=row.old_role||"Aucun rôle";
         const date=new Date(row.changed_at).toLocaleString("fr-FR");
-        return `<div class="member"><div class="member-info"><div class="member-name">${escapeHTML(row.member_name)}</div><div class="member-rank">${escapeHTML(oldRole)} → ${escapeHTML(row.new_role)}</div></div><span class="panel-note">${escapeHTML(date)}</span></div>`;
+
+        return `<div class="member">
+          <div class="member-info">
+            <div class="member-name">${escapeHTML(row.member_name)}</div>
+            <div class="member-rank">${escapeHTML(oldRole)} → ${escapeHTML(row.new_role)}</div>
+          </div>
+          <span class="panel-note">${escapeHTML(date)}</span>
+        </div>`;
       }).join(""):'<div class="empty">Aucun changement de rôle enregistré.</div>';
-    }catch(error){target.innerHTML='<div class="empty">Historique indisponible : '+escapeHTML(error.message)+'</div>';}
+
+    }catch(error){
+      target.innerHTML='<div class="empty">Historique indisponible : '+escapeHTML(error.message)+'</div>';
+    }
   }
 }
+
+/* MODIFICATION MANUELLE DU GRADE */
 
 /* MODIFICATION MANUELLE DU GRADE */
 async function editMember(id){
