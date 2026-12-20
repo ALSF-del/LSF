@@ -1561,14 +1561,23 @@ function openApplicationsFromMembers(){
 }
 
 /* CHARGEMENT DES MEMBRES */
+
 async function loadMembers(){
   const {data,error}=await db.from("lsf_directory_members")
-    .select("id, user_id, member_name, grade_category, grade_number")
+    .select("id, member_name, grade_category, grade_number")
     .order("grade_number",{ascending:true});
+
   if(error)throw error;
 
   const directory=(data||[])
-    .map(row=>({id:row.id,userId:row.user_id||null,name:row.member_name,category:row.grade_category,number:row.grade_number===null?null:Number(row.grade_number),systemRole:null}))
+    .map(row=>({
+      id:row.id,
+      userId:null,
+      name:row.member_name,
+      category:row.grade_category,
+      number:row.grade_number===null?null:Number(row.grade_number),
+      systemRole:null
+    }))
     .filter(isValidMember);
 
   // Récupération des comptes administrateur et développeur.
@@ -1583,6 +1592,56 @@ async function loadMembers(){
   }else{
     staff=staffResult.data||[];
   }
+
+  // Récupération du profil privilégié connecté.
+  if(currentUser&&(currentRole==="admin"||currentRole==="developer")){
+    const own=await db.from("alsf_members")
+      .select("user_id,member_name,system_role,is_active")
+      .eq("user_id",currentMemberId)
+      .eq("is_active",true)
+      .maybeSingle();
+
+    if(!own.error&&own.data&&["admin","developer"].includes(own.data.system_role)){
+      staff=staff.filter(row=>row.user_id!==own.data.user_id);
+      staff.push(own.data);
+    }else if(!staff.some(row=>row.user_id===currentMemberId)){
+      staff.push({
+        user_id:currentMemberId,
+        member_name:(own.data&&own.data.member_name)||(currentRole==="developer"?"Développeur LSF":"Administrateur LSF"),
+        system_role:currentRole,
+        is_active:true
+      });
+    }
+  }
+
+  // Intégration des administrateurs et développeurs dans l'annuaire.
+  for(const row of staff){
+    if(!["admin","developer"].includes(row.system_role))continue;
+
+    const role=row.system_role;
+    const staffName=String(row.member_name||(role==="developer"?"Développeur LSF":"Administrateur LSF")).trim();
+
+    const existing=
+      directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===staffName.toLocaleLowerCase("fr"));
+
+    if(existing){
+      existing.userId=row.user_id;
+      existing.systemRole=role;
+    }else{
+      directory.push({
+        id:"staff-"+row.user_id,
+        userId:row.user_id,
+        name:staffName,
+        category:null,
+        number:null,
+        systemRole:role
+      });
+    }
+  }
+
+  members=directory.filter(isValidMember);
+}
+
 
   // La RLS peut renvoyer une liste vide sans erreur. On récupère donc
   // TOUJOURS le profil du compte connecté lorsqu'il est admin/développeur.
@@ -1996,7 +2055,7 @@ async function loadApplications(){
   try{
     const {data,error}=await db.from("lsf_applications").select(`
       id, applicant_id, applicant_name, motivation, status, admin_note,
-      created_at, photo_path, assigned_grade_category, assigned_grade_number
+      created_at, photo_path
     `).eq("status","pending").order("created_at",{ascending:true});
     if(error)throw error;
     if(!data||data.length===0){target.innerHTML='<div class="empty">Aucune candidature en attente.</div>';return}
