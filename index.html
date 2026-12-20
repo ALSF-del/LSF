@@ -1615,33 +1615,7 @@ async function loadMembers(){
   }
 
   // Intégration des administrateurs et développeurs dans l'annuaire.
-  for(const row of staff){
-    if(!["admin","developer"].includes(row.system_role))continue;
-
-    const role=row.system_role;
-    const staffName=String(row.member_name||(role==="developer"?"Développeur LSF":"Administrateur LSF")).trim();
-
-    const existing=
-      directory.find(member=>member.name.trim().toLocaleLowerCase("fr")===staffName.toLocaleLowerCase("fr"));
-
-    if(existing){
-      existing.userId=row.user_id;
-      existing.systemRole=role;
-    }else{
-      directory.push({
-        id:"staff-"+row.user_id,
-        userId:row.user_id,
-        name:staffName,
-        category:null,
-        number:null,
-        systemRole:role
-      });
-    }
-  }
-
-  members=directory.filter(isValidMember);
-}
-
+  
 
   // La RLS peut renvoyer une liste vide sans erreur. On récupère donc
   // TOUJOURS le profil du compte connecté lorsqu'il est admin/développeur.
