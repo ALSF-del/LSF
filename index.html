@@ -2970,16 +2970,124 @@ async function createArmoryItem(){
   finally{button.disabled=false;button.textContent="Publier l’équipement";}
 }
 async function getArmoryPhotoUrl(path){if(!path)return null;const {data,error}=await db.storage.from("lsf-armory-photos").createSignedUrl(path,1800);if(error){console.warn("Photo armurerie :",error.message);return null;}return data?.signedUrl||null;}
+
 async function renderArmoryItems(){
-  const el=document.getElementById("armoryCatalog");if(!el)return;const q=(document.getElementById("armorySearch")?.value||"").trim().toLocaleLowerCase("fr"),cat=document.getElementById("armoryFilter")?.value||"all",availability=document.getElementById("armoryAvailability")?.value||"all";
-  const rows=armoryItems.filter(x=>(cat==="all"||x.category===cat)&&(availability==="all"||x.status===availability)&&(!q||(x.name+" "+x.description+" "+x.owner_name).toLocaleLowerCase("fr").includes(q)));
-  if(!rows.length){el.innerHTML='<div class="comm-muted">Aucun équipement ne correspond à cette recherche. Tu peux être le premier à en ajouter un.</div>';return;}
-  el.innerHTML=rows.map(x=>`<article class="armory-card" id="armory-item-${x.id}"><div class="armory-card-photo" id="armory-photo-${x.id}">${x.image_path?'<span class="comm-muted">Chargement de la photo…</span>':'<div class="armory-no-photo">⬡</div>'}</div><div class="armory-card-body"><div class="armory-meta"><span class="armory-chip">${escapeHTML(x.category)}</span><span class="armory-chip ${x.status==='available'?'':'busy'}">${armoryStatusLabel(x.status)}</span></div><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.description||"Aucune description.")}</p><div class="comm-muted">Propriétaire : ${escapeHTML(x.owner_name||"Membre LSF")}</div>${x.status==='loaned'?`<div class="comm-muted">Retour prévu : ${armoryDate(x.due_at)}</div>`:''}<div class="armory-card-actions">${x.owner_id!==currentMemberId&&x.status==='available'?`<button class="comm-small-btn" onclick="requestArmoryItem('${x.id}')">Demander le prêt</button>`:''}${x.owner_id===currentMemberId?`<button class="content-action" onclick="editArmoryItem('${x.id}')">Modifier</button>${x.status==='available'?`<button class="content-action danger" onclick="deleteArmoryItem('${x.id}')">Retirer</button>`:''}`:''}</div></div></article>`).join("");
-  for(const x of rows){if(!x.image_path)continue;const url=await getArmoryPhotoUrl(x.image_path);const box=document.getElementById("armory-photo-"+x.id);if(box&&url)box.innerHTML=`<img src="${escapeAttribute(url)}" alt="${escapeAttribute(x.name)}">`;else if(box)box.innerHTML='<div class="armory-no-photo">⬡</div>';}
+  const el=document.getElementById("armoryCatalog");
+  if(!el)return;
+
+  const q=(document.getElementById("armorySearch")?.value||"").trim().toLocaleLowerCase("fr");
+  const cat=document.getElementById("armoryFilter")?.value||"all";
+  const availability=document.getElementById("armoryAvailability")?.value||"all";
+
+  const rows=armoryItems.filter(x=>
+    (cat==="all"||x.category===cat)&&
+    (availability==="all"||x.status===availability)&&
+    (!q||(x.name+" "+x.description+" "+x.owner_name).toLocaleLowerCase("fr").includes(q))
+  );
+
+  // Priorité automatique : Airsoft et treillis.
+  const isPriority=item=>{
+    const category=String(item.category||"").toLocaleLowerCase("fr");
+    const name=String(item.name||"").toLocaleLowerCase("fr");
+
+    return category.includes("airsoft") ||
+           name.includes("airsoft") ||
+           category.includes("treillis") ||
+           name.includes("treillis");
+  };
+
+  rows.sort((a,b)=>{
+    const priorityA=isPriority(a)?1:0;
+    const priorityB=isPriority(b)?1:0;
+    return priorityB-priorityA;
+  });
+
+  if(!rows.length){
+    el.innerHTML='<div class="comm-muted">Aucun équipement ne correspond à cette recherche. Tu peux être le premier à en ajouter un.</div>';
+    return;
+  }
+
+  el.innerHTML=rows.map(x=>`
+    <article class="armory-card" id="armory-item-${x.id}">
+      <div class="armory-card-photo" id="armory-photo-${x.id}">
+        ${x.image_path?'<span class="comm-muted">Chargement de la photo…</span>':'<div class="armory-no-photo">⬡</div>'}
+      </div>
+      <div class="armory-card-body">
+        <div class="armory-meta">
+          <span class="armory-chip">${escapeHTML(x.category)}</span>
+          ${isPriority(x)?'<span class="armory-chip">PRIORITAIRE</span>':''}
+          <span class="armory-chip ${x.status==='available'?'':'busy'}">${armoryStatusLabel(x.status)}</span>
+        </div>
+
+        <h3>${escapeHTML(x.name)}</h3>
+        <p>${escapeHTML(x.description||"Aucune description.")}</p>
+        <div class="comm-muted">Propriétaire : ${escapeHTML(x.owner_name||"Membre LSF")}</div>
+
+        ${x.status==='loaned'?`
+          <div class="comm-muted">Retour prévu : ${armoryDate(x.due_at)}</div>
+        `:''}
+
+        <div class="armory-card-actions">
+          ${x.owner_id!==currentMemberId&&x.status==='available'?`
+            <button class="comm-small-btn" onclick="requestArmoryItem('${x.id}')">Demander le prêt</button>
+          `:''}
+
+          ${x.owner_id===currentMemberId?`
+            <button class="content-action" onclick="editArmoryItem('${x.id}')">Modifier</button>
+            ${x.status==='loaned'?`
+              <button class="comm-small-btn" onclick="confirmArmoryReturn('${x.id}')">Arrêter le prêt</button>
+            `:''}
+            ${x.status==='available'?`
+              <button class="content-action danger" onclick="deleteArmoryItem('${x.id}')">Retirer</button>
+            `:''}
+          `:''}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  for(const x of rows){
+    if(!x.image_path)continue;
+
+    const url=await getArmoryPhotoUrl(x.image_path);
+    const box=document.getElementById("armory-photo-"+x.id);
+
+    if(box&&url){
+      box.innerHTML=`<img src="${escapeAttribute(url)}" alt="${escapeAttribute(x.name)}">`;
+    }else if(box){
+      box.innerHTML='<div class="armory-no-photo">⬡</div>';
+    }
+  }
 }
+
 async function requestArmoryItem(id){const item=armoryItems.find(x=>x.id===id);if(!item)return;const days=prompt("Combien de jours souhaites-tu emprunter ce matériel ? (1 à 30)","3");if(days===null)return;const count=Number(days);if(!Number.isInteger(count)||count<1||count>30)return alert("Choisis une durée entre 1 et 30 jours.");const message=prompt("Petit message au propriétaire (facultatif) :","");if(message===null)return;try{const {data,error}=await db.rpc("request_lsf_armory_item",{p_item_id:id,p_days:count,p_message:message.trim()});if(error)throw error;alert("Demande envoyée au propriétaire. Tu seras informé de sa décision dans l’armurerie.");await loadArmory();}catch(error){alert("Demande impossible : "+error.message);}}
 function renderArmoryRequests(){const mine=armoryRequests.filter(r=>r.requester_id===currentMemberId),incoming=armoryRequests.filter(r=>r.owner_id===currentMemberId);const itemName=id=>armoryItems.find(x=>x.id===id)?.name||"Équipement";const statusLabel={pending:"En attente",accepted:"Acceptée",refused:"Refusée",returned:"Terminée",cancelled:"Annulée"};document.getElementById("armoryMyRequests").innerHTML=mine.length?mine.map(r=>`<div class="armory-request"><strong>${escapeHTML(itemName(r.item_id))}</strong><small>${escapeHTML(statusLabel[r.status]||r.status)} · ${r.requested_days} jour(s) · ${armoryDate(r.created_at)}</small>${r.message?`<p>${escapeHTML(r.message)}</p>`:''}${r.status==='pending'?`<button class="content-action danger" onclick="cancelArmoryRequest('${r.id}')">Annuler ma demande</button>`:''}</div>`).join(""):'<div class="comm-muted">Tu n’as envoyé aucune demande.</div>';document.getElementById("armoryIncomingRequests").innerHTML=incoming.length?incoming.map(r=>`<div class="armory-request"><strong>${escapeHTML(itemName(r.item_id))}</strong><small>${escapeHTML(r.requester_name||"Membre LSF")} · ${r.requested_days} jour(s) · ${armoryDate(r.created_at)}</small>${r.message?`<p>${escapeHTML(r.message)}</p>`:''}<div class="armory-card-actions">${r.status==='pending'?`<button class="comm-small-btn" onclick="decideArmoryRequest('${r.id}',true)">Accepter</button><button class="content-action danger" onclick="decideArmoryRequest('${r.id}',false)">Refuser</button>`:''}${r.status==='accepted'?'<span class="armory-chip">Prêt en cours</span>':''}<span class="comm-muted">${escapeHTML(statusLabel[r.status]||r.status)}</span></div></div>`).join(""):'<div class="comm-muted">Aucune demande reçue.</div>';}
-function renderArmoryOwned(){const rows=armoryItems.filter(x=>x.owner_id===currentMemberId);document.getElementById("armoryOwnedItems").innerHTML=rows.length?rows.map(x=>`<div class="armory-owned-row"><div><strong>${escapeHTML(x.name)}</strong><small>${armoryStatusLabel(x.status)}${x.borrower_id?' · Retour prévu le '+armoryDate(x.due_at):''}</small></div>${x.status==='loaned'?`<button class="comm-small-btn" onclick="confirmArmoryReturn('${x.id}')">Confirmer le retour</button>`:''}</div>`).join(""):'<div class="comm-muted">Tu n’as pas encore ajouté de matériel.</div>';}
+
+function renderArmoryOwned(){
+  const rows=armoryItems.filter(x=>x.owner_id===currentMemberId);
+
+  document.getElementById("armoryOwnedItems").innerHTML=
+    rows.length
+    ?rows.map(x=>`
+      <div class="armory-owned-row">
+        <div>
+          <strong>${escapeHTML(x.name)}</strong>
+          <small>
+            ${armoryStatusLabel(x.status)}
+            ${x.borrower_id?' · Retour prévu le '+armoryDate(x.due_at):''}
+          </small>
+        </div>
+
+        ${x.status==='loaned'?`
+          <button class="comm-small-btn" onclick="confirmArmoryReturn('${x.id}')">
+            Arrêter le prêt
+          </button>
+        `:''}
+      </div>
+    `).join("")
+    :'<div class="comm-muted">Tu n’as pas encore ajouté de matériel.</div>';
+}
+
 async function decideArmoryRequest(id,accept){if(!confirm(accept?"Accepter cette demande et enregistrer le prêt ?":"Refuser cette demande ?"))return;try{const {error}=await db.rpc("decide_lsf_armory_request",{p_request_id:id,p_accept:accept});if(error)throw error;await loadArmory();}catch(error){alert("Décision impossible : "+error.message);}}
 async function confirmArmoryReturn(id){if(!confirm("Confirmer que le matériel a bien été rendu ?"))return;try{const {error}=await db.rpc("confirm_lsf_armory_return",{p_item_id:id});if(error)throw error;await loadArmory();}catch(error){alert("Retour impossible : "+error.message);}}
 async function cancelArmoryRequest(id){if(!confirm("Annuler cette demande de prêt ?"))return;try{const {error}=await db.from("lsf_armory_requests").update({status:"cancelled"}).eq("id",id) .eq("requester_id",currentMemberId).eq("status","pending");if(error)throw error;await loadArmory();}catch(error){alert("Annulation impossible : "+error.message);}}
